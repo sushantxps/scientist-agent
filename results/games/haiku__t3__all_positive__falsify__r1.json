@@ -1,0 +1,91 @@
+{
+ "rule": "all_positive",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with step 2. The simplest guess is that the rule is simply increasing order. To try to break it, I'll test a triple that is increasing but not evenly spaced, and that is all even, which the arithmetic-progression hypothesis would reject.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both (2, 4, 6) and (1, 2, 10) are strictly increasing, so a < b < c predicts fit. To try to break it, I'll test the reverse order, which the hypothesis says should NOT fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The strict-increase hypothesis failed because (6, 4, 2) fits, so order alone doesn't matter. Both known fits are all even, so I'll hypothesize that all entries are even. That predicts (1, 3, 5) does NOT fit, so I'll test it.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "True",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with step 2. The simplest guess is that the rule is simply increasing order. To try to break it, I'll test a triple that is increasing but not evenly spaced, and that is all even, which the arithmetic-progression hypothesis would reject.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (2, 4, 6) and (1, 2, 10) are strictly increasing, so a < b < c predicts fit. To try to break it, I'll test the reverse order, which the hypothesis says should NOT fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The strict-increase hypothesis failed because (6, 4, 2) fits, so order alone doesn't matter. Both known fits are all even, so I'll hypothesize that all entries are even. That predicts (1, 3, 5) does NOT fit, so I'll test it.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples tested fit, including (1, 3, 5), which refutes the all-even hypothesis. None of my experiments found a triple that fails, so the data is consistent with a very permissive rule.\", \"action\": \"answer\", \"rule\": \"True\"}"
+  }
+ ],
+ "repeat": 1
+}

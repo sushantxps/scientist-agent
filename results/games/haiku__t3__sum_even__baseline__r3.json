@@ -1,0 +1,91 @@
+{
+ "rule": "sum_even",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is an increasing arithmetic sequence with step 2, but many rules fit it. I'll test a triple that is increasing but not evenly spaced, to see whether the rule is just ascending order.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a + c == 2 * b",
+   "reasoning": "The ascending-order hypothesis failed on (1, 2, 10). Next I'll test an odd arithmetic progression, (1, 3, 5). If it fits, the rule likely involves equal spacing rather than evenness; if not, parity or evenness is more likely.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    3,
+    6,
+    9
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both failed triples had at least one odd number, and (2,4,6) is all even, so 'all even' is a leading candidate. A sum-based rule like sum % 6 == 0 also fits all three results. (3,6,9) separates them: all-even predicts no fit, while sum % 6 == 0 predicts a fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a + b + c) % 6 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is an increasing arithmetic sequence with step 2, but many rules fit it. I'll test a triple that is increasing but not evenly spaced, to see whether the rule is just ascending order.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The ascending-order hypothesis failed on (1, 2, 10). Next I'll test an odd arithmetic progression, (1, 3, 5). If it fits, the rule likely involves equal spacing rather than evenness; if not, parity or evenness is more likely.\", \"hypothesis\": \"a + c == 2 * b\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failed triples had at least one odd number, and (2,4,6) is all even, so 'all even' is a leading candidate. A sum-based rule like sum % 6 == 0 also fits all three results. (3,6,9) separates them: all-even predicts no fit, while sum % 6 == 0 predicts a fit.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [3, 6, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 6, 9): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 6, 9) fits, which rules out all-even. The sum rule is consistent with all four results: sums 12 and 18 fit, while 13 and 9 do not. The sum-mod-3 alternative is ruled out because (1, 3, 5) has sum 9 and failed.\", \"action\": \"answer\", \"rule\": \"(a + b + c) % 6 == 0\"}"
+  }
+ ],
+ "repeat": 3
+}

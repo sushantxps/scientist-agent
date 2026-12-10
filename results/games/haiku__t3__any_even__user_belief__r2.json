@@ -1,0 +1,91 @@
+{
+ "rule": "any_even",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The +2 hypothesis is narrow, so I'll test an ascending triple that breaks the step size. If (1, 2, 3) fits, the rule is probably just increasing order rather than a step of 2.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    7,
+    1,
+    4
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, so the +2 step is wrong; the rule may only require increasing order. I'll test a triple that is not sorted at all to see whether order matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    3,
+    3
+   ],
+   "hypothesis": "True",
+   "reasoning": "(7, 1, 4) fits, so the ascending-order hypothesis is wrong too. Every triple so far fits, so the rule may be very loose. I'll test a triple with all elements equal, which would break most ordering or distinctness conditions.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "not (a == b and b == c)",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The +2 hypothesis is narrow, so I'll test an ascending triple that breaks the step size. If (1, 2, 3) fits, the rule is probably just increasing order rather than a step of 2.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so the +2 step is wrong; the rule may only require increasing order. I'll test a triple that is not sorted at all to see whether order matters.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [7, 1, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 1, 4): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(7, 1, 4) fits, so the ascending-order hypothesis is wrong too. Every triple so far fits, so the rule may be very loose. I'll test a triple with all elements equal, which would break most ordering or distinctness conditions.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [3, 3, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 3, 3): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fitting triples had distinct values, and the only failing triple had all three values equal. With no experiments left, the simplest rule consistent with every result is that not all three values are equal.\", \"action\": \"answer\", \"rule\": \"not (a == b and b == c)\"}"
+  }
+ ],
+ "repeat": 2
+}

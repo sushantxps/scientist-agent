@@ -1,0 +1,91 @@
+{
+ "rule": "all_different",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the classic open-ended test: (2, 4, 6) is ascending evenly spaced even numbers, but many rules could fit. I'll test a triple that is ascending but not evenly spaced and not all even to see if the rule is simply increasing order.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, so the rule may be simply ascending order. A descending triple will separate \"strictly increasing\" from broader rules like \"distinct\" or \"consecutive differences\" ideas.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a != b and b != c and a != c",
+   "reasoning": "Both (1, 2, 3) and (3, 2, 1) fit, so strict ascending order is ruled out. Both sums are divisible by 3, and both triples are all distinct with mixed parity. (1, 2, 4) has sum 7, is distinct, and has mixed parity, so it separates a sum-based rule from a distinctness-based one.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a != b and b != c and a != c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the classic open-ended test: (2, 4, 6) is ascending evenly spaced even numbers, but many rules could fit. I'll test a triple that is ascending but not evenly spaced and not all even to see if the rule is simply increasing order.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so the rule may be simply ascending order. A descending triple will separate \\\"strictly increasing\\\" from broader rules like \\\"distinct\\\" or \\\"consecutive differences\\\" ideas.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 2, 3) and (3, 2, 1) fit, so strict ascending order is ruled out. Both sums are divisible by 3, and both triples are all distinct with mixed parity. (1, 2, 4) has sum 7, is distinct, and has mixed parity, so it separates a sum-based rule from a distinctness-based one.\", \"hypothesis\": \"a != b and b != c and a != c\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples that fit, (2,4,6), (1,2,3), (3,2,1), and (1,2,4), have three distinct values. Ascending order was ruled out by (3,2,1), and I had no experiments left to test non-fitting cases, so this is a best guess.\", \"action\": \"answer\", \"rule\": \"a != b and b != c and a != c\"}"
+  }
+ ],
+ "repeat": 3
+}

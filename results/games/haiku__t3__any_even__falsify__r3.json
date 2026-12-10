@@ -1,0 +1,91 @@
+{
+ "rule": "any_even",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is an increasing arithmetic sequence with common difference 2 and all even numbers. A simple hypothesis is 'strictly increasing'. To try to break it, I'll test a triple that is not increasing but has all even numbers and a common difference: (6, 4, 2). If it fits, ordering doesn't matter for the even-ness or arithmetic pattern; if not, increasing order matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(6, 4, 2) fits, so ordering doesn't matter and 'a < b < c' is wrong. The remaining hypothesis is that all entries are even, which predicts (1, 3, 5) should NOT fit. It is also an arithmetic progression, so if it fits, the rule is probably about spacing rather than parity.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "Both 'all entries even' and 'sum is even' fit the data so far, since (2,4,6) and (6,4,2) have even sums and (1,3,5) has an odd sum. The triple (1, 2, 3) has an even sum of 6 but mixed parity, so the two hypotheses predict different results.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a + b + c) % 2 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is an increasing arithmetic sequence with common difference 2 and all even numbers. A simple hypothesis is 'strictly increasing'. To try to break it, I'll test a triple that is not increasing but has all even numbers and a common difference: (6, 4, 2). If it fits, ordering doesn't matter for the even-ness or arithmetic pattern; if not, increasing order matters.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(6, 4, 2) fits, so ordering doesn't matter and 'a < b < c' is wrong. The remaining hypothesis is that all entries are even, which predicts (1, 3, 5) should NOT fit. It is also an arithmetic progression, so if it fits, the rule is probably about spacing rather than parity.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both 'all entries even' and 'sum is even' fit the data so far, since (2,4,6) and (6,4,2) have even sums and (1,3,5) has an odd sum. The triple (1, 2, 3) has an even sum of 6 but mixed parity, so the two hypotheses predict different results.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three experiments are used. The sum-is-even hypothesis fits (2,4,6), (6,4,2), and (1,2,3), and it correctly predicts that (1,3,5) does not fit. The all-even hypothesis failed on (1,2,3), so it is ruled out.\", \"action\": \"answer\", \"rule\": \"(a + b + c) % 2 == 0\"}"
+  }
+ ],
+ "repeat": 3
+}

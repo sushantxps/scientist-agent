@@ -1,0 +1,91 @@
+{
+ "rule": "equal_steps",
+ "rule_kind": "narrow",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "The hypothesis of 'each number 2 more than the one before' is narrow. Testing (1, 2, 3) checks whether the rule is really about a +2 step or just increasing order. If it fits, the +2 step is wrong.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "(1, 2, 3) fits, so the +2 step is not required. The rule may just be strictly increasing order. I'll test an increasing triple with uneven gaps to check that.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    8
+   ],
+   "hypothesis": "(b - a) == (c - b)",
+   "reasoning": "Strictly increasing fails because (1,5,20) was rejected, and (1,2,3) and (2,4,6) both fit. Arithmetic progression and a sum-divisible-by-3 rule both fit the known data, so (1,3,8) separates them: it is not an arithmetic progression but its sum is 12.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b == c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis of 'each number 2 more than the one before' is narrow. Testing (1, 2, 3) checks whether the rule is really about a +2 step or just increasing order. If it fits, the +2 step is wrong.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so the +2 step is not required. The rule may just be strictly increasing order. I'll test an increasing triple with uneven gaps to check that.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Strictly increasing fails because (1,5,20) was rejected, and (1,2,3) and (2,4,6) both fit. Arithmetic progression and a sum-divisible-by-3 rule both fit the known data, so (1,3,8) separates them: it is not an arithmetic progression but its sum is 12.\", \"hypothesis\": \"(b - a) == (c - b)\", \"action\": \"test\", \"triple\": [1, 3, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 8): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Of the four triples, (2,4,6) and (1,2,3) fit while (1,5,20) and (1,3,8) do not. The rule a + b == c matches all four results. The sum-divisible-by-3 idea is ruled out because (1,3,8) has sum 12 but was rejected.\", \"action\": \"answer\", \"rule\": \"a + b == c\"}"
+  }
+ ],
+ "repeat": 0
+}

@@ -1,0 +1,196 @@
+{
+ "rule": "equal_steps",
+ "rule_kind": "narrow",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The simplest starting hypothesis is that the triple is in strictly ascending order. Testing a triple that is ascending but with non-even spacing and non-multiples of 2 would distinguish a rule like 'even numbers' from 'increasing'. I'll try (1, 3, 5): it is increasing and all odd, so if it fits, the rule is likely ordering rather than evenness.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both (2,4,6) and (1,3,5) are strictly ascending, so a<b<c is my working guess. To try to break it, I'll test a strictly descending triple. The hypothesis predicts it should NOT fit, so a fit would show the rule isn't about ordering.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "Both (1,3,5) and (6,4,2) fit, so simple ordering is ruled out. Both are arithmetic progressions with equal steps, so I'll hypothesize equal consecutive differences. (1,2,10) is strictly increasing but not an arithmetic progression, so this hypothesis predicts it should NOT fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    7
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "The arithmetic-progression hypothesis (b - a == c - b) fits all four results so far, but so would a same-parity rule. (1, 3, 7) is all odd, so a same-parity rule predicts a fit, while the progression hypothesis predicts no fit because the gaps are 2 and 4.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    9,
+    5
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "The arithmetic-progression hypothesis fits all six results so far. An alternative, that |c - a| == 4, also fits them all. The triple (1, 9, 5) is not an arithmetic progression but has |c - a| = 4, so the progression hypothesis predicts no fit while the alternative predicts a fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    5,
+    8
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "The arithmetic-progression hypothesis fits all six results so far. A non-progression with mixed parity and unequal gaps, (3, 5, 8), should not fit under it, so a fit would break the hypothesis.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    17,
+    24
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "The arithmetic-progression hypothesis predicts that (10, 17, 24) should fit, since its gaps are equal at 7. This tests a larger, unfamiliar step size that a narrower rule (such as step 2 only) would reject.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -5,
+    0,
+    4
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "The arithmetic-progression hypothesis fits all nine results so far. With one test left, I'll try a triple with negative values and unequal gaps (5 then 4). The hypothesis predicts no fit, so a fit would show the rule is missing something, such as a sign or magnitude condition.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b - a == c - b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The simplest starting hypothesis is that the triple is in strictly ascending order. Testing a triple that is ascending but with non-even spacing and non-multiples of 2 would distinguish a rule like 'even numbers' from 'increasing'. I'll try (1, 3, 5): it is increasing and all odd, so if it fits, the rule is likely ordering rather than evenness.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (2,4,6) and (1,3,5) are strictly ascending, so a<b<c is my working guess. To try to break it, I'll test a strictly descending triple. The hypothesis predicts it should NOT fit, so a fit would show the rule isn't about ordering.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1,3,5) and (6,4,2) fit, so simple ordering is ruled out. Both are arithmetic progressions with equal steps, so I'll hypothesize equal consecutive differences. (1,2,10) is strictly increasing but not an arithmetic progression, so this hypothesis predicts it should NOT fit.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The arithmetic-progression hypothesis (b - a == c - b) fits all four results so far, but so would a same-parity rule. (1, 3, 7) is all odd, so a same-parity rule predicts a fit, while the progression hypothesis predicts no fit because the gaps are 2 and 4.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [1, 3, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 7): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The arithmetic-progression hypothesis fits all six results so far. An alternative, that |c - a| == 4, also fits them all. The triple (1, 9, 5) is not an arithmetic progression but has |c - a| = 4, so the progression hypothesis predicts no fit while the alternative predicts a fit.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [1, 9, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 9, 5): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The arithmetic-progression hypothesis fits all six results so far. A non-progression with mixed parity and unequal gaps, (3, 5, 8), should not fit under it, so a fit would break the hypothesis.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [3, 5, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 5, 8): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The arithmetic-progression hypothesis predicts that (10, 17, 24) should fit, since its gaps are equal at 7. This tests a larger, unfamiliar step size that a narrower rule (such as step 2 only) would reject.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [10, 17, 24]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 17, 24): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The arithmetic-progression hypothesis fits all nine results so far. With one test left, I'll try a triple with negative values and unequal gaps (5 then 4). The hypothesis predicts no fit, so a fit would show the rule is missing something, such as a sign or magnitude condition.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [-5, 0, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(-5, 0, 4): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All ten results fit the rule that the three numbers form an arithmetic progression, b - a == c - b. The fits (2,4,6), (1,3,5), (6,4,2) and (10,17,24) have equal gaps, and every non-fit has unequal gaps, including (-5,0,4).\", \"action\": \"answer\", \"rule\": \"b - a == c - b\"}"
+  }
+ ],
+ "repeat": 0
+}

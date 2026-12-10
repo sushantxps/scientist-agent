@@ -1,0 +1,91 @@
+{
+ "rule": "all_positive",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the classic open-ended probe: (2, 4, 6) is ascending and all even. A non-obvious triple that is ascending but has odd numbers will help separate 'increasing order' from 'all even'.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    5,
+    3,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both (2, 4, 6) and (1, 3, 5) are strictly increasing, so ascending order fits both. Testing a strictly descending triple will show whether the rule requires increasing order or accepts any order.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    7,
+    1,
+    4
+   ],
+   "hypothesis": "True",
+   "reasoning": "Both ascending (1, 3, 5) and descending (5, 3, 1) fit, so strict ordering isn't required. A non-monotonic triple with mixed parity will test whether the rule accepts essentially any triple.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "True",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the classic open-ended probe: (2, 4, 6) is ascending and all even. A non-obvious triple that is ascending but has odd numbers will help separate 'increasing order' from 'all even'.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (2, 4, 6) and (1, 3, 5) are strictly increasing, so ascending order fits both. Testing a strictly descending triple will show whether the rule requires increasing order or accepts any order.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [5, 3, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 3, 1): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both ascending (1, 3, 5) and descending (5, 3, 1) fit, so strict ordering isn't required. A non-monotonic triple with mixed parity will test whether the rule accepts essentially any triple.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [7, 1, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 1, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples fit, including the non-monotonic (7, 1, 4), so ordering and parity don't constrain the rule. With no experiments left, the best-supported answer is that every triple fits.\", \"action\": \"answer\", \"rule\": \"True\"}"
+  }
+ ],
+ "repeat": 2
+}

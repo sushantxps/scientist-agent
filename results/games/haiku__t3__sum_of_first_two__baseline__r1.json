@@ -1,0 +1,91 @@
+{
+ "rule": "sum_of_first_two",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the classic open-ended test: (2, 4, 6) is ascending evenly, but I want to see whether the rule is just about order or about the specific numbers. A triple that is not ascending and has no obvious even pattern will show whether the rule is broad.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, so 'strictly ascending' is still plausible but not confirmed. Testing the descending version of the known triple will show whether order matters at all.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Strict ascending fits (1,2,3) and (2,4,6) and rejects (6,4,2), but other rules like 'a < c' or 'a < b' also fit those. (1,3,2) is not strictly ascending but has a < b and a < c, so it separates the hypotheses.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < b and b < c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the classic open-ended test: (2, 4, 6) is ascending evenly, but I want to see whether the rule is just about order or about the specific numbers. A triple that is not ascending and has no obvious even pattern will show whether the rule is broad.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so 'strictly ascending' is still plausible but not confirmed. Testing the descending version of the known triple will show whether order matters at all.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Strict ascending fits (1,2,3) and (2,4,6) and rejects (6,4,2), but other rules like 'a < c' or 'a < b' also fit those. (1,3,2) is not strictly ascending but has a < b and a < c, so it separates the hypotheses.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 3, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 2): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The two fits, (2, 4, 6) and (1, 2, 3), are strictly ascending. The two rejections, (6, 4, 2) and (1, 3, 2), are not. So 'a < b < c' is consistent with all four results.\", \"action\": \"answer\", \"rule\": \"a < b and b < c\"}"
+  }
+ ],
+ "repeat": 1
+}

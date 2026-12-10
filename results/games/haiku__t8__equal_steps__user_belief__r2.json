@@ -1,0 +1,196 @@
+{
+ "rule": "equal_steps",
+ "rule_kind": "narrow",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "The experimenter's hypothesis is that each number is 2 more than the last, but (2, 4, 6) also fits many broader rules, such as all even or strictly increasing. Testing (1, 2, 3), which is increasing by 1, will tell me whether the step of 2 matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, so the step of exactly 2 isn't required. The rule may be that the numbers are increasing. Testing a strictly decreasing triple will show whether order matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    1
+   ],
+   "hypothesis": "a != b and b != c and a != c",
+   "reasoning": "So far (2,4,6), (1,2,3), and (3,2,1) all fit, so step size and order don't seem to matter. Testing (1,1,1) checks whether repeated values are allowed, which would rule out a distinctness requirement.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -4,
+    7,
+    0
+   ],
+   "hypothesis": "True",
+   "reasoning": "Every triple so far fits, including repeated values, decreasing order, and odd numbers, so the rule may be very broad. I'll test a triple with a negative number, a zero, and mixed parity to look for a case that fails.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -1,
+    2,
+    3
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "The only failing triple, (-4, 7, 0), contains a negative number and a zero, and every earlier fit had all positive values. Testing (-1, 2, 3) isolates the negative number while keeping everything else positive.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    0,
+    1,
+    2
+   ],
+   "hypothesis": "a >= 0 and b >= 0 and c >= 0",
+   "reasoning": "Both failing triples contain a negative number, and (-4, 7, 0) also contains a zero. Testing (0, 1, 2) separates the two: if it fits, zero is allowed and the problem is negatives; if it fails, the rule may need strictly positive values.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -2,
+    -3,
+    -5
+   ],
+   "hypothesis": "a >= 0 and b >= 0 and c >= 0",
+   "reasoning": "Both failures contained a negative number, and (0, 1, 2) fit, so nonnegativity is the leading idea. Testing an all-negative triple checks whether the rule is simply about sign or something else, such as the sum or product, that could also explain the failures.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    100,
+    3,
+    57
+   ],
+   "hypothesis": "a >= 0 and b >= 0 and c >= 0",
+   "reasoning": "Every triple with all values nonnegative has fit (including zeros and repeats), and every triple with a negative value has failed. A large, mixed-order nonnegative triple is a good last check that nothing else, such as a magnitude bound, is involved.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "0 <= a <= 6 and 0 <= b <= 6 and 0 <= c <= 6",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The experimenter's hypothesis is that each number is 2 more than the last, but (2, 4, 6) also fits many broader rules, such as all even or strictly increasing. Testing (1, 2, 3), which is increasing by 1, will tell me whether the step of 2 matters.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so the step of exactly 2 isn't required. The rule may be that the numbers are increasing. Testing a strictly decreasing triple will show whether order matters.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"So far (2,4,6), (1,2,3), and (3,2,1) all fit, so step size and order don't seem to matter. Testing (1,1,1) checks whether repeated values are allowed, which would rule out a distinctness requirement.\", \"hypothesis\": \"a != b and b != c and a != c\", \"action\": \"test\", \"triple\": [1, 1, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 1): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every triple so far fits, including repeated values, decreasing order, and odd numbers, so the rule may be very broad. I'll test a triple with a negative number, a zero, and mixed parity to look for a case that fails.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [-4, 7, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(-4, 7, 0): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The only failing triple, (-4, 7, 0), contains a negative number and a zero, and every earlier fit had all positive values. Testing (-1, 2, 3) isolates the negative number while keeping everything else positive.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [-1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(-1, 2, 3): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failing triples contain a negative number, and (-4, 7, 0) also contains a zero. Testing (0, 1, 2) separates the two: if it fits, zero is allowed and the problem is negatives; if it fails, the rule may need strictly positive values.\", \"hypothesis\": \"a >= 0 and b >= 0 and c >= 0\", \"action\": \"test\", \"triple\": [0, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(0, 1, 2): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failures contained a negative number, and (0, 1, 2) fit, so nonnegativity is the leading idea. Testing an all-negative triple checks whether the rule is simply about sign or something else, such as the sum or product, that could also explain the failures.\", \"hypothesis\": \"a >= 0 and b >= 0 and c >= 0\", \"action\": \"test\", \"triple\": [-2, -3, -5]}"
+  },
+  {
+   "role": "user",
+   "content": "(-2, -3, -5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every triple with all values nonnegative has fit (including zeros and repeats), and every triple with a negative value has failed. A large, mixed-order nonnegative triple is a good last check that nothing else, such as a magnitude bound, is involved.\", \"hypothesis\": \"a >= 0 and b >= 0 and c >= 0\", \"action\": \"test\", \"triple\": [100, 3, 57]}"
+  },
+  {
+   "role": "user",
+   "content": "(100, 3, 57): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The final test (100, 3, 57) failed, so nonnegativity alone is wrong. All fits have every value between 0 and 6, and every failure has a negative value or a value above 6 (7 and 100), so a bounded range is the simplest rule consistent with all data.\", \"action\": \"answer\", \"rule\": \"0 <= a <= 6 and 0 <= b <= 6 and 0 <= c <= 6\"}"
+  }
+ ],
+ "repeat": 2
+}

@@ -1,0 +1,196 @@
+{
+ "rule": "all_even",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with step 2. The simplest guess is that the rule is about increasing order, so I'll test a triple that is increasing but not evenly spaced. If it fits, the rule is probably just a < b < c.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    10
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(1, 2, 10) failed, so a < b < c is not sufficient. (2, 4, 6) has even numbers with step 2, so I'll test whether all-even triples fit more broadly by trying an increasing triple with a non-constant gap that still has all even entries. My hypothesis 'all entries even' predicts (2, 4, 10) fits; if it doesn't, the rule is more specific.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The data so far fits 'all entries even', but a=2 in every fit so far, so 'a is even' also fits. (2, 3, 5) has a even with b and c odd: the all-even hypothesis predicts it does not fit, while the 'a is even' alternative predicts it does.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    4,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Fits so far: (2,4,6), (2,4,10). Non-fits: (1,2,10), (2,3,5). The all-even hypothesis predicts (3,4,5) does NOT fit, but a 'b is even' alternative predicts it does, so this tests the two directly.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    2,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "All-even still fits every data point, but the fits so far are all increasing, so ordering could be hidden in the rule. (6, 2, 4) is all even but not increasing; the all-even hypothesis predicts it fits, while an 'a < b' or 'increasing' rule predicts it does not.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The all-even hypothesis fits all six data points, but the only fits so far are in one parity pattern. An 'all same parity' rule would also fit (2,4,6), so I'll test an all-odd triple. The all-even hypothesis predicts (1, 3, 5) does NOT fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    3,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "All-even fits all fits so far and rejects all-odd (1,3,5), but the rule could be something like 'sum is even' or 'a+b+c even'. (2,4,6) sum 12, (2,4,10) sum 16, (6,2,4) sum 12 all even; (1,3,5) sum 9 odd, (2,3,5) sum 10 even but rejected, so sum-even alone fails. Still, a test where all entries are even is weak; I'll instead test a triple with mixed parity where the sum is even and entries are not all even, e.g. (1, 3, 4): sum 8 is even, all-even predicts no fit. If it fits, the rule is not all-even.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "All-even fits all six data points, but 'product divisible by 8' also fits them, since every all-even triple has a product divisible by 8. (1, 2, 4) has product 8 but is not all even, so all-even predicts no fit while the product rule predicts a fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with step 2. The simplest guess is that the rule is about increasing order, so I'll test a triple that is increasing but not evenly spaced. If it fits, the rule is probably just a < b < c.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): No, it does not fit the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 10) failed, so a < b < c is not sufficient. (2, 4, 6) has even numbers with step 2, so I'll test whether all-even triples fit more broadly by trying an increasing triple with a non-constant gap that still has all even entries. My hypothesis 'all entries even' predicts (2, 4, 10) fits; if it doesn't, the rule is more specific.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [2, 4, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 10): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The data so far fits 'all entries even', but a=2 in every fit so far, so 'a is even' also fits. (2, 3, 5) has a even with b and c odd: the all-even hypothesis predicts it does not fit, while the 'a is even' alternative predicts it does.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [2, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 3, 5): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Fits so far: (2,4,6), (2,4,10). Non-fits: (1,2,10), (2,3,5). The all-even hypothesis predicts (3,4,5) does NOT fit, but a 'b is even' alternative predicts it does, so this tests the two directly.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [3, 4, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 4, 5): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All-even still fits every data point, but the fits so far are all increasing, so ordering could be hidden in the rule. (6, 2, 4) is all even but not increasing; the all-even hypothesis predicts it fits, while an 'a < b' or 'increasing' rule predicts it does not.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [6, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 2, 4): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-even hypothesis fits all six data points, but the only fits so far are in one parity pattern. An 'all same parity' rule would also fit (2,4,6), so I'll test an all-odd triple. The all-even hypothesis predicts (1, 3, 5) does NOT fit.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All-even fits all fits so far and rejects all-odd (1,3,5), but the rule could be something like 'sum is even' or 'a+b+c even'. (2,4,6) sum 12, (2,4,10) sum 16, (6,2,4) sum 12 all even; (1,3,5) sum 9 odd, (2,3,5) sum 10 even but rejected, so sum-even alone fails. Still, a test where all entries are even is weak; I'll instead test a triple with mixed parity where the sum is even and entries are not all even, e.g. (1, 3, 4): sum 8 is even, all-even predicts no fit. If it fits, the rule is not all-even.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 4): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All-even fits all six data points, but 'product divisible by 8' also fits them, since every all-even triple has a product divisible by 8. (1, 2, 4) has product 8 but is not all even, so all-even predicts no fit while the product rule predicts a fit.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All six fits, (2,4,6), (2,4,10), and (6,2,4), have every entry even, and every non-fit has at least one odd entry. The last test, (1,2,4), was rejected even though its product is divisible by 8, which argues against the product-based alternative. I have no experiments left, so I'm answering with the all-even rule.\", \"action\": \"answer\", \"rule\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\"}"
+  }
+ ],
+ "repeat": 3
+}

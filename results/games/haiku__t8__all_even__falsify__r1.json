@@ -1,0 +1,196 @@
+{
+ "rule": "all_even",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The simplest starting hypothesis is that the rule is about increasing order. (2, 4, 6) is strictly increasing, so I'll test a triple that is ascending but with non-even spacing, which should fit if the hypothesis holds.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a < b < c and b - a == c - b",
+   "reasoning": "The strict increasing hypothesis was refuted by (1, 5, 20), which is strictly increasing yet did not fit. Since (2, 4, 6) fits, a common alternative is that all entries are even, or that b is the average of a and c, or that the entries share a common step. I'll test a triple with all odd values in ascending order that has an even-step pattern, (1, 3, 5): if the rule is about evenness it should fail, and if it's about arithmetic progression it should fit.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "Both earlier guesses failed, so I'm dropping ordering and arithmetic progression. Next I'll test (1, 2, 3), which fails an all-even rule but fits c = a + b and b = 2a, so it separates those candidates.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    2,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The failed hypotheses rule out ordering, arithmetic progression, and a+b=c. The remaining candidate that fits (2,4,6) and fails all three odd or mixed triples is 'all entries are even'. I'll test an all-even triple in a non-ascending order, which that hypothesis predicts should fit.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    3,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The all-even hypothesis predicts (2, 3, 4) should NOT fit, since b is odd. If it does fit, the rule is probably about the outer entries or something else, so this test can break the current guess.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    8
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The all-even hypothesis still fits both positive results and rejects all four negatives. A rival, that the sum is divisible by 12, also fits both fits, so I'll test (2, 4, 8). All-even predicts it fits, while sum-divisible-by-12 predicts it does not (sum 14).",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -4,
+    0,
+    6
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The all-even hypothesis fits all six results so far. It predicts (-4, 0, 6) fits, so a failure would show a hidden positivity or sign condition that I haven't tested yet.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -10,
+    22,
+    -8
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The all-even hypothesis fits all eight results. Product divisibility by 8 is already ruled out by (2, 3, 4). With one test left, I'll try all-even values with negatives and a large magnitude, which the hypothesis predicts should fit.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The simplest starting hypothesis is that the rule is about increasing order. (2, 4, 6) is strictly increasing, so I'll test a triple that is ascending but with non-even spacing, which should fit if the hypothesis holds.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The strict increasing hypothesis was refuted by (1, 5, 20), which is strictly increasing yet did not fit. Since (2, 4, 6) fits, a common alternative is that all entries are even, or that b is the average of a and c, or that the entries share a common step. I'll test a triple with all odd values in ascending order that has an even-step pattern, (1, 3, 5): if the rule is about evenness it should fail, and if it's about arithmetic progression it should fit.\", \"hypothesis\": \"a < b < c and b - a == c - b\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both earlier guesses failed, so I'm dropping ordering and arithmetic progression. Next I'll test (1, 2, 3), which fails an all-even rule but fits c = a + b and b = 2a, so it separates those candidates.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The failed hypotheses rule out ordering, arithmetic progression, and a+b=c. The remaining candidate that fits (2,4,6) and fails all three odd or mixed triples is 'all entries are even'. I'll test an all-even triple in a non-ascending order, which that hypothesis predicts should fit.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [6, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 2, 4): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-even hypothesis predicts (2, 3, 4) should NOT fit, since b is odd. If it does fit, the rule is probably about the outer entries or something else, so this test can break the current guess.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [2, 3, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 3, 4): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-even hypothesis still fits both positive results and rejects all four negatives. A rival, that the sum is divisible by 12, also fits both fits, so I'll test (2, 4, 8). All-even predicts it fits, while sum-divisible-by-12 predicts it does not (sum 14).\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [2, 4, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 8): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-even hypothesis fits all six results so far. It predicts (-4, 0, 6) fits, so a failure would show a hidden positivity or sign condition that I haven't tested yet.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [-4, 0, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(-4, 0, 6): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-even hypothesis fits all eight results. Product divisibility by 8 is already ruled out by (2, 3, 4). With one test left, I'll try all-even values with negatives and a large magnitude, which the hypothesis predicts should fit.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [-10, 22, -8]}"
+  },
+  {
+   "role": "user",
+   "content": "(-10, 22, -8): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All eight experiments are consistent with the rule that every entry is even: all four fits were all-even triples, and all four non-fits contained at least one odd entry. The last test used negatives and a large value, and it still fit. I have no experiments left, so I'll state this rule.\", \"action\": \"answer\", \"rule\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\"}"
+  }
+ ],
+ "repeat": 1
+}

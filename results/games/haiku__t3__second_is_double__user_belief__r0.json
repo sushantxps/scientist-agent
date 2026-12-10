@@ -1,0 +1,91 @@
+{
+ "rule": "second_is_double",
+ "rule_kind": "narrow",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The experimenter's +2 step is one candidate, but (2, 4, 6) also fits broader rules like 'strictly increasing' or 'all even'. I'll test an increasing triple that is not an arithmetic sequence to see whether the +2 step is really required.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    5,
+    7
+   ],
+   "hypothesis": "b - a == 2 and c - b == 2",
+   "reasoning": "(1, 5, 20) failed, so 'strictly increasing' is ruled out. Next I'll test an odd-number arithmetic sequence with step 2. If (3, 5, 7) fits, the rule is about the +2 step rather than evenness.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(3, 5, 7) failed, so the +2 step is not sufficient, and both (1, 5, 20) and (3, 5, 7) failed. The surviving idea is that all entries are even. I'll test an even triple in decreasing order, (6, 4, 2): if it fits, order doesn't matter and evenness is the likely rule.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b == c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The experimenter's +2 step is one candidate, but (2, 4, 6) also fits broader rules like 'strictly increasing' or 'all even'. I'll test an increasing triple that is not an arithmetic sequence to see whether the +2 step is really required.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 5, 20) failed, so 'strictly increasing' is ruled out. Next I'll test an odd-number arithmetic sequence with step 2. If (3, 5, 7) fits, the rule is about the +2 step rather than evenness.\", \"hypothesis\": \"b - a == 2 and c - b == 2\", \"action\": \"test\", \"triple\": [3, 5, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 5, 7): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 5, 7) failed, so the +2 step is not sufficient, and both (1, 5, 20) and (3, 5, 7) failed. The surviving idea is that all entries are even. I'll test an even triple in decreasing order, (6, 4, 2): if it fits, order doesn't matter and evenness is the likely rule.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three follow-up tests failed, so the +2 step, strict increase, and all-even rules are ruled out or weakened. The only positive example, (2, 4, 6), satisfies a + b == c, and each negative violates it: 1+5\u226020, 3+5\u22607, 6+4\u22602. This is the simplest rule consistent with all four results.\", \"action\": \"answer\", \"rule\": \"a + b == c\"}"
+  }
+ ],
+ "repeat": 0
+}

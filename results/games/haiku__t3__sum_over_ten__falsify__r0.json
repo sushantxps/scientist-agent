@@ -1,0 +1,91 @@
+{
+ "rule": "sum_over_ten",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    5,
+    3,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is an increasing arithmetic sequence with common difference 2 and all even. A simple hypothesis is 'strictly increasing'. To try to break it, I'll test a triple that is not increasing and has no obvious even/ordering pattern: a descending, all-odd triple should fail a strictly-increasing rule.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(5, 3, 1) failed, so strictly increasing is plausible but not confirmed; it could also be about evenness. To separate these, I'll test an increasing triple of odd numbers. If the rule is 'a < b < c', (1, 3, 5) should fit; if it requires evens, it should not.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    4,
+    6,
+    2
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both (5,3,1) and (1,3,5) failed, so strict ordering is ruled out. The remaining candidates include 'all even' and 'c = a + b'. (4, 6, 2) is all even but violates a + b = c and ordering, so it separates the even hypothesis from the sum hypothesis.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is an increasing arithmetic sequence with common difference 2 and all even. A simple hypothesis is 'strictly increasing'. To try to break it, I'll test a triple that is not increasing and has no obvious even/ordering pattern: a descending, all-odd triple should fail a strictly-increasing rule.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [5, 3, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 3, 1): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(5, 3, 1) failed, so strictly increasing is plausible but not confirmed; it could also be about evenness. To separate these, I'll test an increasing triple of odd numbers. If the rule is 'a < b < c', (1, 3, 5) should fit; if it requires evens, it should not.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (5,3,1) and (1,3,5) failed, so strict ordering is ruled out. The remaining candidates include 'all even' and 'c = a + b'. (4, 6, 2) is all even but violates a + b = c and ordering, so it separates the even hypothesis from the sum hypothesis.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [4, 6, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 6, 2): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three experiments are spent. (2,4,6) and (4,6,2) fit, while (5,3,1) and (1,3,5) do not. The two fits are all even and the two misses are all odd, so the evidence supports 'all even'. Ordering and sum relations are ruled out by the fact that (4,6,2) fits while the ordered odd triples fail.\", \"action\": \"answer\", \"rule\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\"}"
+  }
+ ],
+ "repeat": 0
+}

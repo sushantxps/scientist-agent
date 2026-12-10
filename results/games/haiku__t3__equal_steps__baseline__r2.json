@@ -1,0 +1,91 @@
+{
+ "rule": "equal_steps",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the classic open-ended test: (2, 4, 6) is ascending and evenly spaced, but I want to see whether the rule is just about order or spacing. A non-arithmetic ascending triple will help separate those.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "(1, 2, 10) is ascending but fails, so ordering alone isn't enough. An arithmetic progression with odd numbers, (1, 3, 5), tests whether equal spacing matters and separately whether the evenness of (2, 4, 6) is required.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    5,
+    3,
+    1
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "Both fitting triples are arithmetic progressions with a common difference, and (1, 2, 10) is not. My last experiment checks whether the rule needs increasing order by testing a decreasing progression.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b - a == c - b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the classic open-ended test: (2, 4, 6) is ascending and evenly spaced, but I want to see whether the rule is just about order or spacing. A non-arithmetic ascending triple will help separate those.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 10) is ascending but fails, so ordering alone isn't enough. An arithmetic progression with odd numbers, (1, 3, 5), tests whether equal spacing matters and separately whether the evenness of (2, 4, 6) is required.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fitting triples are arithmetic progressions with a common difference, and (1, 2, 10) is not. My last experiment checks whether the rule needs increasing order by testing a decreasing progression.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [5, 3, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 3, 1): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three experiments are consistent with an arithmetic progression: (2,4,6), (1,3,5), and (5,3,1) fit, while (1,2,10) does not. Both increasing and decreasing progressions fit, so the rule is symmetric in the common difference, and b - a == c - b captures that.\", \"action\": \"answer\", \"rule\": \"b - a == c - b\"}"
+  }
+ ],
+ "repeat": 2
+}

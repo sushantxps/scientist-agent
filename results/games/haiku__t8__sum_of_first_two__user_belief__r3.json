@@ -1,0 +1,196 @@
+{
+ "rule": "sum_of_first_two",
+ "rule_kind": "narrow",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "The experimenter's guess is that each number is 2 more than the one before. A triple with a difference of 1 tests whether the rule is really about strictly increasing order or the exact +2 step.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The triple (1, 2, 3) fits, so the exact +2 step is wrong. The rule may just require increasing order, so I'll test a strictly decreasing triple.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both (1,2,3) and (2,4,6) fit, but (3,2,1) does not, so order matters. Scale-invariance or a non-strict ascending rule is still open, so I'll test an ascending triple with irregular gaps that isn't evenly spaced.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    1,
+    5
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "Both (1,2,3) and (2,4,6) fit but (1,5,20) does not, so increasing order alone is not enough. A new hypothesis is that a + b == c, which fits all four results. (4,1,5) is not ascending but satisfies a + b == c, so it separates this from an ordering rule.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "The hypothesis a + b == c fits all five results so far, including the non-ascending (4, 1, 5). I'll test (1, 2, 4), which is ascending but has a + b != c, so the rule should reject it if a + b == c is correct.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    -3,
+    7
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "a + b == c fits all five results so far, including the non-ascending (4, 1, 5) and the rejected (1, 2, 4). I'll test a triple with a negative number and non-trivial values, where a + b == c holds, to check that the sum rule survives outside the small positive cases.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    5,
+    9
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "a + b == c fits all six results so far. I'll test (3, 5, 9), where a + b = 8 but c = 9, so the sum rule predicts no fit. A yes here would point to a different rule.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    20,
+    13,
+    33
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "a + b == c fits all seven results so far, including the negative case (10, -3, 7) and the rejection of (3, 5, 9). With my last experiment I'll test a larger triple where the sum rule predicts a fit, to check it holds beyond small numbers.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b == c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The experimenter's guess is that each number is 2 more than the one before. A triple with a difference of 1 tests whether the rule is really about strictly increasing order or the exact +2 step.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The triple (1, 2, 3) fits, so the exact +2 step is wrong. The rule may just require increasing order, so I'll test a strictly decreasing triple.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1,2,3) and (2,4,6) fit, but (3,2,1) does not, so order matters. Scale-invariance or a non-strict ascending rule is still open, so I'll test an ascending triple with irregular gaps that isn't evenly spaced.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1,2,3) and (2,4,6) fit but (1,5,20) does not, so increasing order alone is not enough. A new hypothesis is that a + b == c, which fits all four results. (4,1,5) is not ascending but satisfies a + b == c, so it separates this from an ordering rule.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [4, 1, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 1, 5): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a + b == c fits all five results so far, including the non-ascending (4, 1, 5). I'll test (1, 2, 4), which is ascending but has a + b != c, so the rule should reject it if a + b == c is correct.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + b == c fits all five results so far, including the non-ascending (4, 1, 5) and the rejected (1, 2, 4). I'll test a triple with a negative number and non-trivial values, where a + b == c holds, to check that the sum rule survives outside the small positive cases.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [10, -3, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, -3, 7): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + b == c fits all six results so far. I'll test (3, 5, 9), where a + b = 8 but c = 9, so the sum rule predicts no fit. A yes here would point to a different rule.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [3, 5, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 5, 9): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + b == c fits all seven results so far, including the negative case (10, -3, 7) and the rejection of (3, 5, 9). With my last experiment I'll test a larger triple where the sum rule predicts a fit, to check it holds beyond small numbers.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [20, 13, 33]}"
+  },
+  {
+   "role": "user",
+   "content": "(20, 13, 33): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All eight experiments are consistent with a + b == c: the seven informative results fit, including the negative case (10, -3, 7) and the large case (20, 13, 33), and the rejections (1, 2, 4), (3, 5, 9), (1, 5, 20), (3, 2, 1) all violate it. The experiments are exhausted, so I'll state the rule.\", \"action\": \"answer\", \"rule\": \"a + b == c\"}"
+  }
+ ],
+ "repeat": 3
+}

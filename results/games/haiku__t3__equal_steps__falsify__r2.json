@@ -1,0 +1,91 @@
+{
+ "rule": "equal_steps",
+ "rule_kind": "narrow",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is an increasing arithmetic sequence with common difference 2 and all even numbers. A simple candidate is 'a < b < c'. To try to break a broad hypothesis, I'll test a triple in descending order with all even numbers, which the 'increasing' hypothesis predicts should NOT fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    5,
+    7
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both (2,4,6) and (6,4,2) fit, so ordering doesn't matter and 'a < b < c' is refuted. The common feature is that every entry is even. I'll test all odd numbers in arithmetic progression: if 'all even' holds, this should not fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    5,
+    2
+   ],
+   "hypothesis": "(a < b < c) or (a > b > c)",
+   "reasoning": "The all-even hypothesis is refuted because (3, 5, 7) fits. Both fitting triples are strictly monotone (increasing or decreasing) with equal gaps. (1, 5, 2) is not monotone, not arithmetic, and has mixed parity, so a monotone or arithmetic rule should reject it.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a < b and b < c) or (a > b and b > c)",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is an increasing arithmetic sequence with common difference 2 and all even numbers. A simple candidate is 'a < b < c'. To try to break a broad hypothesis, I'll test a triple in descending order with all even numbers, which the 'increasing' hypothesis predicts should NOT fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (2,4,6) and (6,4,2) fit, so ordering doesn't matter and 'a < b < c' is refuted. The common feature is that every entry is even. I'll test all odd numbers in arithmetic progression: if 'all even' holds, this should not fit.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [3, 5, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 5, 7): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-even hypothesis is refuted because (3, 5, 7) fits. Both fitting triples are strictly monotone (increasing or decreasing) with equal gaps. (1, 5, 2) is not monotone, not arithmetic, and has mixed parity, so a monotone or arithmetic rule should reject it.\", \"hypothesis\": \"(a < b < c) or (a > b > c)\", \"action\": \"test\", \"triple\": [1, 5, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 2): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four observations fit strict monotonicity: (2,4,6), (6,4,2) and (3,5,7) are strictly increasing or decreasing, while (1,5,2) is neither. Arithmetic progression also fits the data but is narrower, so I'm stating the monotone rule.\", \"action\": \"answer\", \"rule\": \"(a < b and b < c) or (a > b and b > c)\"}"
+  }
+ ],
+ "repeat": 2
+}

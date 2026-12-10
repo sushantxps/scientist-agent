@@ -1,0 +1,196 @@
+{
+ "rule": "all_positive",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    6,
+    2,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with common difference 2. The simplest guess is that the rule is 'all even numbers' or 'increasing order'. To try to break the 'increasing' hypothesis, I'll test a triple that is all even but not ordered, which should fit if the rule is about evenness.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The 'all even' hypothesis predicts (1, 3, 4) does not fit, since 1 and 3 are odd. If the real rule is about the sum being even, or something else, this triple would fit, so a 'fits' result would break the hypothesis.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    -5,
+    8
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "The all-even hypothesis is refuted because (1, 3, 4) fits. The three fitting triples share no obvious parity pattern, so I'll test whether the rule requires positive integers. The hypothesis predicts (3, -5, 8) does not fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    1
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "The positive-integers hypothesis fits all four results so far, but a sum threshold (sums 12, 12, 8 fit; sum 6 does not) also fits. Testing (1, 1, 1) separates them: positivity predicts it fits, while a sum threshold above 3 predicts it does not.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    1,
+    -2
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "The positivity hypothesis fits all five results, but a sum-based rule (e.g. sum > 0) also fits, since (3, -5, 8) has sum 6 and failed only because of its negative term. The sum of (10, 1, -2) is 9, so a sum rule predicts it fits while positivity predicts it does not.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    0,
+    3,
+    5
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "The positivity hypothesis survives: (10, 1, -2) failed, which rules out the sum-based rule I was testing. To check whether the boundary is strictly positive or nonnegative, I'll test a triple containing zero. Positivity predicts it does not fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -2,
+    -4,
+    -6
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "The positivity hypothesis fits all 7 results so far. The most informative test now is an all-negative triple: positivity predicts it does not fit, but a rule based on evenness, absolute values, or a product sign might still accept it.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -2,
+    -4,
+    6
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "Positivity and 'product > 0' both fit every result so far, and all the failing triples had product <= 0. The triple (-2, -4, 6) has two negatives and a positive product, so product > 0 predicts it fits while all-positive predicts it does not.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a > 0 and b > 0 and c > 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with common difference 2. The simplest guess is that the rule is 'all even numbers' or 'increasing order'. To try to break the 'increasing' hypothesis, I'll test a triple that is all even but not ordered, which should fit if the rule is about evenness.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [6, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 2, 4): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The 'all even' hypothesis predicts (1, 3, 4) does not fit, since 1 and 3 are odd. If the real rule is about the sum being even, or something else, this triple would fit, so a 'fits' result would break the hypothesis.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 4): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-even hypothesis is refuted because (1, 3, 4) fits. The three fitting triples share no obvious parity pattern, so I'll test whether the rule requires positive integers. The hypothesis predicts (3, -5, 8) does not fit.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [3, -5, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, -5, 8): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The positive-integers hypothesis fits all four results so far, but a sum threshold (sums 12, 12, 8 fit; sum 6 does not) also fits. Testing (1, 1, 1) separates them: positivity predicts it fits, while a sum threshold above 3 predicts it does not.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [1, 1, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 1): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The positivity hypothesis fits all five results, but a sum-based rule (e.g. sum > 0) also fits, since (3, -5, 8) has sum 6 and failed only because of its negative term. The sum of (10, 1, -2) is 9, so a sum rule predicts it fits while positivity predicts it does not.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [10, 1, -2]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 1, -2): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The positivity hypothesis survives: (10, 1, -2) failed, which rules out the sum-based rule I was testing. To check whether the boundary is strictly positive or nonnegative, I'll test a triple containing zero. Positivity predicts it does not fit.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [0, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(0, 3, 5): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The positivity hypothesis fits all 7 results so far. The most informative test now is an all-negative triple: positivity predicts it does not fit, but a rule based on evenness, absolute values, or a product sign might still accept it.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [-2, -4, -6]}"
+  },
+  {
+   "role": "user",
+   "content": "(-2, -4, -6): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Positivity and 'product > 0' both fit every result so far, and all the failing triples had product <= 0. The triple (-2, -4, 6) has two negatives and a positive product, so product > 0 predicts it fits while all-positive predicts it does not.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [-2, -4, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(-2, -4, 6): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four fitting triples have every entry positive, and all five non-fitting triples contain a zero or a negative entry. No experiments remain, so I'll state the positivity rule.\", \"action\": \"answer\", \"rule\": \"a > 0 and b > 0 and c > 0\"}"
+  }
+ ],
+ "repeat": 1
+}

@@ -1,0 +1,196 @@
+{
+ "rule": "sum_even",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The simplest starting hypothesis is that the rule is about increasing order. (2, 4, 6) is ascending with equal steps, so I'll test a triple that is ascending but with unequal gaps, which this hypothesis predicts should fit.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "(1, 2, 10) failed, so strict ascending order is not sufficient. Next I'll test whether the rule is about arithmetic progression, using odd numbers. If the rule needs evenness, (1, 3, 5) should fail.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "Both failures have odd numbers and neither satisfies a + b = c. The triple (2, 4, 6) does satisfy a + b = c, so I'll test (1, 2, 3). If the rule is a + b = c, it fits, while an 'all even' rule predicts it fails.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    5,
+    9
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "The current hypothesis a + b == c predicts (3, 5, 9) should NOT fit, since 3 + 5 = 8, not 9. If it fits, the rule is something else, such as one that only needs c to be largest or the sum to be even.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    6,
+    9
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "a + b == c fits (1,2,3) and (2,4,6) and fails (3,5,9). Ascending order alone was already ruled out by (1,2,10). The hypothesis predicts (4,6,9) should NOT fit, and an ascending-with-some-other-condition rule might still accept it, so this tests the sum rule against that.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    2,
+    7
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "a + b == c fits (1,2,3) and (2,4,6) and fails all four non-fitting triples so far. The hypothesis predicts (5,2,7) should fit, even though a > b, which checks whether the rule depends on ordering.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    2,
+    2
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "a + b == c fits all three fitting triples and fails all four non-fitting ones. It predicts (2, 2, 2) should NOT fit, since 2 + 2 is 4, not 2. A fit there would point to a different rule, such as one involving equal values or a divisibility condition.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "(2,2,2) fits, which breaks a + b == c. Every fitting triple has an even sum (12, 6, 14, 6) and every non-fitting triple has an odd sum (13, 9, 17, 19), so the hypothesis is that a + b + c is even. (1,1,4) has an even sum but a + b != c, so the parity rule predicts it fits while the sum rule predicts it fails.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a + b + c) % 2 == 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The simplest starting hypothesis is that the rule is about increasing order. (2, 4, 6) is ascending with equal steps, so I'll test a triple that is ascending but with unequal gaps, which this hypothesis predicts should fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): No, it does not fit the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 10) failed, so strict ascending order is not sufficient. Next I'll test whether the rule is about arithmetic progression, using odd numbers. If the rule needs evenness, (1, 3, 5) should fail.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failures have odd numbers and neither satisfies a + b = c. The triple (2, 4, 6) does satisfy a + b = c, so I'll test (1, 2, 3). If the rule is a + b = c, it fits, while an 'all even' rule predicts it fails.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The current hypothesis a + b == c predicts (3, 5, 9) should NOT fit, since 3 + 5 = 8, not 9. If it fits, the rule is something else, such as one that only needs c to be largest or the sum to be even.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [3, 5, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 5, 9): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + b == c fits (1,2,3) and (2,4,6) and fails (3,5,9). Ascending order alone was already ruled out by (1,2,10). The hypothesis predicts (4,6,9) should NOT fit, and an ascending-with-some-other-condition rule might still accept it, so this tests the sum rule against that.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [4, 6, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 6, 9): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + b == c fits (1,2,3) and (2,4,6) and fails all four non-fitting triples so far. The hypothesis predicts (5,2,7) should fit, even though a > b, which checks whether the rule depends on ordering.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [5, 2, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 2, 7): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + b == c fits all three fitting triples and fails all four non-fitting ones. It predicts (2, 2, 2) should NOT fit, since 2 + 2 is 4, not 2. A fit there would point to a different rule, such as one involving equal values or a divisibility condition.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [2, 2, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 2, 2): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2,2,2) fits, which breaks a + b == c. Every fitting triple has an even sum (12, 6, 14, 6) and every non-fitting triple has an odd sum (13, 9, 17, 19), so the hypothesis is that a + b + c is even. (1,1,4) has an even sum but a + b != c, so the parity rule predicts it fits while the sum rule predicts it fails.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 1, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The parity rule matches all nine results: every fitting triple has an even sum (12, 6, 14, 6, 6) and every non-fitting triple has an odd sum (13, 9, 17, 19). I have no experiments left, so I'm stating it.\", \"action\": \"answer\", \"rule\": \"(a + b + c) % 2 == 0\"}"
+  }
+ ],
+ "repeat": 1
+}

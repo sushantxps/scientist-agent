@@ -1,0 +1,91 @@
+{
+ "rule": "sum_even",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    2,
+    6,
+    8
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(2, 4, 6) is an ascending arithmetic sequence with even numbers. To distinguish between simple hypotheses like 'all even' versus 'increasing by 2', I'll test a triple that is all even but not evenly spaced.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both (2,4,6) and (2,6,8) are all even, so I'll test an all-odd triple. If it fits, the evenness hypothesis is wrong; if not, it supports all-even.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    3,
+    6,
+    9
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "All-even fits both (2,4,6) and (2,6,8) and rejects (1,3,5). Next I'll test (3,6,9), which is all multiples of 3 but not even, to see whether evenness is really the key or whether a different divisibility or ordering pattern explains the data.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b % 2 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is an ascending arithmetic sequence with even numbers. To distinguish between simple hypotheses like 'all even' versus 'increasing by 2', I'll test a triple that is all even but not evenly spaced.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [2, 6, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 6, 8): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (2,4,6) and (2,6,8) are all even, so I'll test an all-odd triple. If it fits, the evenness hypothesis is wrong; if not, it supports all-even.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All-even fits both (2,4,6) and (2,6,8) and rejects (1,3,5). Next I'll test (3,6,9), which is all multiples of 3 but not even, to see whether evenness is really the key or whether a different divisibility or ordering pattern explains the data.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [3, 6, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 6, 9): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"My all-even hypothesis failed because (3, 6, 9) fits but is not all even. The middle value is even in all three fitting triples and odd in the rejected (1, 3, 5), so the best fit is that b is even. I have no experiments left, so this is my best-supported guess.\", \"action\": \"answer\", \"rule\": \"b % 2 == 0\"}"
+  }
+ ],
+ "repeat": 1
+}

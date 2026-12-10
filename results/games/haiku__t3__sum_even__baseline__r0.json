@@ -1,0 +1,91 @@
+{
+ "rule": "sum_even",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The known fit (2, 4, 6) is an increasing even-step sequence. I'll test a triple that is increasing but not evenly spaced, to see whether the rule is just ordering.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    5,
+    7
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "The triple (1, 2, 10) failed, so simple increasing order is not the rule. I'll test an arithmetic progression with odd terms, which separates the 'equal spacing' idea from the 'all even' and 'a+b=c' ideas.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    6,
+    2,
+    10
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both failed triples had odd or non-doubling structure. The remaining candidates include 'all entries even', 'a + b == c', and 'b == 2a'. The triple (6, 2, 10) is all even but unordered, and it fails a + b == c and b == 2a, so a fit would support 'all even' and a no-fit would rule it out.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The known fit (2, 4, 6) is an increasing even-step sequence. I'll test a triple that is increasing but not evenly spaced, to see whether the rule is just ordering.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The triple (1, 2, 10) failed, so simple increasing order is not the rule. I'll test an arithmetic progression with odd terms, which separates the 'equal spacing' idea from the 'all even' and 'a+b=c' ideas.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [3, 5, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 5, 7): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failed triples had odd or non-doubling structure. The remaining candidates include 'all entries even', 'a + b == c', and 'b == 2a'. The triple (6, 2, 10) is all even but unordered, and it fails a + b == c and b == 2a, so a fit would support 'all even' and a no-fit would rule it out.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [6, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 2, 10): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three experiments are used. (2, 4, 6) and (6, 2, 10) fit, while (1, 2, 10), (3, 5, 7) did not. The simplest rule consistent with all of these is that every entry is even.\", \"action\": \"answer\", \"rule\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\"}"
+  }
+ ],
+ "repeat": 0
+}

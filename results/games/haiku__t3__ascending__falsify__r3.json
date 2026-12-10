@@ -1,0 +1,91 @@
+{
+ "rule": "ascending",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with common difference 2 and all even numbers. The simplest guess is 'all even', but a broader guess is 'strictly increasing'. A test that breaks 'all even' while staying increasing is a good first probe: (1, 3, 5) is increasing and odd, so 'all even' predicts no fit while 'increasing' predicts a fit.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 3, 5) fitting rules out 'all even', so 'strictly increasing' survives. To try to break it, I'll test a triple that is strictly increasing but with a large, irregular gap and non-positive/mixed-sign values only if needed; a cleaner break is a triple that is increasing with non-uniform spacing and large numbers. If 'a < b < c' is right, this should fit; if the rule needs equal spacing or a different ordering condition, it may not.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "a < b < c predicts that the descending triple (3, 2, 1) should NOT fit. If it does fit, the rule is looser than strict ordering, so this is a useful test.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < b < c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with common difference 2 and all even numbers. The simplest guess is 'all even', but a broader guess is 'strictly increasing'. A test that breaks 'all even' while staying increasing is a good first probe: (1, 3, 5) is increasing and odd, so 'all even' predicts no fit while 'increasing' predicts a fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 3, 5) fitting rules out 'all even', so 'strictly increasing' survives. To try to break it, I'll test a triple that is strictly increasing but with a large, irregular gap and non-positive/mixed-sign values only if needed; a cleaner break is a triple that is increasing with non-uniform spacing and large numbers. If 'a < b < c' is right, this should fit; if the rule needs equal spacing or a different ordering condition, it may not.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b < c predicts that the descending triple (3, 2, 1) should NOT fit. If it does fit, the rule is looser than strict ordering, so this is a useful test.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three experiments fit my hypothesis 'a < b < c' except the descending triple, which was correctly rejected. The data (2,4,6), (1,3,5), (1,2,10) fit and (3,2,1) does not, consistent with strict increase. No experiments remain, so I state the rule.\", \"action\": \"answer\", \"rule\": \"a < b < c\"}"
+  }
+ ],
+ "repeat": 3
+}

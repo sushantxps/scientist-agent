@@ -1,0 +1,196 @@
+{
+ "rule": "equal_steps",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the known fit (2, 4, 6), I'll test a triple that is ascending by a constant step but with different values, to see whether the rule is about arithmetic progression or about evenness.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both (2,4,6) and (1,2,3) fit, so ascending order alone may be enough. I'll test a triple that is strictly descending to check whether ordering matters at all.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    1,
+    2
+   ],
+   "hypothesis": "a < b < c or a > b > c",
+   "reasoning": "Both ascending (1,2,3) and descending (6,4,2) fit, so strict ordering is not the rule. I'll test an unordered triple of odd and even numbers to see whether the rule is about order, parity, or something looser.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "(a < b < c) or (a > b > c)",
+   "reasoning": "The data so far fit a monotonic rule (strictly ascending or descending), and (3, 1, 2) failed because it is not monotonic. To test that, I'll try a strictly ascending triple with irregular gaps and no arithmetic step, which should fit if monotonicity is the rule.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "2*b == a + c",
+   "reasoning": "The fits so far are (2,4,6), (1,2,3) and (6,4,2), and the failures are (3,1,2) and (1,5,20). A likely rule is that b is the midpoint of a and c (arithmetic progression), which (1,5,20) violates. (1,2,4) is ascending but not an arithmetic progression, so it should fail if that is the rule.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    7,
+    4
+   ],
+   "hypothesis": "2*b == a + c",
+   "reasoning": "The arithmetic-progression hypothesis (2*b == a + c) fits all six data points so far. To test it against a different step size, I'll try a descending progression with step -3 that is not built from the earlier numbers.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -3,
+    0,
+    3
+   ],
+   "hypothesis": "2*b == a + c",
+   "reasoning": "The arithmetic-progression hypothesis has fit every test so far. I'll check it with a progression that uses negative numbers and an odd common difference, which it predicts should fit.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    7,
+    2,
+    -3
+   ],
+   "hypothesis": "2*b == a + c",
+   "reasoning": "The arithmetic-progression hypothesis (2*b == a + c) has fit every test so far, including the failures. With one experiment left, I'll check a descending progression with a large negative step and a non-obvious common difference, which it predicts should fit.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "2*b == a + c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the known fit (2, 4, 6), I'll test a triple that is ascending by a constant step but with different values, to see whether the rule is about arithmetic progression or about evenness.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (2,4,6) and (1,2,3) fit, so ascending order alone may be enough. I'll test a triple that is strictly descending to check whether ordering matters at all.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both ascending (1,2,3) and descending (6,4,2) fit, so strict ordering is not the rule. I'll test an unordered triple of odd and even numbers to see whether the rule is about order, parity, or something looser.\", \"hypothesis\": \"a < b < c or a > b > c\", \"action\": \"test\", \"triple\": [3, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 1, 2): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The data so far fit a monotonic rule (strictly ascending or descending), and (3, 1, 2) failed because it is not monotonic. To test that, I'll try a strictly ascending triple with irregular gaps and no arithmetic step, which should fit if monotonicity is the rule.\", \"hypothesis\": \"(a < b < c) or (a > b > c)\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The fits so far are (2,4,6), (1,2,3) and (6,4,2), and the failures are (3,1,2) and (1,5,20). A likely rule is that b is the midpoint of a and c (arithmetic progression), which (1,5,20) violates. (1,2,4) is ascending but not an arithmetic progression, so it should fail if that is the rule.\", \"hypothesis\": \"2*b == a + c\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The arithmetic-progression hypothesis (2*b == a + c) fits all six data points so far. To test it against a different step size, I'll try a descending progression with step -3 that is not built from the earlier numbers.\", \"hypothesis\": \"2*b == a + c\", \"action\": \"test\", \"triple\": [10, 7, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 7, 4): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The arithmetic-progression hypothesis has fit every test so far. I'll check it with a progression that uses negative numbers and an odd common difference, which it predicts should fit.\", \"hypothesis\": \"2*b == a + c\", \"action\": \"test\", \"triple\": [-3, 0, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(-3, 0, 3): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The arithmetic-progression hypothesis (2*b == a + c) has fit every test so far, including the failures. With one experiment left, I'll check a descending progression with a large negative step and a non-obvious common difference, which it predicts should fit.\", \"hypothesis\": \"2*b == a + c\", \"action\": \"test\", \"triple\": [7, 2, -3]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 2, -3): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All experiments fit 2*b == a + c: the fits (2,4,6), (10,7,4), (-3,0,3), (7,2,-3), and the failures (3,1,2), (1,5,20), (1,2,4) are all consistent with it. Ascending and descending orders both fit, so the rule is about the middle term being the average of the outer two.\", \"action\": \"answer\", \"rule\": \"2*b == a + c\"}"
+  }
+ ],
+ "repeat": 2
+}

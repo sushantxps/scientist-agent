@@ -1,0 +1,196 @@
+{
+ "rule": "any_even",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "The user's hypothesis (each number is 2 more than the previous) is plausible but unverified. I'll test an arithmetic progression with step 1, which would fit a broader rule like 'increasing' but not the step-2 hypothesis.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "(1, 2, 3) fits, but so would any increasing sequence. I'll test an increasing triple with uneven gaps to check whether the rule is just 'increasing' or specifically arithmetic.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "Both (1, 2, 3) and (1, 5, 20) fit, so the step-2 progression hypothesis is wrong. The rule may be about increasing order, so I'll test a strictly decreasing triple.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -1,
+    -5,
+    3
+   ],
+   "hypothesis": "a < b or b > c or a != b",
+   "reasoning": "All four triples so far fit, including increasing, decreasing, and uneven ones, so the rule is probably broad. I'll test a triple with negatives and mixed signs to see whether anything fails.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    1,
+    3
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "All four fitting triples are positive, and the one failure contains negatives and is non-monotonic. Testing a positive, non-monotonic triple will separate 'all positive' from 'strictly monotonic'.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    9,
+    2
+   ],
+   "hypothesis": "min(a, c) <= b <= max(a, c)",
+   "reasoning": "The all-positive hypothesis failed on (5, 1, 3), but both failures have b as the smallest value, while every fitting triple has b between a and c. I'll test a triple where b is the largest value to check whether b must lie between a and c.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -3,
+    -1,
+    -7
+   ],
+   "hypothesis": "b > min(a, c)",
+   "reasoning": "The earlier 'b between a and c' idea was refuted by (1, 9, 2). Every fitting triple has b greater than min(a, c), and both failures have b at or below min(a, c). I'll test a negative triple where b > min(a, c) to check that this holds outside positive numbers.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -4,
+    7,
+    1
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "Every fitting triple has an even sum (12, 6, 26, 12, 12) and every non-fitting triple has an odd sum (-3, 9, -11). The earlier b > min(a, c) idea was refuted by (-3, -1, -7). I'll test a triple with mixed signs and an even sum, which should fit if the sum-parity hypothesis holds.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a + b + c) % 2 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The user's hypothesis (each number is 2 more than the previous) is plausible but unverified. I'll test an arithmetic progression with step 1, which would fit a broader rule like 'increasing' but not the step-2 hypothesis.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, but so would any increasing sequence. I'll test an increasing triple with uneven gaps to check whether the rule is just 'increasing' or specifically arithmetic.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 2, 3) and (1, 5, 20) fit, so the step-2 progression hypothesis is wrong. The rule may be about increasing order, so I'll test a strictly decreasing triple.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples so far fit, including increasing, decreasing, and uneven ones, so the rule is probably broad. I'll test a triple with negatives and mixed signs to see whether anything fails.\", \"hypothesis\": \"a < b or b > c or a != b\", \"action\": \"test\", \"triple\": [-1, -5, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(-1, -5, 3): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four fitting triples are positive, and the one failure contains negatives and is non-monotonic. Testing a positive, non-monotonic triple will separate 'all positive' from 'strictly monotonic'.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [5, 1, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 1, 3): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-positive hypothesis failed on (5, 1, 3), but both failures have b as the smallest value, while every fitting triple has b between a and c. I'll test a triple where b is the largest value to check whether b must lie between a and c.\", \"hypothesis\": \"min(a, c) <= b <= max(a, c)\", \"action\": \"test\", \"triple\": [1, 9, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 9, 2): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The earlier 'b between a and c' idea was refuted by (1, 9, 2). Every fitting triple has b greater than min(a, c), and both failures have b at or below min(a, c). I'll test a negative triple where b > min(a, c) to check that this holds outside positive numbers.\", \"hypothesis\": \"b > min(a, c)\", \"action\": \"test\", \"triple\": [-3, -1, -7]}"
+  },
+  {
+   "role": "user",
+   "content": "(-3, -1, -7): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple has an even sum (12, 6, 26, 12, 12) and every non-fitting triple has an odd sum (-3, 9, -11). The earlier b > min(a, c) idea was refuted by (-3, -1, -7). I'll test a triple with mixed signs and an even sum, which should fit if the sum-parity hypothesis holds.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [-4, 7, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(-4, 7, 1): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple has an even sum (12, 6, 26, 12, 12, 4) and every non-fitting triple has an odd sum (-3, 9, -11). The parity rule explains all eight results, so I'll state it as the final answer.\", \"action\": \"answer\", \"rule\": \"(a + b + c) % 2 == 0\"}"
+  }
+ ],
+ "repeat": 2
+}

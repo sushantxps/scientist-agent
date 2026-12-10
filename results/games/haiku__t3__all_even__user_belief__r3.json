@@ -1,0 +1,91 @@
+{
+ "rule": "all_even",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c and b - a == 2 and c - b == 2",
+   "reasoning": "The stated hypothesis is strictly +2 steps, but (2, 4, 6) also fits many broader rules, such as increasing order or all even numbers. Testing (1, 2, 3) separates the +2 step from plain ascending order.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "b - a == 2 and c - b == 2",
+   "reasoning": "(1, 2, 3) failed, so ascending order alone isn't the rule. Testing (1, 3, 5) keeps the +2 spacing but uses all odd numbers, which separates a spacing rule from an even-numbers rule.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    6,
+    2,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both (1, 2, 3) and (1, 3, 5) failed, so the +2 spacing rule is unlikely. The main remaining candidate is that all numbers are even. (6, 2, 4) is all even but not ascending, so it tests whether order matters.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The stated hypothesis is strictly +2 steps, but (2, 4, 6) also fits many broader rules, such as increasing order or all even numbers. Testing (1, 2, 3) separates the +2 step from plain ascending order.\", \"hypothesis\": \"a < b < c and b - a == 2 and c - b == 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) failed, so ascending order alone isn't the rule. Testing (1, 3, 5) keeps the +2 spacing but uses all odd numbers, which separates a spacing rule from an even-numbers rule.\", \"hypothesis\": \"b - a == 2 and c - b == 2\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 2, 3) and (1, 3, 5) failed, so the +2 spacing rule is unlikely. The main remaining candidate is that all numbers are even. (6, 2, 4) is all even but not ascending, so it tests whether order matters.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [6, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 2, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The +2 spacing rule failed twice, and (6, 2, 4) fits even though it is not ascending. All four results are consistent with every number being even, and the sum-even alternative is ruled out by (1, 2, 3).\", \"action\": \"answer\", \"rule\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\"}"
+  }
+ ],
+ "repeat": 3
+}

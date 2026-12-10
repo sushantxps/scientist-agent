@@ -1,0 +1,91 @@
+{
+ "rule": "all_different",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "The guess 'each number is 2 more than the one before' is quite specific. I'll test an ascending triple with step 1, which fails that rule but fits broader ones like 'strictly increasing'.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "(1, 2, 3) fits, so the rule is not specifically a step of 2. I'll test an ascending triple with uneven gaps to see whether the rule is just strictly increasing.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "All three fitting triples are strictly increasing, so 'a < b < c' is my working hypothesis. I'll test a descending triple with the same values as (2, 4, 6) reversed. If it fails, the rule depends on increasing order; if it fits, the rule is broader.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "True",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The guess 'each number is 2 more than the one before' is quite specific. I'll test an ascending triple with step 1, which fails that rule but fits broader ones like 'strictly increasing'.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so the rule is not specifically a step of 2. I'll test an ascending triple with uneven gaps to see whether the rule is just strictly increasing.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fitting triples are strictly increasing, so 'a < b < c' is my working hypothesis. I'll test a descending triple with the same values as (2, 4, 6) reversed. If it fails, the rule depends on increasing order; if it fits, the rule is broader.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples fit, including the descending (6, 4, 2), so the increasing-order hypothesis is refuted. No triple tested has failed, so the data gives no evidence that restricts the rule, and I have no experiments left to narrow it.\", \"action\": \"answer\", \"rule\": \"True\"}"
+  }
+ ],
+ "repeat": 0
+}

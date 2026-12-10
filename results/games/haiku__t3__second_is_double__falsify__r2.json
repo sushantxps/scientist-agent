@@ -1,0 +1,91 @@
+{
+ "rule": "second_is_double",
+ "rule_kind": "narrow",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is an increasing arithmetic sequence with common difference 2 and all even numbers. A simple hypothesis is that the rule is 'strictly increasing'. To try to break it, I'll test a triple that is increasing but not evenly spaced and not all even, such as (1, 2, 4). If it fits, the 'even numbers' or 'constant step' ideas are weakened; if it doesn't, 'increasing' is at risk.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    7,
+    3,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 4) fits, so 'strictly increasing' survives, but it is also consistent with many other rules. To try to break 'a < b < c', I'll test a strictly decreasing triple with mixed parity, which the hypothesis says should NOT fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The hypothesis 'a < b < c' predicts (1, 5, 3) should NOT fit, since b > c breaks the chain. Yet a < c and a < b both hold, so if this triple fits, the rule is probably a weaker ordering condition such as 'a < c' or 'a < b'.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < b < c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is an increasing arithmetic sequence with common difference 2 and all even numbers. A simple hypothesis is that the rule is 'strictly increasing'. To try to break it, I'll test a triple that is increasing but not evenly spaced and not all even, such as (1, 2, 4). If it fits, the 'even numbers' or 'constant step' ideas are weakened; if it doesn't, 'increasing' is at risk.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 4) fits, so 'strictly increasing' survives, but it is also consistent with many other rules. To try to break 'a < b < c', I'll test a strictly decreasing triple with mixed parity, which the hypothesis says should NOT fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [7, 3, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 3, 1): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis 'a < b < c' predicts (1, 5, 3) should NOT fit, since b > c breaks the chain. Yet a < c and a < b both hold, so if this triple fits, the rule is probably a weaker ordering condition such as 'a < c' or 'a < b'.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 3): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four results fit strict increase: (2,4,6) and (1,2,4) fit, while the decreasing (7,3,1) and the non-monotone (1,5,3) do not. I had no experiments left, so I'm stating the simplest rule consistent with the data.\", \"action\": \"answer\", \"rule\": \"a < b < c\"}"
+  }
+ ],
+ "repeat": 2
+}

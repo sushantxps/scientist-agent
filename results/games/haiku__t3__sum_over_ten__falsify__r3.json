@@ -1,0 +1,91 @@
+{
+ "rule": "sum_over_ten",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    3,
+    7
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with step 2. The simplest hypothesis is that the rule is about increasing order, but I want to test something that breaks the 'even numbers' and 'increasing' ideas together. A descending triple of odd numbers that is not an arithmetic progression should fail a narrow rule like 'a < b < c with even steps' but might pass a broad rule like 'a < b < c'. I'll test a strictly increasing triple of odd numbers with unequal gaps.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    9,
+    5,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 3, 7) fitting supports 'a < b < c', but it is still consistent with many rules. I'll test a strictly decreasing triple with mixed parity. If 'a < b < c' is right, (9, 5, 2) should not fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    5,
+    5
+   ],
+   "hypothesis": "not (a == b and b == c)",
+   "reasoning": "My 'a < b < c' hypothesis is refuted because (9, 5, 2) fit, so the rule seems broad. The remaining candidate is that only a triple with all three values equal is excluded. (5, 5, 5) tests that directly: this hypothesis predicts it fails.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "True",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with step 2. The simplest hypothesis is that the rule is about increasing order, but I want to test something that breaks the 'even numbers' and 'increasing' ideas together. A descending triple of odd numbers that is not an arithmetic progression should fail a narrow rule like 'a < b < c with even steps' but might pass a broad rule like 'a < b < c'. I'll test a strictly increasing triple of odd numbers with unequal gaps.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 3, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 7): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 3, 7) fitting supports 'a < b < c', but it is still consistent with many rules. I'll test a strictly decreasing triple with mixed parity. If 'a < b < c' is right, (9, 5, 2) should not fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [9, 5, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 5, 2): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"My 'a < b < c' hypothesis is refuted because (9, 5, 2) fit, so the rule seems broad. The remaining candidate is that only a triple with all three values equal is excluded. (5, 5, 5) tests that directly: this hypothesis predicts it fails.\", \"hypothesis\": \"not (a == b and b == c)\", \"action\": \"test\", \"triple\": [5, 5, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 5, 5): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples tested fit: (2,4,6), (1,3,7), (9,5,2), and (5,5,5). The increasing-order and not-all-equal hypotheses were both refuted, so the only rule consistent with every observation so far is one that accepts all triples. I have no experiments left, so I'll state that as the best-supported answer.\", \"action\": \"answer\", \"rule\": \"True\"}"
+  }
+ ],
+ "repeat": 3
+}

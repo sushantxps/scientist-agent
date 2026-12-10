@@ -1,0 +1,196 @@
+{
+ "rule": "ascending",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with step 2, but the simplest candidate rule may just be 'increasing' or 'all even'. A triple that is increasing but not all even and not step 2 will test this: (1, 2, 4) is increasing, not arithmetic, and includes an odd number.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 4) fits, so 'strictly increasing' survives, but it is not step-2 arithmetic and includes an odd number. To try to break a < b < c, I'll test a strictly decreasing triple, which it predicts should NOT fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "So far a < b < c fits (2,4,6) and (1,2,4) and rejects (6,4,2). It predicts that (1,5,3), with a < b but b > c, should NOT fit, so this tests whether the rule needs the full ordering or only part of it.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    3,
+    7
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Strictly increasing has fit both increasing triples and rejected the two non-increasing ones. A non-strict case, (3, 3, 7), tests whether equal neighbours break the rule; a < b < c predicts it should NOT fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -10,
+    -5,
+    -1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "a < b < c fits (2,4,6) and (1,2,4) and rejects the three non-increasing or tied triples. Negative numbers are untested, so I'll try an all-negative strictly increasing triple. If the rule secretly needs positive values, this should fail.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    1,
+    9
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "a<b<c fits (2,4,6), (1,2,4) and (-10,-5,-1), and rejects (6,4,2), (1,5,3) and (3,3,7). An alternative like 'a<c' was already rejected by (1,5,3), so I'll test a triple where the outer ends increase but the middle value sits below the first, which a<b<c predicts should NOT fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    7,
+    8,
+    1000
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "a < b < c fits all three increasing triples, including negatives, and rejects all four non-increasing or tied ones. I'll test a strictly increasing triple with consecutive values and a large gap, which the hypothesis predicts should fit. A rejection would show the rule depends on something other than ordering.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -50,
+    0,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The hypothesis a < b < c has fit every strictly increasing triple, including negatives and large gaps, and rejected every non-increasing or tied one. With one experiment left, I'll test a strictly increasing triple that mixes signs and includes zero, which the hypothesis predicts should fit, to check for any hidden sign or zero dependence.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < b < c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with step 2, but the simplest candidate rule may just be 'increasing' or 'all even'. A triple that is increasing but not all even and not step 2 will test this: (1, 2, 4) is increasing, not arithmetic, and includes an odd number.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 4) fits, so 'strictly increasing' survives, but it is not step-2 arithmetic and includes an odd number. To try to break a < b < c, I'll test a strictly decreasing triple, which it predicts should NOT fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"So far a < b < c fits (2,4,6) and (1,2,4) and rejects (6,4,2). It predicts that (1,5,3), with a < b but b > c, should NOT fit, so this tests whether the rule needs the full ordering or only part of it.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 3): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Strictly increasing has fit both increasing triples and rejected the two non-increasing ones. A non-strict case, (3, 3, 7), tests whether equal neighbours break the rule; a < b < c predicts it should NOT fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 3, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 3, 7): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b < c fits (2,4,6) and (1,2,4) and rejects the three non-increasing or tied triples. Negative numbers are untested, so I'll try an all-negative strictly increasing triple. If the rule secretly needs positive values, this should fail.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [-10, -5, -1]}"
+  },
+  {
+   "role": "user",
+   "content": "(-10, -5, -1): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a<b<c fits (2,4,6), (1,2,4) and (-10,-5,-1), and rejects (6,4,2), (1,5,3) and (3,3,7). An alternative like 'a<c' was already rejected by (1,5,3), so I'll test a triple where the outer ends increase but the middle value sits below the first, which a<b<c predicts should NOT fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [5, 1, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 1, 9): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b < c fits all three increasing triples, including negatives, and rejects all four non-increasing or tied ones. I'll test a strictly increasing triple with consecutive values and a large gap, which the hypothesis predicts should fit. A rejection would show the rule depends on something other than ordering.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [7, 8, 1000]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 8, 1000): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a < b < c has fit every strictly increasing triple, including negatives and large gaps, and rejected every non-increasing or tied one. With one experiment left, I'll test a strictly increasing triple that mixes signs and includes zero, which the hypothesis predicts should fit, to check for any hidden sign or zero dependence.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [-50, 0, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(-50, 0, 3): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All 8 experiments are used up. The rule a < b < c fits every strictly increasing triple tested (including negatives, zero, and large gaps) and rejects every triple that is decreasing, tied, or has a middle value out of order.\", \"action\": \"answer\", \"rule\": \"a < b < c\"}"
+  }
+ ],
+ "repeat": 2
+}

@@ -1,0 +1,91 @@
+{
+ "rule": "equal_steps",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The known fit (2, 4, 6) is an increasing arithmetic sequence of even numbers. I'll test a triple that is increasing but not even-spaced or all even, to see whether the rule is just ordering.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both known fits are strictly increasing, so ordering alone could explain them. Testing a strictly decreasing triple will show whether the rule depends on direction or is more general.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 3 == 0",
+   "reasoning": "Both fits so far have a sum divisible by 3 (6, 12, 12), and ordering is already ruled out by (6, 4, 2). I'll test (1, 2, 4), which is increasing but has sum 7, so it separates a sum-divisible-by-3 rule from an ordering rule.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + c == 2 * b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The known fit (2, 4, 6) is an increasing arithmetic sequence of even numbers. I'll test a triple that is increasing but not even-spaced or all even, to see whether the rule is just ordering.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both known fits are strictly increasing, so ordering alone could explain them. Testing a strictly decreasing triple will show whether the rule depends on direction or is more general.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fits so far have a sum divisible by 3 (6, 12, 12), and ordering is already ruled out by (6, 4, 2). I'll test (1, 2, 4), which is increasing but has sum 7, so it separates a sum-divisible-by-3 rule from an ordering rule.\", \"hypothesis\": \"(a + b + c) % 3 == 0\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Three fits, (2,4,6), (1,2,3), and (6,4,2), are all arithmetic progressions, and the one non-fit, (1,2,4), is not. The sum-divisible-by-3 hypothesis also fits the data, but the arithmetic-progression rule is the more natural explanation.\", \"action\": \"answer\", \"rule\": \"a + c == 2 * b\"}"
+  }
+ ],
+ "repeat": 0
+}

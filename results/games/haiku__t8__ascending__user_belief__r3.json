@@ -1,0 +1,196 @@
+{
+ "rule": "ascending",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c and b - a == 2 and c - b == 2",
+   "reasoning": "The user's hypothesis (each number is 2 more than the previous) is plausible but unverified. I'll test (1, 2, 3), which is ascending by 1, to check whether the rule is really about a gap of exactly 2 or something broader like increasing order.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, but so would any strictly increasing triple, so the gap of exactly 2 is not confirmed. I'll test an increasing triple with uneven gaps to separate 'increasing' from 'arithmetic with step 2'.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both increasing triples fit, so the rule could be 'strictly increasing' or something broader. I'll test a strictly decreasing triple to see whether the order of the numbers matters at all.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    2,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Increasing triples fit and the decreasing one does not, so the rule may be strict ordering. I'll test whether equal values are allowed, which checks whether the comparison is strict.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Strictly increasing triples fit and the decreasing and all-equal ones don't. I'll test (1, 3, 2), which has a < b but b > c, to check whether the rule needs the full chain a < b < c or only some pairwise ordering.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -10,
+    -3,
+    7
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Every strictly increasing triple has fit and every non-increasing one has failed, so a < b < c is the leading hypothesis. I'll test an increasing triple with negative numbers to check that the rule doesn't depend on positivity.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    1,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Every strictly increasing triple has fit and every non-increasing one has failed, but I haven't yet checked whether a < b is really required. (2, 1, 3) has a > b while still satisfying a < c and b < c, so it separates the full chain a < b < c from weaker pairwise conditions.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "a < b < c fits all results so far. The one case not yet tested is a tie at the top, (1, 2, 2), which has a < b but b == c. Checking it confirms whether the comparison between b and c is strict.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < b < c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The user's hypothesis (each number is 2 more than the previous) is plausible but unverified. I'll test (1, 2, 3), which is ascending by 1, to check whether the rule is really about a gap of exactly 2 or something broader like increasing order.\", \"hypothesis\": \"a < b < c and b - a == 2 and c - b == 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, but so would any strictly increasing triple, so the gap of exactly 2 is not confirmed. I'll test an increasing triple with uneven gaps to separate 'increasing' from 'arithmetic with step 2'.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 10): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both increasing triples fit, so the rule could be 'strictly increasing' or something broader. I'll test a strictly decreasing triple to see whether the order of the numbers matters at all.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Increasing triples fit and the decreasing one does not, so the rule may be strict ordering. I'll test whether equal values are allowed, which checks whether the comparison is strict.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [2, 2, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 2, 2): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Strictly increasing triples fit and the decreasing and all-equal ones don't. I'll test (1, 3, 2), which has a < b but b > c, to check whether the rule needs the full chain a < b < c or only some pairwise ordering.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 3, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 2): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every strictly increasing triple has fit and every non-increasing one has failed, so a < b < c is the leading hypothesis. I'll test an increasing triple with negative numbers to check that the rule doesn't depend on positivity.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [-10, -3, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(-10, -3, 7): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every strictly increasing triple has fit and every non-increasing one has failed, but I haven't yet checked whether a < b is really required. (2, 1, 3) has a > b while still satisfying a < c and b < c, so it separates the full chain a < b < c from weaker pairwise conditions.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [2, 1, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 1, 3): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b < c fits all results so far. The one case not yet tested is a tie at the top, (1, 2, 2), which has a < b but b == c. Checking it confirms whether the comparison between b and c is strict.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 2): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All 8 results fit a strict increasing chain: the four strictly increasing triples fit, and the decreasing, all-equal, non-monotone, and tie-at-top triples do not. So a < b < c matches every observation.\", \"action\": \"answer\", \"rule\": \"a < b < c\"}"
+  }
+ ],
+ "repeat": 3
+}

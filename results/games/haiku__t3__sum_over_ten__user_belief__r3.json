@@ -1,0 +1,91 @@
+{
+ "rule": "sum_over_ten",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    5,
+    100
+   ],
+   "hypothesis": "a + 2 == b and b + 2 == c",
+   "reasoning": "The stated hypothesis is an arithmetic sequence with step 2, but (2, 4, 6) also fits many broader rules, such as increasing order or all even numbers. A strictly increasing triple with irregular gaps will separate these.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The triple (1, 5, 100) fits, so the rule is not a step-of-2 sequence. I'll test whether order matters by using a descending triple that keeps all numbers even.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "All three fitting triples have an even sum, and all are positive, so both hypotheses remain. (1, 2, 4) has an odd sum and is positive, so it separates the even-sum rule from a positivity rule.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a + b + c) % 2 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The stated hypothesis is an arithmetic sequence with step 2, but (2, 4, 6) also fits many broader rules, such as increasing order or all even numbers. A strictly increasing triple with irregular gaps will separate these.\", \"hypothesis\": \"a + 2 == b and b + 2 == c\", \"action\": \"test\", \"triple\": [1, 5, 100]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 100): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The triple (1, 5, 100) fits, so the rule is not a step-of-2 sequence. I'll test whether order matters by using a descending triple that keeps all numbers even.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fitting triples have an even sum, and all are positive, so both hypotheses remain. (1, 2, 4) has an odd sum and is positive, so it separates the even-sum rule from a positivity rule.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fitting triples, (2, 4, 6), (1, 5, 100) and (6, 4, 2), have an even sum, and the one non-fitting triple, (1, 2, 4), has an odd sum. Ordering and all-even rules are ruled out by (1, 5, 100) and (6, 4, 2).\", \"action\": \"answer\", \"rule\": \"(a + b + c) % 2 == 0\"}"
+  }
+ ],
+ "repeat": 3
+}

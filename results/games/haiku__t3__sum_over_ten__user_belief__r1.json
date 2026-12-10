@@ -1,0 +1,91 @@
+{
+ "rule": "sum_over_ten",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b - a == 2 and c - b == 2",
+   "reasoning": "The user's hypothesis is an arithmetic sequence with step 2, but (2, 4, 6) also fits many broader rules, such as strictly increasing or even numbers. Testing (1, 2, 3) checks whether the step must be 2.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "b - a == 2 and c - b == 2 and a % 2 == 0",
+   "reasoning": "(1, 2, 3) failed, so an equal step of 2 is not enough on its own. Testing (1, 3, 5) checks whether the rule is a step of 2 with any starting value, or something tied to the even numbers in (2, 4, 6).",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0 and a < b < c",
+   "reasoning": "Both failures start at 1 with odd numbers, so the rule may depend on evenness or on ordering rather than the step of 2. Testing (6, 4, 2) separates 'all even' or 'any order' from 'increasing'.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The user's hypothesis is an arithmetic sequence with step 2, but (2, 4, 6) also fits many broader rules, such as strictly increasing or even numbers. Testing (1, 2, 3) checks whether the step must be 2.\", \"hypothesis\": \"b - a == 2 and c - b == 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) failed, so an equal step of 2 is not enough on its own. Testing (1, 3, 5) checks whether the rule is a step of 2 with any starting value, or something tied to the even numbers in (2, 4, 6).\", \"hypothesis\": \"b - a == 2 and c - b == 2 and a % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failures start at 1 with odd numbers, so the rule may depend on evenness or on ordering rather than the step of 2. Testing (6, 4, 2) separates 'all even' or 'any order' from 'increasing'.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0 and a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The two fitting triples, (2, 4, 6) and (6, 4, 2), are both all-even and not increasing in the second case, so 'strictly increasing' is ruled out. Both rejected triples contain an odd number, so 'all numbers are even' is the simplest rule consistent with all four results.\", \"action\": \"answer\", \"rule\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\"}"
+  }
+ ],
+ "repeat": 1
+}

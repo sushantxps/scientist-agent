@@ -1,0 +1,196 @@
+{
+ "rule": "sum_over_ten",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the known fitting triple (2, 4, 6), I'll test a contrasting triple that is ascending but not evenly spaced, to see whether the rule is simply ascending order or something about even numbers or doubling.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(1, 2, 3) failed, so plain ascending order is not the rule. I'll test the same even numbers in reverse order to check whether order matters at all.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both even triples fit regardless of order, but (1, 2, 3) failed, so I need to separate 'all even' from other ideas. Testing all odd numbers in ascending order, (1, 3, 5), will show whether evenness matters.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    3,
+    4,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "All-even fits and (1, 3, 5) and (1, 2, 3) fail, but a sum-based rule (sum 12 fits, sums 9 and 6 fail) is also possible. Testing (3, 4, 5), which is not all even but has sum 12, separates evenness from the sum.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    6
+   ],
+   "hypothesis": "a + b + c == 12",
+   "reasoning": "(3, 4, 5) fits, so 'all even' is wrong. Every fitting triple so far has sum 12 and every failing triple has a smaller sum, so I'll test (1, 5, 6), which has sum 12 but a middle value of 5 instead of 4.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    5,
+    5
+   ],
+   "hypothesis": "a + b + c == 12",
+   "reasoning": "Every fitting triple so far has sum 12, and every failing triple has a smaller sum. To separate 'sum equals 12' from 'sum at least 12' or 'sum divisible by 3', I'll test (5, 5, 5), which has sum 15.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    0,
+    0,
+    11
+   ],
+   "hypothesis": "a + b + c >= 12",
+   "reasoning": "The data fits 'sum >= 12' but not 'sum == 12', since (5, 5, 5) with sum 15 fit. I'll test (0, 0, 11), which has sum 11 and a large maximum. The sum>=12 hypothesis predicts it fails, while a max-based rule would predict it fits.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    3,
+    4
+   ],
+   "hypothesis": "a + b + c >= 10",
+   "reasoning": "My last hypothesis (sum >= 12) was wrong, since (0, 0, 11) with sum 11 fit. The data fits 'sum >= 10 or 11' (failing sums are 6 and 9, fitting sums are 11, 12, 15). I'll use my last experiment on sum 10 to decide the threshold.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b + c >= 11",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the known fitting triple (2, 4, 6), I'll test a contrasting triple that is ascending but not evenly spaced, to see whether the rule is simply ascending order or something about even numbers or doubling.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) failed, so plain ascending order is not the rule. I'll test the same even numbers in reverse order to check whether order matters at all.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both even triples fit regardless of order, but (1, 2, 3) failed, so I need to separate 'all even' from other ideas. Testing all odd numbers in ascending order, (1, 3, 5), will show whether evenness matters.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All-even fits and (1, 3, 5) and (1, 2, 3) fail, but a sum-based rule (sum 12 fits, sums 9 and 6 fail) is also possible. Testing (3, 4, 5), which is not all even but has sum 12, separates evenness from the sum.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [3, 4, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 4, 5): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 4, 5) fits, so 'all even' is wrong. Every fitting triple so far has sum 12 and every failing triple has a smaller sum, so I'll test (1, 5, 6), which has sum 12 but a middle value of 5 instead of 4.\", \"hypothesis\": \"a + b + c == 12\", \"action\": \"test\", \"triple\": [1, 5, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 6): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple so far has sum 12, and every failing triple has a smaller sum. To separate 'sum equals 12' from 'sum at least 12' or 'sum divisible by 3', I'll test (5, 5, 5), which has sum 15.\", \"hypothesis\": \"a + b + c == 12\", \"action\": \"test\", \"triple\": [5, 5, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 5, 5): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The data fits 'sum >= 12' but not 'sum == 12', since (5, 5, 5) with sum 15 fit. I'll test (0, 0, 11), which has sum 11 and a large maximum. The sum>=12 hypothesis predicts it fails, while a max-based rule would predict it fits.\", \"hypothesis\": \"a + b + c >= 12\", \"action\": \"test\", \"triple\": [0, 0, 11]}"
+  },
+  {
+   "role": "user",
+   "content": "(0, 0, 11): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"My last hypothesis (sum >= 12) was wrong, since (0, 0, 11) with sum 11 fit. The data fits 'sum >= 10 or 11' (failing sums are 6 and 9, fitting sums are 11, 12, 15). I'll use my last experiment on sum 10 to decide the threshold.\", \"hypothesis\": \"a + b + c >= 10\", \"action\": \"test\", \"triple\": [3, 3, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 3, 4): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All fitting triples have sum 11 or more: (2,4,6), (6,4,2), (3,4,5), (1,5,6) and (5,5,5) have sums 12 or 15, and (0,0,11) has sum 11. All failing triples have sum 10 or less: (1,2,3), (1,3,5) and (3,3,4). So a threshold of 11 is the only cutoff consistent with every result.\", \"action\": \"answer\", \"rule\": \"a + b + c >= 11\"}"
+  }
+ ],
+ "repeat": 3
+}

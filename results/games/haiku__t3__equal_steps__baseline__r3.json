@@ -1,0 +1,91 @@
+{
+ "rule": "equal_steps",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is an ascending arithmetic sequence with even numbers. A common hidden rule is simply increasing order, so I'll test a triple that is increasing but not evenly spaced and not all even.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    2,
+    8
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(1, 2, 4) failed, so strict ascending order is not enough. (2, 4, 6) is all even and evenly spaced, so I'll test a triple that is all even but not evenly spaced and not increasing, to see whether evenness alone matters.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    9
+   ],
+   "hypothesis": "a + c == 2 * b",
+   "reasoning": "Both failures rule out simple increasing order and simple evenness. The arithmetic-progression hypothesis (a + c == 2b) fits all three results so far, so I'll test an odd arithmetic progression with a larger common difference.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + c == 2 * b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is an ascending arithmetic sequence with even numbers. A common hidden rule is simply increasing order, so I'll test a triple that is increasing but not evenly spaced and not all even.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 4) failed, so strict ascending order is not enough. (2, 4, 6) is all even and evenly spaced, so I'll test a triple that is all even but not evenly spaced and not increasing, to see whether evenness alone matters.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [6, 2, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 2, 8): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failures rule out simple increasing order and simple evenness. The arithmetic-progression hypothesis (a + c == 2b) fits all three results so far, so I'll test an odd arithmetic progression with a larger common difference.\", \"hypothesis\": \"a + c == 2 * b\", \"action\": \"test\", \"triple\": [1, 5, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 9): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"No experiments remain. The evidence fits a + c == 2*b: (2,4,6) and (1,5,9) both satisfy it, and the two failures (1,2,4) and (6,2,8) do not. That makes the rule arithmetic progression in the given order.\", \"action\": \"answer\", \"rule\": \"a + c == 2 * b\"}"
+  }
+ ],
+ "repeat": 3
+}

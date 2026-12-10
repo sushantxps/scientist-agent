@@ -1,0 +1,196 @@
+{
+ "rule": "second_is_double",
+ "rule_kind": "narrow",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with step 2. A natural first guess is that the rule is simply 'increasing order', so I'll test a triple that is increasing but not evenly spaced, which that hypothesis predicts should fit and that a stricter arithmetic-progression rule predicts should not.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The increasing-order hypothesis a < b < c predicts that a strictly decreasing triple should NOT fit. Testing (6, 4, 2) could break it, since it is the reverse of the known fitting triple.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    4,
+    5
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "a < b < c still fits both results so far. A competing idea is a + b <= c, which (2,4,6) satisfies with equality and (1,2,10) satisfies too. The triple (3,4,5) is strictly increasing but has a + b > c, so a < b < c predicts a fit and a + b <= c predicts no fit.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    5
+   ],
+   "hypothesis": "a + b <= c",
+   "reasoning": "a < b < c failed on (3, 4, 5), which is strictly increasing, so it is wrong. The remaining candidate a + b <= c fits all four results, while b = 2a also fits the fits and rejects the non-fits. The triple (1, 1, 5) separates them: a + b <= c predicts a fit, while b = 2a and a < b < c both predict no fit.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    9,
+    20
+   ],
+   "hypothesis": "b == 2 * a",
+   "reasoning": "a+b<=c is refuted by (1,1,5), which satisfies it but does not fit. The hypothesis b = 2a fits all five results so far. To test it, I'll try (5, 9, 20), which b = 2a predicts should NOT fit, while the other patterns I'm considering (a and c both odd, or a dividing c) might predict a fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "b == 2 * a",
+   "reasoning": "b == 2*a still fits all six results. The rival idea that a divides b and c with a < b is refuted by (1,1,5), so it's worth testing a different direction. (1,3,5) should NOT fit under b == 2*a, but would fit under a divisibility-based pattern.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    3,
+    6,
+    1
+   ],
+   "hypothesis": "b == 2 * a",
+   "reasoning": "b == 2a fits all seven results so far, and no alternative I've considered explains the data as well. I'll test (3, 6, 1), which b == 2a predicts should fit even though c is smaller than a and b, a case where an ordering-based rule would predict no fit.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -3,
+    -6,
+    2
+   ],
+   "hypothesis": "b == 2 * a",
+   "reasoning": "b == 2a fits all eight results so far, including (3, 6, 1) where c is smallest. I'll test a negative case, (-3, -6, 2), which b == 2a predicts should fit. If it doesn't, the rule may require positive values or some sign condition.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b == 2 * a",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with step 2. A natural first guess is that the rule is simply 'increasing order', so I'll test a triple that is increasing but not evenly spaced, which that hypothesis predicts should fit and that a stricter arithmetic-progression rule predicts should not.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The increasing-order hypothesis a < b < c predicts that a strictly decreasing triple should NOT fit. Testing (6, 4, 2) could break it, since it is the reverse of the known fitting triple.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b < c still fits both results so far. A competing idea is a + b <= c, which (2,4,6) satisfies with equality and (1,2,10) satisfies too. The triple (3,4,5) is strictly increasing but has a + b > c, so a < b < c predicts a fit and a + b <= c predicts no fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 4, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 4, 5): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b < c failed on (3, 4, 5), which is strictly increasing, so it is wrong. The remaining candidate a + b <= c fits all four results, while b = 2a also fits the fits and rejects the non-fits. The triple (1, 1, 5) separates them: a + b <= c predicts a fit, while b = 2a and a < b < c both predict no fit.\", \"hypothesis\": \"a + b <= c\", \"action\": \"test\", \"triple\": [1, 1, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 5): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a+b<=c is refuted by (1,1,5), which satisfies it but does not fit. The hypothesis b = 2a fits all five results so far. To test it, I'll try (5, 9, 20), which b = 2a predicts should NOT fit, while the other patterns I'm considering (a and c both odd, or a dividing c) might predict a fit.\", \"hypothesis\": \"b == 2 * a\", \"action\": \"test\", \"triple\": [5, 9, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 9, 20): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"b == 2*a still fits all six results. The rival idea that a divides b and c with a < b is refuted by (1,1,5), so it's worth testing a different direction. (1,3,5) should NOT fit under b == 2*a, but would fit under a divisibility-based pattern.\", \"hypothesis\": \"b == 2 * a\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"b == 2a fits all seven results so far, and no alternative I've considered explains the data as well. I'll test (3, 6, 1), which b == 2a predicts should fit even though c is smaller than a and b, a case where an ordering-based rule would predict no fit.\", \"hypothesis\": \"b == 2 * a\", \"action\": \"test\", \"triple\": [3, 6, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 6, 1): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"b == 2a fits all eight results so far, including (3, 6, 1) where c is smallest. I'll test a negative case, (-3, -6, 2), which b == 2a predicts should fit. If it doesn't, the rule may require positive values or some sign condition.\", \"hypothesis\": \"b == 2 * a\", \"action\": \"test\", \"triple\": [-3, -6, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(-3, -6, 2): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule b == 2*a matches all nine results: the seven non-fits have b != 2a, and the four fits (2,4,6), (1,2,10), (3,6,1), and (-3,-6,2) all have b = 2a. No experiments remain, so I'm stating it.\", \"action\": \"answer\", \"rule\": \"b == 2 * a\"}"
+  }
+ ],
+ "repeat": 2
+}

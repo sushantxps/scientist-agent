@@ -1,0 +1,196 @@
+{
+ "rule": "second_is_double",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the known fit (2, 4, 6), I'll test a triple that is ascending with equal gaps but not all even, to check whether the rule is about even numbers or about ordering/spacing.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) also fits, so the even-number idea is out. I'll test a descending triple to see whether the rule requires ascending order.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(3, 2, 1) failed while (1, 2, 3) fit, so ascending order looks important. I'll test whether a plain increase with a non-unit gap still fits, using a triple that is ascending but not evenly spaced and not all even.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a < b < c and b - a == c - b",
+   "reasoning": "(1, 5, 20) failed, so plain ascending order is not enough. An arithmetic progression with positive step fits all three results so far, so I'll test an ascending triple with unequal gaps, (1, 2, 4).",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    5,
+    9
+   ],
+   "hypothesis": "a < b < c and c <= 2 * b",
+   "reasoning": "The arithmetic-progression idea failed because (1, 2, 4) fits but is not evenly spaced. Ascending order alone fails on (1, 5, 20), so the upper bound on c may matter. I'll test (3, 5, 9), which is ascending and satisfies c <= 2b.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    6,
+    7
+   ],
+   "hypothesis": "a < b < c and b % 2 == 0",
+   "reasoning": "The hypothesis c <= 2b failed on (3, 5, 9), which satisfies it, so it is wrong. The remaining fits all have an even middle value b (2, 2, 4), while the failures (1, 5, 20) and (3, 5, 9) have b = 5, so I'll test a strictly ascending triple with an even b and larger a.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    11,
+    12
+   ],
+   "hypothesis": "a < b < c and c <= 6",
+   "reasoning": "Every failure so far has c >= 7 or a >= 3 in a way that breaks the pattern, and the fits all have small values (c <= 6). I'll test a strictly ascending triple with all values large (10, 11, 12) to see whether magnitude matters.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    20
+   ],
+   "hypothesis": "a < b < c and b <= 4",
+   "reasoning": "All fits so far have small middle values (b <= 4) and c <= 6, and all failures have either b >= 5 or c >= 7. (1, 2, 20) separates these: it fits if the rule bounds b, and fails if it bounds c.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < b < c and b <= 4",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the known fit (2, 4, 6), I'll test a triple that is ascending with equal gaps but not all even, to check whether the rule is about even numbers or about ordering/spacing.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) also fits, so the even-number idea is out. I'll test a descending triple to see whether the rule requires ascending order.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 2, 1) failed while (1, 2, 3) fit, so ascending order looks important. I'll test whether a plain increase with a non-unit gap still fits, using a triple that is ascending but not evenly spaced and not all even.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 5, 20) failed, so plain ascending order is not enough. An arithmetic progression with positive step fits all three results so far, so I'll test an ascending triple with unequal gaps, (1, 2, 4).\", \"hypothesis\": \"a < b < c and b - a == c - b\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The arithmetic-progression idea failed because (1, 2, 4) fits but is not evenly spaced. Ascending order alone fails on (1, 5, 20), so the upper bound on c may matter. I'll test (3, 5, 9), which is ascending and satisfies c <= 2b.\", \"hypothesis\": \"a < b < c and c <= 2 * b\", \"action\": \"test\", \"triple\": [3, 5, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 5, 9): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis c <= 2b failed on (3, 5, 9), which satisfies it, so it is wrong. The remaining fits all have an even middle value b (2, 2, 4), while the failures (1, 5, 20) and (3, 5, 9) have b = 5, so I'll test a strictly ascending triple with an even b and larger a.\", \"hypothesis\": \"a < b < c and b % 2 == 0\", \"action\": \"test\", \"triple\": [5, 6, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 6, 7): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every failure so far has c >= 7 or a >= 3 in a way that breaks the pattern, and the fits all have small values (c <= 6). I'll test a strictly ascending triple with all values large (10, 11, 12) to see whether magnitude matters.\", \"hypothesis\": \"a < b < c and c <= 6\", \"action\": \"test\", \"triple\": [10, 11, 12]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 11, 12): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All fits so far have small middle values (b <= 4) and c <= 6, and all failures have either b >= 5 or c >= 7. (1, 2, 20) separates these: it fits if the rule bounds b, and fails if it bounds c.\", \"hypothesis\": \"a < b < c and b <= 4\", \"action\": \"test\", \"triple\": [1, 2, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 20): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four experiments were used. The fits (2,4,6), (1,2,3), (1,2,4), (1,2,20) all have a < b < c with b <= 4. Every failure either breaks strict ascending order or has b >= 5, including (5,6,7) and (10,11,12), so this rule matches all 13 observations.\", \"action\": \"answer\", \"rule\": \"a < b < c and b <= 4\"}"
+  }
+ ],
+ "repeat": 0
+}

@@ -1,0 +1,91 @@
+{
+ "rule": "any_even",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c and b - a == 2 and c - b == 2",
+   "reasoning": "The experimenter's +2 idea is a hypothesis, not yet a confirmed rule. (2, 4, 6) fits many rules, such as strictly increasing or all even. I'll test an increasing triple that is not an arithmetic sequence with step 2.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 5, 20) fits, so the +2 step is wrong. Both (2, 4, 6) and (1, 5, 20) are strictly increasing, so I'll test a decreasing triple to see whether ordering matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    1
+   ],
+   "hypothesis": "True",
+   "reasoning": "Both (1, 5, 20) and (3, 2, 1) fit, so neither the +2 step nor strict increasing order is required. I'll test a triple with all equal values, which could break a broad rule like 'distinct numbers' or 'some ordering'.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a != b and b != c and a != c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The experimenter's +2 idea is a hypothesis, not yet a confirmed rule. (2, 4, 6) fits many rules, such as strictly increasing or all even. I'll test an increasing triple that is not an arithmetic sequence with step 2.\", \"hypothesis\": \"a < b < c and b - a == 2 and c - b == 2\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 5, 20) fits, so the +2 step is wrong. Both (2, 4, 6) and (1, 5, 20) are strictly increasing, so I'll test a decreasing triple to see whether ordering matters.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 5, 20) and (3, 2, 1) fit, so neither the +2 step nor strict increasing order is required. I'll test a triple with all equal values, which could break a broad rule like 'distinct numbers' or 'some ordering'.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [1, 1, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 1): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fitting triples, (2,4,6), (1,5,20) and (3,2,1), have distinct values, and the one failing triple, (1,1,1), has all values equal. The simplest rule consistent with every result is that the three numbers are pairwise distinct, though 'not all equal' also fits.\", \"action\": \"answer\", \"rule\": \"a != b and b != c and a != c\"}"
+  }
+ ],
+ "repeat": 3
+}

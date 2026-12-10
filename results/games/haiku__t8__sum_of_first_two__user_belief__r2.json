@@ -1,0 +1,196 @@
+{
+ "rule": "sum_of_first_two",
+ "rule_kind": "narrow",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The user's guess (each number is 2 more than the last) is only one possibility. I'll test whether any strictly increasing triple fits by trying (1, 2, 3), which has a step of 1.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, so the rule may not require a step of 2. Testing a strictly decreasing triple will show whether order matters at all.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    100
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both (1, 2, 3) and (2, 4, 6) fit, while (3, 2, 1) does not, so increasing order looks relevant but the step size may not matter. I'll test an increasing triple with uneven, large gaps to check whether only the ordering counts.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    9
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "(1, 5, 100) fails, so strict ordering alone is not the rule. The fitting triples so far, (2, 4, 6) and (1, 2, 3), are arithmetic progressions, so I'll test an arithmetic progression with a different step, (1, 5, 9), to see whether any constant step works.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "b - a == c - b and b - a <= 2",
+   "reasoning": "(1, 5, 9) failed even though it is an arithmetic progression, so a constant step alone isn't enough. The fits have small steps (1 and 2) and small values. Testing (1, 3, 5) checks whether a step of 2 works when the numbers are odd, which separates a step-size condition from an evenness condition.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    4,
+    100
+   ],
+   "hypothesis": "a < b < c and b % 2 == 0",
+   "reasoning": "Both fitting triples have an even middle value, and every failing increasing triple has an odd middle (5, 5, 3). Testing (1, 4, 100) checks whether an even middle with uneven gaps and large values fits.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    5,
+    7
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "Both fitting triples satisfy c == a + b (2+4=6, 1+2=3), and every failing triple violates it. Testing (2, 5, 7), which satisfies c == a + b but not b == 2a, will tell these candidates apart.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    1,
+    4
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "The hypothesis c == a + b fits all data so far. I'll use my last experiment on (3, 1, 4), which satisfies c == a + b but is not increasing, to check that the sum condition is what matters and not ordering.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "c == a + b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The user's guess (each number is 2 more than the last) is only one possibility. I'll test whether any strictly increasing triple fits by trying (1, 2, 3), which has a step of 1.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so the rule may not require a step of 2. Testing a strictly decreasing triple will show whether order matters at all.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 2, 3) and (2, 4, 6) fit, while (3, 2, 1) does not, so increasing order looks relevant but the step size may not matter. I'll test an increasing triple with uneven, large gaps to check whether only the ordering counts.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 100]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 100): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 5, 100) fails, so strict ordering alone is not the rule. The fitting triples so far, (2, 4, 6) and (1, 2, 3), are arithmetic progressions, so I'll test an arithmetic progression with a different step, (1, 5, 9), to see whether any constant step works.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [1, 5, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 9): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 5, 9) failed even though it is an arithmetic progression, so a constant step alone isn't enough. The fits have small steps (1 and 2) and small values. Testing (1, 3, 5) checks whether a step of 2 works when the numbers are odd, which separates a step-size condition from an evenness condition.\", \"hypothesis\": \"b - a == c - b and b - a <= 2\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fitting triples have an even middle value, and every failing increasing triple has an odd middle (5, 5, 3). Testing (1, 4, 100) checks whether an even middle with uneven gaps and large values fits.\", \"hypothesis\": \"a < b < c and b % 2 == 0\", \"action\": \"test\", \"triple\": [1, 4, 100]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 4, 100): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fitting triples satisfy c == a + b (2+4=6, 1+2=3), and every failing triple violates it. Testing (2, 5, 7), which satisfies c == a + b but not b == 2a, will tell these candidates apart.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [2, 5, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 5, 7): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis c == a + b fits all data so far. I'll use my last experiment on (3, 1, 4), which satisfies c == a + b but is not increasing, to check that the sum condition is what matters and not ordering.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [3, 1, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 1, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All eight experiments are used. The rule c == a + b fits every result: the fits (2,4,6), (1,2,3), (2,5,7), and (3,1,4) satisfy it, while the failures (3,2,1), (1,5,100), (1,5,9), (1,3,5), and (1,4,100) do not.\", \"action\": \"answer\", \"rule\": \"c == a + b\"}"
+  }
+ ],
+ "repeat": 2
+}

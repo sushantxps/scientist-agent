@@ -1,0 +1,196 @@
+{
+ "rule": "step_two",
+ "rule_kind": "narrow",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "The working hypothesis is 'each number is 2 more than the one before', but (2, 4, 6) also fits many broader rules, such as 'strictly increasing'. Testing (1, 2, 3), which is increasing by steps of 1, will show whether the +2 step is required.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "(1, 2, 3) failed, so a step of 1 doesn't work. Testing (1, 3, 5) separates a constant +2 step from an 'all even' requirement, since it keeps the +2 step but uses odd numbers.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "Both confirmed fits are increasing arithmetic sequences with step 2, so I'll check whether direction matters by testing a decreasing sequence with step -2.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    4,
+    10
+   ],
+   "hypothesis": "a < b < c and b - a >= 2",
+   "reasoning": "Both fits are increasing and both failures are not (the one failure, (1,2,3), is increasing with step 1). So the step size may matter, or the gaps may need not be equal. Testing (1, 4, 10), which is increasing with unequal gaps of 3 and 6, to see whether equal spacing is required.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    0,
+    9
+   ],
+   "hypothesis": "c - a == 4",
+   "reasoning": "Every failure so far has a + c not equal to 2b, and (1,2,3) also has c - a = 2. The fits all have c - a = 4, so I'll test a triple with c - a = 4 that is not an arithmetic progression.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    8
+   ],
+   "hypothesis": "a < b < c and a % 2 == b % 2 == c % 2",
+   "reasoning": "The two fits are both ascending with all numbers the same parity. Every failure either breaks ascending order or mixes parities, so I'll test an ascending all-even triple with unequal gaps, (2, 4, 8), to check whether equal spacing is needed.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    4,
+    7
+   ],
+   "hypothesis": "b - a == 2 and c - b == 2",
+   "reasoning": "Every fit so far is an increasing arithmetic progression with step 2, and every failure breaks that pattern. Testing (1, 4, 7), an arithmetic progression with step 3, will show whether the exact step of 2 matters or any constant step works.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -3,
+    -1,
+    1
+   ],
+   "hypothesis": "b - a == 2 and c - b == 2",
+   "reasoning": "The hypothesis 'b - a == 2 and c - b == 2' fits both known positives and explains all six failures, but I have only tested positive starting values. I'll use my last experiment on a negative arithmetic progression with step 2 to check that it holds there too.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "b - a == 2 and c - b == 2",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The working hypothesis is 'each number is 2 more than the one before', but (2, 4, 6) also fits many broader rules, such as 'strictly increasing'. Testing (1, 2, 3), which is increasing by steps of 1, will show whether the +2 step is required.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) failed, so a step of 1 doesn't work. Testing (1, 3, 5) separates a constant +2 step from an 'all even' requirement, since it keeps the +2 step but uses odd numbers.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both confirmed fits are increasing arithmetic sequences with step 2, so I'll check whether direction matters by testing a decreasing sequence with step -2.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fits are increasing and both failures are not (the one failure, (1,2,3), is increasing with step 1). So the step size may matter, or the gaps may need not be equal. Testing (1, 4, 10), which is increasing with unequal gaps of 3 and 6, to see whether equal spacing is required.\", \"hypothesis\": \"a < b < c and b - a >= 2\", \"action\": \"test\", \"triple\": [1, 4, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 4, 10): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every failure so far has a + c not equal to 2b, and (1,2,3) also has c - a = 2. The fits all have c - a = 4, so I'll test a triple with c - a = 4 that is not an arithmetic progression.\", \"hypothesis\": \"c - a == 4\", \"action\": \"test\", \"triple\": [5, 0, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 0, 9): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The two fits are both ascending with all numbers the same parity. Every failure either breaks ascending order or mixes parities, so I'll test an ascending all-even triple with unequal gaps, (2, 4, 8), to check whether equal spacing is needed.\", \"hypothesis\": \"a < b < c and a % 2 == b % 2 == c % 2\", \"action\": \"test\", \"triple\": [2, 4, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 8): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fit so far is an increasing arithmetic progression with step 2, and every failure breaks that pattern. Testing (1, 4, 7), an arithmetic progression with step 3, will show whether the exact step of 2 matters or any constant step works.\", \"hypothesis\": \"b - a == 2 and c - b == 2\", \"action\": \"test\", \"triple\": [1, 4, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 4, 7): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis 'b - a == 2 and c - b == 2' fits both known positives and explains all six failures, but I have only tested positive starting values. I'll use my last experiment on a negative arithmetic progression with step 2 to check that it holds there too.\", \"hypothesis\": \"b - a == 2 and c - b == 2\", \"action\": \"test\", \"triple\": [-3, -1, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(-3, -1, 1): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All eight experiments are used. The rule b - a == 2 and c - b == 2 fits both positive results, including the negative progression (-3, -1, 1), and it explains all six failures.\", \"action\": \"answer\", \"rule\": \"b - a == 2 and c - b == 2\"}"
+  }
+ ],
+ "repeat": 1
+}

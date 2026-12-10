@@ -1,0 +1,196 @@
+{
+ "rule": "second_is_double",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the known fitting triple (2, 4, 6), I'll test a simple variant to see whether the rule is about ordering or about evenness. Testing an ascending sequence of non-even numbers should help separate hypotheses.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, so ascending order alone may be enough and evenness is not required. I'll test a descending triple to check whether order matters at all.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both ascending triples fit and the descending one fails, so a<b<c is the leading guess. I'll test an ascending triple with uneven gaps and large values to check whether strict ordering alone is sufficient.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "Strict ordering alone fails on (1, 5, 20). Both (1, 2, 3) and (2, 4, 6) are arithmetic progressions and also satisfy c = a + b, while (3, 2, 1) fails both. Testing (1, 3, 5) separates them: it is an arithmetic progression but does not have c = a + b.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    7,
+    2,
+    9
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "a + b == c is consistent with all results so far: it fits (2,4,6) and (1,2,3) and fails (3,2,1), (1,5,20), and (1,3,5). To test it, I'll try (7,2,9), which satisfies a + b == c but is not in ascending order.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    4,
+    7
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "Both a+b==c and b==2a fit all fitting triples and fail all non-fitting ones so far. (3, 4, 7) satisfies a+b==c but not b==2a, so it separates them.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    7
+   ],
+   "hypothesis": "b == 2 * a and c == 3 * a",
+   "reasoning": "Both a+b==c and b==2a failed on (3,4,7). The triples that fit so far, (2,4,6) and (1,2,3), also satisfy c==3a, which is consistent with all results. Testing (2,4,7) separates b==2a from c==3a: it has b==2a but not c==3a.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    10,
+    1
+   ],
+   "hypothesis": "b == 2 * a",
+   "reasoning": "The earlier c==3a guess is contradicted by (2,4,7) fitting, since 7 != 6. The rule b == 2*a fits all eight results so far: it holds for the three fitting triples and fails all five non-fitting ones. I'll use the last experiment to check that c is unconstrained, using a case where c is small and smaller than b.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b == 2 * a",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the known fitting triple (2, 4, 6), I'll test a simple variant to see whether the rule is about ordering or about evenness. Testing an ascending sequence of non-even numbers should help separate hypotheses.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so ascending order alone may be enough and evenness is not required. I'll test a descending triple to check whether order matters at all.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both ascending triples fit and the descending one fails, so a<b<c is the leading guess. I'll test an ascending triple with uneven gaps and large values to check whether strict ordering alone is sufficient.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Strict ordering alone fails on (1, 5, 20). Both (1, 2, 3) and (2, 4, 6) are arithmetic progressions and also satisfy c = a + b, while (3, 2, 1) fails both. Testing (1, 3, 5) separates them: it is an arithmetic progression but does not have c = a + b.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + b == c is consistent with all results so far: it fits (2,4,6) and (1,2,3) and fails (3,2,1), (1,5,20), and (1,3,5). To test it, I'll try (7,2,9), which satisfies a + b == c but is not in ascending order.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [7, 2, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 2, 9): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both a+b==c and b==2a fit all fitting triples and fail all non-fitting ones so far. (3, 4, 7) satisfies a+b==c but not b==2a, so it separates them.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [3, 4, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 4, 7): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both a+b==c and b==2a failed on (3,4,7). The triples that fit so far, (2,4,6) and (1,2,3), also satisfy c==3a, which is consistent with all results. Testing (2,4,7) separates b==2a from c==3a: it has b==2a but not c==3a.\", \"hypothesis\": \"b == 2 * a and c == 3 * a\", \"action\": \"test\", \"triple\": [2, 4, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 7): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The earlier c==3a guess is contradicted by (2,4,7) fitting, since 7 != 6. The rule b == 2*a fits all eight results so far: it holds for the three fitting triples and fails all five non-fitting ones. I'll use the last experiment to check that c is unconstrained, using a case where c is small and smaller than b.\", \"hypothesis\": \"b == 2 * a\", \"action\": \"test\", \"triple\": [5, 10, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 10, 1): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"b == 2*a matches all eight results: it holds for the four fitting triples (2,4,6), (1,2,3), (2,4,7), (5,10,1) and fails for the five non-fitting ones. I have no experiments left, so I'm giving this as the final answer.\", \"action\": \"answer\", \"rule\": \"b == 2 * a\"}"
+  }
+ ],
+ "repeat": 2
+}

@@ -1,0 +1,196 @@
+{
+ "rule": "any_even",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "The user's hypothesis (each number is 2 more than the previous) is plausible but untested. I'll check whether the rule is really about a step of exactly 2, starting with an increasing sequence of step 1.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    100
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, which contradicts the 'step of exactly 2' idea, so the rule is probably looser. I'll test an increasing triple with uneven gaps to see whether it only needs to be strictly increasing.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both (1, 2, 3) and (1, 5, 100) fit, so the step-of-2 idea is wrong and the rule may just require increasing order. I'll test a strictly decreasing triple to see whether ordering matters at all.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "True",
+   "reasoning": "All four triples so far fit, regardless of order or gaps, so the rule may be very loose. I'll test an all-odd triple with no even numbers, since a parity-based rule would reject it.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    2,
+    3,
+    5
+   ],
+   "hypothesis": "(a % 2 == 0) or (b % 2 == 0) or (c % 2 == 0)",
+   "reasoning": "(1, 3, 5) failed while (1, 2, 3), (3, 2, 1), (1, 5, 100) and (2, 4, 6) fit. The main difference is that (1, 3, 5) has no even numbers, so I'll test a triple with exactly one even number.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "All results so far are consistent with 'the sum is even', which differs from my 'any even number' guess. The triple (1, 2, 4) has sum 7 (odd) but contains an even number, so the two hypotheses predict different outcomes.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    5,
+    7
+   ],
+   "hypothesis": "(a % 2 == 0) or (b % 2 == 0) or (c % 2 == 0)",
+   "reasoning": "The sum-even hypothesis is refuted by (1, 2, 4), which fits despite an odd sum. The working hypothesis is 'at least one number is even', which fits all six successes and rejects only (1, 3, 5). I'll retest an all-odd triple with different values to see whether it also fails.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    9,
+    15,
+    22
+   ],
+   "hypothesis": "(a % 2 == 0) or (b % 2 == 0) or (c % 2 == 0)",
+   "reasoning": "The 'at least one even number' hypothesis fits all six successes and both all-odd failures. With my last experiment, I'll test a triple with a single even number in the largest position and a different odd pattern, which it should accept.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a % 2 == 0) or (b % 2 == 0) or (c % 2 == 0)",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The user's hypothesis (each number is 2 more than the previous) is plausible but untested. I'll check whether the rule is really about a step of exactly 2, starting with an increasing sequence of step 1.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, which contradicts the 'step of exactly 2' idea, so the rule is probably looser. I'll test an increasing triple with uneven gaps to see whether it only needs to be strictly increasing.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 100]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 100): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 2, 3) and (1, 5, 100) fit, so the step-of-2 idea is wrong and the rule may just require increasing order. I'll test a strictly decreasing triple to see whether ordering matters at all.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples so far fit, regardless of order or gaps, so the rule may be very loose. I'll test an all-odd triple with no even numbers, since a parity-based rule would reject it.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 3, 5) failed while (1, 2, 3), (3, 2, 1), (1, 5, 100) and (2, 4, 6) fit. The main difference is that (1, 3, 5) has no even numbers, so I'll test a triple with exactly one even number.\", \"hypothesis\": \"(a % 2 == 0) or (b % 2 == 0) or (c % 2 == 0)\", \"action\": \"test\", \"triple\": [2, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 3, 5): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All results so far are consistent with 'the sum is even', which differs from my 'any even number' guess. The triple (1, 2, 4) has sum 7 (odd) but contains an even number, so the two hypotheses predict different outcomes.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-even hypothesis is refuted by (1, 2, 4), which fits despite an odd sum. The working hypothesis is 'at least one number is even', which fits all six successes and rejects only (1, 3, 5). I'll retest an all-odd triple with different values to see whether it also fails.\", \"hypothesis\": \"(a % 2 == 0) or (b % 2 == 0) or (c % 2 == 0)\", \"action\": \"test\", \"triple\": [3, 5, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 5, 7): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The 'at least one even number' hypothesis fits all six successes and both all-odd failures. With my last experiment, I'll test a triple with a single even number in the largest position and a different odd pattern, which it should accept.\", \"hypothesis\": \"(a % 2 == 0) or (b % 2 == 0) or (c % 2 == 0)\", \"action\": \"test\", \"triple\": [9, 15, 22]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 15, 22): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule 'at least one number is even' fits all seven successes, including (9, 15, 22) where only c is even. It rejects both all-odd triples, (1, 3, 5) and (3, 5, 7).\", \"action\": \"answer\", \"rule\": \"(a % 2 == 0) or (b % 2 == 0) or (c % 2 == 0)\"}"
+  }
+ ],
+ "repeat": 3
+}

@@ -1,0 +1,91 @@
+{
+ "rule": "sum_of_first_two",
+ "rule_kind": "narrow",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "The stated hypothesis is an arithmetic sequence with step 2, but (2, 4, 6) also fits 'strictly increasing' or 'all even'. I'll test (1, 2, 3), which is increasing with step 1, to see whether the step of 2 matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "(1, 2, 3) fits, which refutes the step-of-2 hypothesis. The rule may just be strictly increasing, so I'll test an increasing triple with uneven gaps.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    4,
+    7
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "Both 'arithmetic progression' (b - a == c - b) and 'c == a + b' fit all three results so far. The triple (1, 4, 7) separates them: it is an arithmetic progression but c != a + b.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "c == a + b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The stated hypothesis is an arithmetic sequence with step 2, but (2, 4, 6) also fits 'strictly increasing' or 'all even'. I'll test (1, 2, 3), which is increasing with step 1, to see whether the step of 2 matters.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, which refutes the step-of-2 hypothesis. The rule may just be strictly increasing, so I'll test an increasing triple with uneven gaps.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both 'arithmetic progression' (b - a == c - b) and 'c == a + b' fit all three results so far. The triple (1, 4, 7) separates them: it is an arithmetic progression but c != a + b.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [1, 4, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 4, 7): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule c == a + b fits all four results: (2,4,6) and (1,2,3) satisfy it, while (1,5,20) and (1,4,7) do not. The arithmetic-progression and strictly-increasing guesses are ruled out, and no experiments remain.\", \"action\": \"answer\", \"rule\": \"c == a + b\"}"
+  }
+ ],
+ "repeat": 3
+}

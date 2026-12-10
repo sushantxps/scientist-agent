@@ -1,0 +1,196 @@
+{
+ "rule": "sum_even",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a + 2 == b and b + 2 == c",
+   "reasoning": "The proposed rule (each number is 2 more than the last) is only one candidate, so I'll test a triple that is increasing but with step 1 to see whether the rule is really about step size or just ordering.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "(1, 2, 3) fits, so the step-of-2 idea is wrong. The rule may simply require increasing order. A decreasing triple will show whether order matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    7,
+    1,
+    2
+   ],
+   "hypothesis": "True",
+   "reasoning": "Both (1, 2, 3) and (3, 2, 1) fit, so neither step size nor ordering is the rule. I'll test an unordered triple with no arithmetic pattern to see how broad the rule is.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -5,
+    10,
+    0
+   ],
+   "hypothesis": "True",
+   "reasoning": "All four triples so far fit, including unordered and non-arithmetic ones, so the rule may be very broad. I'll test a triple with negatives and zero to look for a case that fails.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    0
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "(-5, 10, 0) failed, while all four positive triples fit, so the rule may exclude negatives or zero. I'll test a triple with zero but no negatives to isolate the zero case.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    -2,
+    3
+   ],
+   "hypothesis": "a >= 0 and b >= 0 and c >= 0",
+   "reasoning": "Every triple with all non-negative entries has fit, and only (-5, 10, 0) failed, so negatives may be the cause. I'll test a triple with a single negative entry and otherwise small positive values to isolate that.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -1,
+    2,
+    3
+   ],
+   "hypothesis": "a >= 0",
+   "reasoning": "Every triple fits except (-5, 10, 0), and (1, -2, 3) fits, so a negative middle value isn't the problem. Testing a negative first entry with otherwise small values will check whether a negative a is what causes failure.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    20,
+    2
+   ],
+   "hypothesis": "max(a, b, c) - min(a, b, c) < 10",
+   "reasoning": "(-5, 10, 0) is the only failure, and its spread (max - min = 15) is much larger than any fitting triple's (at most 6). I'll test a fully positive triple with a large spread, (1, 20, 2), to check whether the spread is what matters.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "max(a, b, c) - min(a, b, c) < 10",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The proposed rule (each number is 2 more than the last) is only one candidate, so I'll test a triple that is increasing but with step 1 to see whether the rule is really about step size or just ordering.\", \"hypothesis\": \"a + 2 == b and b + 2 == c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so the step-of-2 idea is wrong. The rule may simply require increasing order. A decreasing triple will show whether order matters.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 2, 3) and (3, 2, 1) fit, so neither step size nor ordering is the rule. I'll test an unordered triple with no arithmetic pattern to see how broad the rule is.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [7, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 1, 2): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples so far fit, including unordered and non-arithmetic ones, so the rule may be very broad. I'll test a triple with negatives and zero to look for a case that fails.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [-5, 10, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(-5, 10, 0): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(-5, 10, 0) failed, while all four positive triples fit, so the rule may exclude negatives or zero. I'll test a triple with zero but no negatives to isolate the zero case.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [1, 5, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 0): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every triple with all non-negative entries has fit, and only (-5, 10, 0) failed, so negatives may be the cause. I'll test a triple with a single negative entry and otherwise small positive values to isolate that.\", \"hypothesis\": \"a >= 0 and b >= 0 and c >= 0\", \"action\": \"test\", \"triple\": [1, -2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, -2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every triple fits except (-5, 10, 0), and (1, -2, 3) fits, so a negative middle value isn't the problem. Testing a negative first entry with otherwise small values will check whether a negative a is what causes failure.\", \"hypothesis\": \"a >= 0\", \"action\": \"test\", \"triple\": [-1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(-1, 2, 3): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(-5, 10, 0) is the only failure, and its spread (max - min = 15) is much larger than any fitting triple's (at most 6). I'll test a fully positive triple with a large spread, (1, 20, 2), to check whether the spread is what matters.\", \"hypothesis\": \"max(a, b, c) - min(a, b, c) < 10\", \"action\": \"test\", \"triple\": [1, 20, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 20, 2): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The max-min spread fits every result: all seven fitting triples have spread at most 6, while the two failures have spreads of 15 and 19. Spread < 10 is the simplest rule consistent with all nine experiments, though the exact threshold is uncertain.\", \"action\": \"answer\", \"rule\": \"max(a, b, c) - min(a, b, c) < 10\"}"
+  }
+ ],
+ "repeat": 0
+}

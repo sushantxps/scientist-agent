@@ -1,0 +1,91 @@
+{
+ "rule": "all_even",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is an increasing arithmetic sequence with step 2, all even. The simplest guess is that the rule is strictly increasing. To try to break that, I'll test an ordering the increasing hypothesis rejects but that still has the even pattern, so a fit here would count against it.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both (2,4,6) and (6,4,2) fit, so order doesn't matter and a<b<c is dead. My new guess is that all three numbers are even. (1, 3, 5) is an arithmetic progression with odd numbers and an odd sum, so if it fits, the rule is probably about spacing rather than parity, and if it fails, the all-even guess survives.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    3,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "Both 'all even' and 'sum is even' fit the data so far, since (1,3,5) has an odd sum and contains odd numbers. The all-even hypothesis predicts (1,3,4) does NOT fit, while the sum-even hypothesis predicts it fits, so this triple can separate them.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is an increasing arithmetic sequence with step 2, all even. The simplest guess is that the rule is strictly increasing. To try to break that, I'll test an ordering the increasing hypothesis rejects but that still has the even pattern, so a fit here would count against it.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (2,4,6) and (6,4,2) fit, so order doesn't matter and a<b<c is dead. My new guess is that all three numbers are even. (1, 3, 5) is an arithmetic progression with odd numbers and an odd sum, so if it fits, the rule is probably about spacing rather than parity, and if it fails, the all-even guess survives.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both 'all even' and 'sum is even' fit the data so far, since (1,3,5) has an odd sum and contains odd numbers. The all-even hypothesis predicts (1,3,4) does NOT fit, while the sum-even hypothesis predicts it fits, so this triple can separate them.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 4): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-even hypothesis fits all four results: (2,4,6) and (6,4,2) are all even and fit, while (1,3,5) and (1,3,4) contain odd numbers and do not. The sum-even hypothesis failed on (1,3,4), whose sum is 8, so I'm dropping it. A sum-divisible-by-6 rule also fits the data, but all-even is simpler.\", \"action\": \"answer\", \"rule\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\"}"
+  }
+ ],
+ "repeat": 1
+}

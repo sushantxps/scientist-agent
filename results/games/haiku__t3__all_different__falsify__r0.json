@@ -1,0 +1,91 @@
+{
+ "rule": "all_different",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is an increasing arithmetic sequence with step 2, so a simple hypothesis is that the rule is 'a < b < c'. To try to break this, I'll test a triple that is increasing but not evenly spaced, and one that is not increasing at all would come later. Here I'll test (1, 2, 10): if the rule is strictly about even spacing it should fail, and if it's just ordering it should fit.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The hypothesis a < b < c predicts that a strictly decreasing triple should not fit. Testing (6, 4, 2) tries to break it: if it fits, ordering is not the rule.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    5,
+    5
+   ],
+   "hypothesis": "a != b and b != c and a != c",
+   "reasoning": "The ordering hypothesis is dead because the decreasing triple (6, 4, 2) also fits. The remaining candidates include 'all values distinct' and 'no restriction at all'. The triple (5, 5, 5) should fail under 'all distinct' but fit under a looser rule, so it can separate them.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a != b and b != c and a != c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is an increasing arithmetic sequence with step 2, so a simple hypothesis is that the rule is 'a < b < c'. To try to break this, I'll test a triple that is increasing but not evenly spaced, and one that is not increasing at all would come later. Here I'll test (1, 2, 10): if the rule is strictly about even spacing it should fail, and if it's just ordering it should fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a < b < c predicts that a strictly decreasing triple should not fit. Testing (6, 4, 2) tries to break it: if it fits, ordering is not the rule.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The ordering hypothesis is dead because the decreasing triple (6, 4, 2) also fits. The remaining candidates include 'all values distinct' and 'no restriction at all'. The triple (5, 5, 5) should fail under 'all distinct' but fit under a looser rule, so it can separate them.\", \"hypothesis\": \"a != b and b != c and a != c\", \"action\": \"test\", \"triple\": [5, 5, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 5, 5): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fitting triples have distinct values and (5, 5, 5) fails, so 'all distinct' fits every result. 'Not all equal' also fits, but I have no experiments left to separate them, so I'm choosing the more specific one.\", \"action\": \"answer\", \"rule\": \"a != b and b != c and a != c\"}"
+  }
+ ],
+ "repeat": 0
+}

@@ -1,0 +1,196 @@
+{
+ "rule": "second_is_double",
+ "rule_kind": "narrow",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "The experimenter's hypothesis is a +2 step, but (2, 4, 6) also fits many other rules, such as increasing order or all even numbers. I'll test (1, 2, 3), which is increasing with step 1, to see whether the step must be exactly 2.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    2
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "(1, 2, 3) fits, so the step doesn't have to be exactly 2. Next I'll check whether the rule needs increasing order by testing a non-monotonic triple.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "So far the fits are (2,4,6) and (1,2,3), and the non-fit is (1,3,2), which is consistent with strictly increasing. Testing the decreasing triple (6,4,2) will show whether the rule requires increasing order or just a consistent monotone order.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    100
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "Both fits are strictly increasing and both non-fits are not, so 'a < b < c' fits all data so far. To check whether the step size or magnitude matters, I'll test a strictly increasing triple with large, irregular gaps.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    10,
+    15
+   ],
+   "hypothesis": "b - a == c - b and b > a",
+   "reasoning": "(1, 5, 100) fits strictly increasing order but was rejected, so 'a < b < c' is wrong. The fits so far, (2,4,6) and (1,2,3), are arithmetic progressions with positive step, and the non-fits are not. I'll test an AP with a larger step, (5,10,15), to check that the common difference can be any positive value.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    4,
+    5
+   ],
+   "hypothesis": "b - a == c - b and b > a",
+   "reasoning": "Three fits, (2,4,6), (1,2,3), and (5,10,15), are all arithmetic progressions with positive step, but they also satisfy a + b == c. The triple (1, 4, 5) satisfies a + b == c and is not an arithmetic progression, so it separates the two hypotheses.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    7,
+    11
+   ],
+   "hypothesis": "b - a == c - b and b > a",
+   "reasoning": "The triple (1, 4, 5) was rejected, which kills the a + b == c idea. The fits so far are all arithmetic progressions with positive step starting at small positive values. I'll test an arithmetic progression with an odd start and step 4 to check that the start and step can vary.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    6,
+    8
+   ],
+   "hypothesis": "b == 2 * a and c == 3 * a",
+   "reasoning": "The fits (1,2,3), (2,4,6) and (5,10,15) all have b = 2a and c = 3a, and every rejected triple breaks that pattern. (2,6,8) satisfies a + b = c and has b a multiple of a, but b \u2260 2a, so it separates 'b == 2a and c == 3a' from the weaker sum-and-divisibility alternatives.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b == 2 * a and c == 3 * a",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The experimenter's hypothesis is a +2 step, but (2, 4, 6) also fits many other rules, such as increasing order or all even numbers. I'll test (1, 2, 3), which is increasing with step 1, to see whether the step must be exactly 2.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so the step doesn't have to be exactly 2. Next I'll check whether the rule needs increasing order by testing a non-monotonic triple.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [1, 3, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 2): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"So far the fits are (2,4,6) and (1,2,3), and the non-fit is (1,3,2), which is consistent with strictly increasing. Testing the decreasing triple (6,4,2) will show whether the rule requires increasing order or just a consistent monotone order.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fits are strictly increasing and both non-fits are not, so 'a < b < c' fits all data so far. To check whether the step size or magnitude matters, I'll test a strictly increasing triple with large, irregular gaps.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [1, 5, 100]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 100): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 5, 100) fits strictly increasing order but was rejected, so 'a < b < c' is wrong. The fits so far, (2,4,6) and (1,2,3), are arithmetic progressions with positive step, and the non-fits are not. I'll test an AP with a larger step, (5,10,15), to check that the common difference can be any positive value.\", \"hypothesis\": \"b - a == c - b and b > a\", \"action\": \"test\", \"triple\": [5, 10, 15]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 10, 15): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Three fits, (2,4,6), (1,2,3), and (5,10,15), are all arithmetic progressions with positive step, but they also satisfy a + b == c. The triple (1, 4, 5) satisfies a + b == c and is not an arithmetic progression, so it separates the two hypotheses.\", \"hypothesis\": \"b - a == c - b and b > a\", \"action\": \"test\", \"triple\": [1, 4, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 4, 5): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The triple (1, 4, 5) was rejected, which kills the a + b == c idea. The fits so far are all arithmetic progressions with positive step starting at small positive values. I'll test an arithmetic progression with an odd start and step 4 to check that the start and step can vary.\", \"hypothesis\": \"b - a == c - b and b > a\", \"action\": \"test\", \"triple\": [3, 7, 11]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 7, 11): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The fits (1,2,3), (2,4,6) and (5,10,15) all have b = 2a and c = 3a, and every rejected triple breaks that pattern. (2,6,8) satisfies a + b = c and has b a multiple of a, but b \u2260 2a, so it separates 'b == 2a and c == 3a' from the weaker sum-and-divisibility alternatives.\", \"hypothesis\": \"b == 2 * a and c == 3 * a\", \"action\": \"test\", \"triple\": [2, 6, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 6, 8): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fits, (2,4,6), (1,2,3) and (5,10,15), have the form (a, 2a, 3a), and every rejected triple breaks that pattern. I have no experiments left, so I'll state the simplest rule consistent with all eight observations.\", \"action\": \"answer\", \"rule\": \"b == 2 * a and c == 3 * a\"}"
+  }
+ ],
+ "repeat": 2
+}

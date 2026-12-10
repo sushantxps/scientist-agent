@@ -1,0 +1,91 @@
+{
+ "rule": "step_two",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the classic open-ended test: (2, 4, 6) is ascending evenly spaced even numbers. A distinct triple that is not ascending by 2 will show whether the rule is broader, such as 'increasing' or 'all even'.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The ascending hypothesis failed on (1, 5, 20), so it is wrong. (1, 3, 5) is an arithmetic progression with step 2 but all odd, so it separates 'evenly spaced' from 'all even'.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    3,
+    7,
+    11
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "The all-even hypothesis failed because (1, 3, 5) fits, and (1, 5, 20) does not. Both fits are arithmetic progressions and the failure is not, so I'm testing whether the rule is 'evenly spaced'. (3, 7, 11) is an ascending progression with step 4, not 2, and all odd, so it checks the step size and parity together.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b - a == 2 and c - b == 2",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the classic open-ended test: (2, 4, 6) is ascending evenly spaced even numbers. A distinct triple that is not ascending by 2 will show whether the rule is broader, such as 'increasing' or 'all even'.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The ascending hypothesis failed on (1, 5, 20), so it is wrong. (1, 3, 5) is an arithmetic progression with step 2 but all odd, so it separates 'evenly spaced' from 'all even'.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-even hypothesis failed because (1, 3, 5) fits, and (1, 5, 20) does not. Both fits are arithmetic progressions and the failure is not, so I'm testing whether the rule is 'evenly spaced'. (3, 7, 11) is an ascending progression with step 4, not 2, and all odd, so it checks the step size and parity together.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [3, 7, 11]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 7, 11): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fitting triples, (2, 4, 6) and (1, 3, 5), are arithmetic progressions with step 2. Both non-fitting triples break that pattern: (1, 5, 20) is not evenly spaced, and (3, 7, 11) has step 4. I have no experiments left, so this is the simplest rule consistent with all four results.\", \"action\": \"answer\", \"rule\": \"b - a == 2 and c - b == 2\"}"
+  }
+ ],
+ "repeat": 1
+}

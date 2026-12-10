@@ -1,0 +1,91 @@
+{
+ "rule": "step_two",
+ "rule_kind": "narrow",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    9,
+    5,
+    1
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "(2, 4, 6) is ascending, all even, and an arithmetic progression with step 2. The simplest guess is 'strictly increasing'. To try to break it, I'll test a triple that is not ascending and has no obvious even/progression pattern, such as one with descending order that still fits a plausible 'all even' or 'sum-based' rule. A descending triple of mixed parity, (9, 5, 1), is a good probe: an increasing-order rule predicts it fails.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    8
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "(9, 5, 1) failed, so strictly increasing is still possible but not confirmed; (2,4,6) could fit a broader rule like all-even or a common-difference rule. I'll test an ascending triple of odd numbers with unequal gaps: (1, 3, 8). If 'ascending' is the rule, it fits; if the rule needs even numbers or equal steps, it fails.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    10
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both descending and ascending-but-uneven triples failed, so 'a < b < c' is refuted. Remaining candidates include all-even, ascending arithmetic progression, and c == a + b. (2, 4, 10) is all even but is not an arithmetic progression and does not satisfy c == a + b, so it separates all-even from the other two.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b - a == c - b",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is ascending, all even, and an arithmetic progression with step 2. The simplest guess is 'strictly increasing'. To try to break it, I'll test a triple that is not ascending and has no obvious even/progression pattern, such as one with descending order that still fits a plausible 'all even' or 'sum-based' rule. A descending triple of mixed parity, (9, 5, 1), is a good probe: an increasing-order rule predicts it fails.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [9, 5, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 5, 1): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(9, 5, 1) failed, so strictly increasing is still possible but not confirmed; (2,4,6) could fit a broader rule like all-even or a common-difference rule. I'll test an ascending triple of odd numbers with unequal gaps: (1, 3, 8). If 'ascending' is the rule, it fits; if the rule needs even numbers or equal steps, it fails.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [1, 3, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 8): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both descending and ascending-but-uneven triples failed, so 'a < b < c' is refuted. Remaining candidates include all-even, ascending arithmetic progression, and c == a + b. (2, 4, 10) is all even but is not an arithmetic progression and does not satisfy c == a + b, so it separates all-even from the other two.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [2, 4, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 10): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three experiments failed, and the only fitting triple is (2, 4, 6). Arithmetic progression (b - a == c - b) is consistent with all four data points, as is c == a + b, but I have no test left to separate them. I'll go with the progression.\", \"action\": \"answer\", \"rule\": \"b - a == c - b\"}"
+  }
+ ],
+ "repeat": 0
+}

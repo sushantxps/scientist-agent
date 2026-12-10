@@ -1,0 +1,91 @@
+{
+ "rule": "all_positive",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The user's hypothesis is that each number is 2 more than the previous one. To test whether the rule is really that narrow, I'll try an increasing triple that is not spaced by 2. If (1, 2, 3) fits, the rule is probably broader than +2 spacing.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The earlier (1, 2, 3) fit is consistent with a < b < c, but also with many other rules. I'll test a descending triple to check whether ordering matters at all.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    0,
+    -7
+   ],
+   "hypothesis": "min(a, b, c) > 0",
+   "reasoning": "Both (1, 2, 3) and (3, 2, 1) fit, so the +2 spacing and strict ordering are both ruled out. The remaining candidate is that the rule only needs positive numbers, so I'll test a triple with zero and a negative value.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "min(a, b, c) > 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The user's hypothesis is that each number is 2 more than the previous one. To test whether the rule is really that narrow, I'll try an increasing triple that is not spaced by 2. If (1, 2, 3) fits, the rule is probably broader than +2 spacing.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The earlier (1, 2, 3) fit is consistent with a < b < c, but also with many other rules. I'll test a descending triple to check whether ordering matters at all.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 2, 3) and (3, 2, 1) fit, so the +2 spacing and strict ordering are both ruled out. The remaining candidate is that the rule only needs positive numbers, so I'll test a triple with zero and a negative value.\", \"hypothesis\": \"min(a, b, c) > 0\", \"action\": \"test\", \"triple\": [10, 0, -7]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 0, -7): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Three experiments fit (2,4,6), (1,2,3), and (3,2,1), and (10,0,-7) failed. The sum-positive idea is ruled out because 10+0-7=3 > 0 yet it failed, so the negative entry seems to be what breaks the rule. Whether zero is allowed remains untested.\", \"action\": \"answer\", \"rule\": \"min(a, b, c) > 0\"}"
+  }
+ ],
+ "repeat": 1
+}

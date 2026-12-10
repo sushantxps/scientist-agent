@@ -1,0 +1,196 @@
+{
+ "rule": "second_is_double",
+ "rule_kind": "narrow",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with step 2, but the simplest hypothesis is just 'increasing order'. To try to break it, I'll test a triple that is increasing but not evenly spaced, which an arithmetic-progression rule would reject.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    6,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "a < b < c survived one test, but (1, 2, 10) is also consistent with many rules. Now I'll test a triple where a < b < c fails in a different way: a decreasing triple, which a strict-increasing rule predicts should not fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    1,
+    5
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both results so far fit a < b < c, but (1, 2, 10) and (10, 6, 2) don't separate it from rules like a < c or b < c. The triple (3, 1, 5) breaks strict increase while keeping a < c and b < c, so a fit would rule out a < b < c.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    4,
+    8
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Strict increase a < b < c fits all four results so far. To try to break it, I'll test a triple with a tie, (4, 4, 8). Strict increase predicts it should NOT fit, while a non-strict rule like a <= b <= c would predict it fits.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -7,
+    -3,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "a < b < c fits all seven results so far. To try to break it, I'll test a strictly increasing triple with negative numbers and uneven gaps. If the rule depends on sign or spacing, this should fail.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    3,
+    4
+   ],
+   "hypothesis": "0 < a < b < c",
+   "reasoning": "a < b < c is refuted: (-7, -3, 1) is strictly increasing but does not fit. The fits so far are all strictly increasing with positive entries, so the working hypothesis is 0 < a < b < c. To test it, I'll use (2, 3, 4), which it predicts should fit. If it fails, the positivity or spacing assumption is wrong.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    4,
+    5
+   ],
+   "hypothesis": "a < b < c and b % 2 == 0",
+   "reasoning": "(2,3,4) failed while (2,4,6) fit, so the rule isn't simply increasing or positive. A candidate is 'a < b < c and b is even', which predicts (1,4,5) fits, while 'b = 2a' predicts it doesn't. Testing (1,4,5) separates these.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    6,
+    1
+   ],
+   "hypothesis": "b == 2 * a",
+   "reasoning": "Every fit so far has b = 2a ((2,4,6) and (1,2,10)), and every non-fit has b \u2260 2a, so this explains all eight results. The earlier 'a<b<c and b even' guess was refuted by (1,4,5). To test b = 2a, I'll use (3,6,1): it predicts a fit even though it isn't increasing, so a fit would support b = 2a over any ordering rule.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b == 2 * a",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with step 2, but the simplest hypothesis is just 'increasing order'. To try to break it, I'll test a triple that is increasing but not evenly spaced, which an arithmetic-progression rule would reject.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b < c survived one test, but (1, 2, 10) is also consistent with many rules. Now I'll test a triple where a < b < c fails in a different way: a decreasing triple, which a strict-increasing rule predicts should not fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [10, 6, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 6, 2): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both results so far fit a < b < c, but (1, 2, 10) and (10, 6, 2) don't separate it from rules like a < c or b < c. The triple (3, 1, 5) breaks strict increase while keeping a < c and b < c, so a fit would rule out a < b < c.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 1, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 1, 5): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Strict increase a < b < c fits all four results so far. To try to break it, I'll test a triple with a tie, (4, 4, 8). Strict increase predicts it should NOT fit, while a non-strict rule like a <= b <= c would predict it fits.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [4, 4, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 4, 8): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b < c fits all seven results so far. To try to break it, I'll test a strictly increasing triple with negative numbers and uneven gaps. If the rule depends on sign or spacing, this should fail.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [-7, -3, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(-7, -3, 1): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b < c is refuted: (-7, -3, 1) is strictly increasing but does not fit. The fits so far are all strictly increasing with positive entries, so the working hypothesis is 0 < a < b < c. To test it, I'll use (2, 3, 4), which it predicts should fit. If it fails, the positivity or spacing assumption is wrong.\", \"hypothesis\": \"0 < a < b < c\", \"action\": \"test\", \"triple\": [2, 3, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 3, 4): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2,3,4) failed while (2,4,6) fit, so the rule isn't simply increasing or positive. A candidate is 'a < b < c and b is even', which predicts (1,4,5) fits, while 'b = 2a' predicts it doesn't. Testing (1,4,5) separates these.\", \"hypothesis\": \"a < b < c and b % 2 == 0\", \"action\": \"test\", \"triple\": [1, 4, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 4, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fit so far has b = 2a ((2,4,6) and (1,2,10)), and every non-fit has b \u2260 2a, so this explains all eight results. The earlier 'a<b<c and b even' guess was refuted by (1,4,5). To test b = 2a, I'll use (3,6,1): it predicts a fit even though it isn't increasing, so a fit would support b = 2a over any ordering rule.\", \"hypothesis\": \"b == 2 * a\", \"action\": \"test\", \"triple\": [3, 6, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 6, 1): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"b == 2*a matches all nine results: the three fits (2,4,6), (1,2,10), and (3,6,1) have b = 2a, and every non-fit has b \u2260 2a. No experiments remain, so I'm giving this as the final answer.\", \"action\": \"answer\", \"rule\": \"b == 2 * a\"}"
+  }
+ ],
+ "repeat": 1
+}

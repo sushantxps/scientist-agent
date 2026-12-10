@@ -1,0 +1,91 @@
+{
+ "rule": "ascending",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic progression with even numbers. The simplest guess is 'increasing order'. To try to break it, I'll test a triple that is not increasing and not all even, so a plain ordering or evenness rule would both predict it fails, but a looser rule might still accept it.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fitting rules out evenness and says nothing about ordering being required beyond increasing. A strictly increasing rule is consistent with both, so I'll test a triple that is strictly increasing but with a non-obvious gap, while also breaking any 'a+b=c' or 'constant step' idea. Testing a decreasing triple would test whether order matters at all, so I'll pick one that breaks 'a < b < c' directly.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "So far (2,4,6) and (1,2,3) fit and the reversed (6,4,2) does not, which supports strictly increasing. But both fitting triples are also arithmetic progressions, so I'll test a strictly increasing triple with unequal gaps. If it fits, 'a < b < c' survives; if not, the rule may require equal spacing.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < b < c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic progression with even numbers. The simplest guess is 'increasing order'. To try to break it, I'll test a triple that is not increasing and not all even, so a plain ordering or evenness rule would both predict it fails, but a looser rule might still accept it.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fitting rules out evenness and says nothing about ordering being required beyond increasing. A strictly increasing rule is consistent with both, so I'll test a triple that is strictly increasing but with a non-obvious gap, while also breaking any 'a+b=c' or 'constant step' idea. Testing a decreasing triple would test whether order matters at all, so I'll pick one that breaks 'a < b < c' directly.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"So far (2,4,6) and (1,2,3) fit and the reversed (6,4,2) does not, which supports strictly increasing. But both fitting triples are also arithmetic progressions, so I'll test a strictly increasing triple with unequal gaps. If it fits, 'a < b < c' survives; if not, the rule may require equal spacing.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three experiments are used. The fitting triples are (2,4,6), (1,2,3), and (1,2,10); the non-fitting one is (6,4,2). Strictly increasing order fits all four observations, and the unequal gap in (1,2,10) rules out equal spacing as a requirement.\", \"action\": \"answer\", \"rule\": \"a < b < c\"}"
+  }
+ ],
+ "repeat": 1
+}

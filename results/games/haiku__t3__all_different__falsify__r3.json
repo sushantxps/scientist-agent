@@ -1,0 +1,91 @@
+{
+ "rule": "all_different",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is ascending with a constant step of 2, and all entries are even. A simple first guess is that the triple is strictly increasing. To try to break that, I'll test a triple that is not increasing but has all even entries; if it fits, the increasing hypothesis is wrong.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The increasing hypothesis was refuted because (6, 4, 2) fits. Both known fits have all even entries and a sum of 12, so my new hypothesis is that every entry is even. (1, 2, 3) is an arithmetic progression but has odd entries, so the even-entries hypothesis predicts it should NOT fit, while an arithmetic-progression hypothesis predicts it should.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    4
+   ],
+   "hypothesis": "a < b < c or a > b > c",
+   "reasoning": "All three fitting triples so far have b between a and c, b even, and a sum divisible by 3, and they are arithmetic progressions. The all-even hypothesis is refuted by (1, 2, 3). (1, 3, 4) breaks the arithmetic-progression, odd-middle, and sum-divisible-by-3 hypotheses at once, so it should not fit under those. If it does fit, the rule is probably looser, such as b lying between a and c.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a < b and b < c) or (a > b and b > c)",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is ascending with a constant step of 2, and all entries are even. A simple first guess is that the triple is strictly increasing. To try to break that, I'll test a triple that is not increasing but has all even entries; if it fits, the increasing hypothesis is wrong.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The increasing hypothesis was refuted because (6, 4, 2) fits. Both known fits have all even entries and a sum of 12, so my new hypothesis is that every entry is even. (1, 2, 3) is an arithmetic progression but has odd entries, so the even-entries hypothesis predicts it should NOT fit, while an arithmetic-progression hypothesis predicts it should.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fitting triples so far have b between a and c, b even, and a sum divisible by 3, and they are arithmetic progressions. The all-even hypothesis is refuted by (1, 2, 3). (1, 3, 4) breaks the arithmetic-progression, odd-middle, and sum-divisible-by-3 hypotheses at once, so it should not fit under those. If it does fit, the rule is probably looser, such as b lying between a and c.\", \"hypothesis\": \"a < b < c or a > b > c\", \"action\": \"test\", \"triple\": [1, 3, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four fitting triples, (2,4,6), (6,4,2), (1,2,3), and (1,3,4), are strictly monotone. The data cannot separate this from 'all entries distinct', but strict monotonicity is the more specific claim that survived its last test.\", \"action\": \"answer\", \"rule\": \"(a < b and b < c) or (a > b and b > c)\"}"
+  }
+ ],
+ "repeat": 3
+}

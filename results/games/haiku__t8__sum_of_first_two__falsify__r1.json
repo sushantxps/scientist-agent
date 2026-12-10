@@ -1,0 +1,196 @@
+{
+ "rule": "sum_of_first_two",
+ "rule_kind": "narrow",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The simplest starting hypothesis is that the rule is about increasing order. (2,4,6) is strictly increasing, so a triple like (1,2,3) would be expected to fit. To try to break it, I'll test a triple that is not increasing in any way but shares the even-number pattern, starting with a descending triple.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    6,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(6,4,2) failing rules out simple ascending order as the full rule, but (2,4,6) could still be ascending-with-something-else, or the rule could be about the first element being smallest or a specific ordering. Next I'll test a triple with all-even values that is not ordered, to see whether evenness alone matters. My hypothesis is that the rule requires all even numbers; this predicts (2,6,4) fits, so testing it could break that.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both failed triples were not strictly increasing, so a < b < c still fits all data. (2,6,4) also refutes the all-even idea. To test ascending order, I'll use a triple with large, unrelated values; a < b < c predicts it fits, and any rule tied to 2,4,6 arithmetic would not.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    7,
+    10
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "The sum rule c == a+b fits all data so far: (2,4,6) satisfies it, and (6,4,2), (2,6,4), and (3,5,20) do not. Ascending order is refuted by (3,5,20). I'll test an odd-valued triple that satisfies the sum rule; if it fails, the sum hypothesis is wrong.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    7
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "The sum hypothesis c == a+b predicts (1, 5, 7) should NOT fit, since 1+5=6 and c=7. If it does fit, the sum hypothesis is wrong.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    -2,
+    3
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "The sum rule c == a+b fits (2,4,6), (3,7,10) and fails (1,5,7), (6,4,2), (2,6,4), (3,5,20). Still, a simpler alternative is that the rule is just a+b == c or something about the largest value being the sum; to test it differently I'll try a triple where c = a+b with negatives or zero, which sum rule predicts fits. If it fails, the rule is narrower.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -4,
+    -9,
+    -13
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "The hypothesis c == a + b fits all six results so far. To try to break it, I'll test a triple with all negative values where c == a + b holds, since a rule tied to positive numbers or ordering would predict a failure here.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    10,
+    21
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "The hypothesis c == a + b fits every result so far. To try to break it, I'll test a triple with large values that is off by one from the sum (10 + 10 = 20, not 21). If it fits, the sum rule is wrong.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "c == a + b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The simplest starting hypothesis is that the rule is about increasing order. (2,4,6) is strictly increasing, so a triple like (1,2,3) would be expected to fit. To try to break it, I'll test a triple that is not increasing in any way but shares the even-number pattern, starting with a descending triple.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(6,4,2) failing rules out simple ascending order as the full rule, but (2,4,6) could still be ascending-with-something-else, or the rule could be about the first element being smallest or a specific ordering. Next I'll test a triple with all-even values that is not ordered, to see whether evenness alone matters. My hypothesis is that the rule requires all even numbers; this predicts (2,6,4) fits, so testing it could break that.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [2, 6, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 6, 4): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failed triples were not strictly increasing, so a < b < c still fits all data. (2,6,4) also refutes the all-even idea. To test ascending order, I'll use a triple with large, unrelated values; a < b < c predicts it fits, and any rule tied to 2,4,6 arithmetic would not.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 5, 20): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum rule c == a+b fits all data so far: (2,4,6) satisfies it, and (6,4,2), (2,6,4), and (3,5,20) do not. Ascending order is refuted by (3,5,20). I'll test an odd-valued triple that satisfies the sum rule; if it fails, the sum hypothesis is wrong.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [3, 7, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 7, 10): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum hypothesis c == a+b predicts (1, 5, 7) should NOT fit, since 1+5=6 and c=7. If it does fit, the sum hypothesis is wrong.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [1, 5, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 7): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum rule c == a+b fits (2,4,6), (3,7,10) and fails (1,5,7), (6,4,2), (2,6,4), (3,5,20). Still, a simpler alternative is that the rule is just a+b == c or something about the largest value being the sum; to test it differently I'll try a triple where c = a+b with negatives or zero, which sum rule predicts fits. If it fails, the rule is narrower.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [5, -2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, -2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis c == a + b fits all six results so far. To try to break it, I'll test a triple with all negative values where c == a + b holds, since a rule tied to positive numbers or ordering would predict a failure here.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [-4, -9, -13]}"
+  },
+  {
+   "role": "user",
+   "content": "(-4, -9, -13): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis c == a + b fits every result so far. To try to break it, I'll test a triple with large values that is off by one from the sum (10 + 10 = 20, not 21). If it fits, the sum rule is wrong.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [10, 10, 21]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 10, 21): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All eight experiments are consistent with c == a + b: fits on (2,4,6), (3,7,10), (5,-2,3), (-4,-9,-13); fails on (6,4,2), (2,6,4), (3,5,20), (1,5,7), (10,10,21). No experiments remain, so I'm stating the rule.\", \"action\": \"answer\", \"rule\": \"c == a + b\"}"
+  }
+ ],
+ "repeat": 1
+}

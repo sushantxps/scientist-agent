@@ -1,0 +1,91 @@
+{
+ "rule": "step_two",
+ "rule_kind": "narrow",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with common difference 2 and all even numbers. A simple hypothesis is that the rule is 'all even numbers', but I want to test something that breaks the 'increasing' idea. A decreasing triple of even numbers should fit under the even hypothesis, and if it fails, the rule likely involves ordering.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    3
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "(6, 4, 2) failed, so the even-numbers idea is wrong and ordering probably matters. My new hypothesis is that the numbers must be strictly increasing. I'll test a triple that is not sorted, with a < b but b > c. If the rule is strictly increasing, this should not fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "Both failures are consistent with 'strictly increasing', and so is an 'arithmetic sequence with positive step' rule. The triple (1, 2, 10) is strictly increasing but not evenly spaced, so it should fit under the ordering hypothesis and fail under the arithmetic one. That separates the two.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b == c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with common difference 2 and all even numbers. A simple hypothesis is that the rule is 'all even numbers', but I want to test something that breaks the 'increasing' idea. A decreasing triple of even numbers should fit under the even hypothesis, and if it fails, the rule likely involves ordering.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(6, 4, 2) failed, so the even-numbers idea is wrong and ordering probably matters. My new hypothesis is that the numbers must be strictly increasing. I'll test a triple that is not sorted, with a < b but b > c. If the rule is strictly increasing, this should not fit.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [1, 5, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 3): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failures are consistent with 'strictly increasing', and so is an 'arithmetic sequence with positive step' rule. The triple (1, 2, 10) is strictly increasing but not evenly spaced, so it should fit under the ordering hypothesis and fail under the arithmetic one. That separates the two.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The triple (2, 4, 6) fits, while (6, 4, 2), (1, 5, 3) and (1, 2, 10) do not. The rule 'strictly increasing' is ruled out by (1, 2, 10), and 'any arithmetic sequence' is ruled out by (6, 4, 2). The rule a + b == c fits all four results, though an increasing arithmetic progression with positive step also fits them, so this is uncertain.\", \"action\": \"answer\", \"rule\": \"a + b == c\"}"
+  }
+ ],
+ "repeat": 3
+}

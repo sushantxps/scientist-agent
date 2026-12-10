@@ -1,0 +1,91 @@
+{
+ "rule": "any_even",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The user's hypothesis (each number is 2 more than the last) is specific, so I'll test a triple that is increasing but not step-2. If (1, 2, 3) fits, the rule is probably broader, such as strictly increasing.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, but it also fits 'each number is 2 more than the last' only if the step is ignored, so that is not what it tests. A triple that is strictly increasing with uneven gaps, like (1, 5, 20), separates 'strictly increasing' from 'constant step of 2'.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    9,
+    4,
+    7
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both (1, 2, 3) and (1, 5, 20) fit, which supports strictly increasing but doesn't rule out simpler or looser rules. I'll test a triple that is neither increasing nor all even, to check whether ordering matters at all.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "True",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The user's hypothesis (each number is 2 more than the last) is specific, so I'll test a triple that is increasing but not step-2. If (1, 2, 3) fits, the rule is probably broader, such as strictly increasing.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, but it also fits 'each number is 2 more than the last' only if the step is ignored, so that is not what it tests. A triple that is strictly increasing with uneven gaps, like (1, 5, 20), separates 'strictly increasing' from 'constant step of 2'.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 2, 3) and (1, 5, 20) fit, which supports strictly increasing but doesn't rule out simpler or looser rules. I'll test a triple that is neither increasing nor all even, to check whether ordering matters at all.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [9, 4, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 4, 7): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples fit, including (9, 4, 7), which is not increasing, so 'a < b < c' is wrong. No test produced a rejection, so the simplest rule consistent with the data is one that accepts everything. This is a low-confidence guess.\", \"action\": \"answer\", \"rule\": \"True\"}"
+  }
+ ],
+ "repeat": 1
+}

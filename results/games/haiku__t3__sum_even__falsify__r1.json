@@ -1,0 +1,91 @@
+{
+ "rule": "sum_even",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2,4,6) is an increasing arithmetic sequence with all even numbers. The simplest hypothesis is that the triple is strictly increasing. To test it, I'll try a triple that is increasing but not all even, and one that breaks the 'all even' idea, so I can distinguish between them.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    9,
+    5,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1,2,3) fitting is consistent with a < b < c, but it's also consistent with many other rules like 'all positive' or 'c = a + b - ... '. I need a test that breaks the increasing hypothesis: a decreasing triple with mixed parity and non-arithmetic gaps. If it fits, the strictly-increasing idea is wrong.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "a<b<c fits all three results so far, but (9,5,1) only rules out decreasing triples. I'll test a non-monotone triple with all positive values: a<b<c predicts no fit, while a 'positive numbers' rule would predict a fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < b < c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2,4,6) is an increasing arithmetic sequence with all even numbers. The simplest hypothesis is that the triple is strictly increasing. To test it, I'll try a triple that is increasing but not all even, and one that breaks the 'all even' idea, so I can distinguish between them.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1,2,3) fitting is consistent with a < b < c, but it's also consistent with many other rules like 'all positive' or 'c = a + b - ... '. I need a test that breaks the increasing hypothesis: a decreasing triple with mixed parity and non-arithmetic gaps. If it fits, the strictly-increasing idea is wrong.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [9, 5, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 5, 1): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a<b<c fits all three results so far, but (9,5,1) only rules out decreasing triples. I'll test a non-monotone triple with all positive values: a<b<c predicts no fit, while a 'positive numbers' rule would predict a fit.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 3): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four results fit a < b < c: the two increasing triples fit and the two non-increasing triples (9,5,1) and (1,5,3) do not. Nothing I tested contradicts it, though the evidence is limited.\", \"action\": \"answer\", \"rule\": \"a < b < c\"}"
+  }
+ ],
+ "repeat": 1
+}

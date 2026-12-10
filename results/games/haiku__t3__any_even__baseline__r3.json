@@ -1,0 +1,91 @@
+{
+ "rule": "any_even",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Starting with the classic test: (2, 4, 6) is ascending evens, but many rules fit it. I'll check whether a non-increasing or unordered triple of the same even numbers still fits, to see if ordering matters.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(6, 4, 2) fits, so order doesn't seem to matter. I'll test all-odd numbers with an even sum-free pattern. If (1, 3, 5) fits, the evenness idea is wrong; if it doesn't, the rule likely depends on even values.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    3,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both even triples fit and the all-odd triple does not, so evenness is the leading idea. I'll use my last experiment to separate 'all even' from 'sum is even' with a triple whose sum is even but which contains odd numbers.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a + b + c) % 2 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the classic test: (2, 4, 6) is ascending evens, but many rules fit it. I'll check whether a non-increasing or unordered triple of the same even numbers still fits, to see if ordering matters.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(6, 4, 2) fits, so order doesn't seem to matter. I'll test all-odd numbers with an even sum-free pattern. If (1, 3, 5) fits, the evenness idea is wrong; if it doesn't, the rule likely depends on even values.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both even triples fit and the all-odd triple does not, so evenness is the leading idea. I'll use my last experiment to separate 'all even' from 'sum is even' with a triple whose sum is even but which contains odd numbers.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three results fit a parity rule on the sum: (2,4,6) and (6,4,2) have even sums, (1,3,5) has an odd sum and fails, and (1,3,4) has an even sum and fits. The data rule out 'all even' because (1,3,4) fits, but 'sum is even' is consistent with every result.\", \"action\": \"answer\", \"rule\": \"(a + b + c) % 2 == 0\"}"
+  }
+ ],
+ "repeat": 3
+}

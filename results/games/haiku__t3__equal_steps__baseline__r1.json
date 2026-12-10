@@ -1,0 +1,91 @@
+{
+ "rule": "equal_steps",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2,4,6) is a strictly increasing arithmetic sequence with even numbers. To distinguish between simple hypotheses, I'll test a triple that is increasing but not all even, to see whether evenness matters.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    10,
+    50
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1,2,3) fits, so evenness isn't required and a<b<c is still consistent. To test whether the rule is merely ordering, I'll try a strictly increasing triple with large, non-uniform gaps, and avoid a sequence that would also fit many other simple rules.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    7,
+    12
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "The strict-ordering idea failed on (3, 10, 50). The two fits, (2,4,6) and (1,2,3), both satisfy a + b = c, and (3,10,50) does not. I'll test (5, 7, 12), which satisfies a + b = c with larger, non-sequential values.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b - a == c - b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2,4,6) is a strictly increasing arithmetic sequence with even numbers. To distinguish between simple hypotheses, I'll test a triple that is increasing but not all even, to see whether evenness matters.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1,2,3) fits, so evenness isn't required and a<b<c is still consistent. To test whether the rule is merely ordering, I'll try a strictly increasing triple with large, non-uniform gaps, and avoid a sequence that would also fit many other simple rules.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 10, 50]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 10, 50): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The strict-ordering idea failed on (3, 10, 50). The two fits, (2,4,6) and (1,2,3), both satisfy a + b = c, and (3,10,50) does not. I'll test (5, 7, 12), which satisfies a + b = c with larger, non-sequential values.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [5, 7, 12]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 7, 12): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a+b==c is ruled out because (5, 7, 12) fits that sum but was rejected. The remaining data fit an arithmetic progression: (2,4,6) and (1,2,3) have equal gaps, while (3,10,50) and (5,7,12) do not. This is the most natural rule consistent with all four results, though other rules such as b == 2*a also fit.\", \"action\": \"answer\", \"rule\": \"b - a == c - b\"}"
+  }
+ ],
+ "repeat": 1
+}

@@ -1,0 +1,196 @@
+{
+ "rule": "sum_of_first_two",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Starting with the known fitting triple (2, 4, 6), I'll test a contrasting triple that is still ascending evens to see whether the rule is about ordering or just even numbers.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0 and a < b < c",
+   "reasoning": "(1, 3, 5) failed, so all-even is not sufficient, and the rule may depend on the values or their order. Testing the descending evens (6, 4, 2) will show whether ascending order matters.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c and a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both failures so far are informative: (1,3,5) fails despite being ascending, and (6,4,2) fails despite being all even, so ordering alone isn't the whole story. Testing (1,2,3), which is strictly ascending but not all even, will show whether the rule depends mainly on increasing order.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    4,
+    7
+   ],
+   "hypothesis": "a < b < c and b % 2 == 0",
+   "reasoning": "(1,2,3) fits while the all-even hypothesis predicted it wouldn't, so that guess is wrong. Both fits have an increasing order and an even middle value, and (1,3,5) and (6,4,2) each break one of those. Testing (1,4,7), which is increasing with an even middle but has a different gap, separates 'increasing with even b' from 'consecutive or evenly spaced'.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    5
+   ],
+   "hypothesis": "b == 2 * a and c == a + b",
+   "reasoning": "Both fits, (2,4,6) and (1,2,3), satisfy b = 2a and c = a + b, and all three misses break both. The triple (2,4,5) separates them: it satisfies b = 2a but not c = a + b.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    3,
+    5
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "Both fits satisfy c = a + b, and the misses (1,3,5), (1,4,7) and (2,4,5) all break it. The b = 2a condition is still untested on its own, so I'll test (2,3,5), which has c = a + b but b != 2a.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    1,
+    4
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "The hypothesis c == a + b fits all three fits and explains all the misses. (3, 1, 4) is not ascending and has c = a + b, so it tests whether the rule needs ordering at all.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    -3,
+    7
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "c == a + b fits all four fitting triples and explains all four misses. I'll use my last experiment on an unusual case with a negative value and large numbers to check that the rule holds beyond small positives.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "c == a + b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the known fitting triple (2, 4, 6), I'll test a contrasting triple that is still ascending evens to see whether the rule is about ordering or just even numbers.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 3, 5) failed, so all-even is not sufficient, and the rule may depend on the values or their order. Testing the descending evens (6, 4, 2) will show whether ascending order matters.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0 and a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failures so far are informative: (1,3,5) fails despite being ascending, and (6,4,2) fails despite being all even, so ordering alone isn't the whole story. Testing (1,2,3), which is strictly ascending but not all even, will show whether the rule depends mainly on increasing order.\", \"hypothesis\": \"a < b < c and a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1,2,3) fits while the all-even hypothesis predicted it wouldn't, so that guess is wrong. Both fits have an increasing order and an even middle value, and (1,3,5) and (6,4,2) each break one of those. Testing (1,4,7), which is increasing with an even middle but has a different gap, separates 'increasing with even b' from 'consecutive or evenly spaced'.\", \"hypothesis\": \"a < b < c and b % 2 == 0\", \"action\": \"test\", \"triple\": [1, 4, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 4, 7): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fits, (2,4,6) and (1,2,3), satisfy b = 2a and c = a + b, and all three misses break both. The triple (2,4,5) separates them: it satisfies b = 2a but not c = a + b.\", \"hypothesis\": \"b == 2 * a and c == a + b\", \"action\": \"test\", \"triple\": [2, 4, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 5): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fits satisfy c = a + b, and the misses (1,3,5), (1,4,7) and (2,4,5) all break it. The b = 2a condition is still untested on its own, so I'll test (2,3,5), which has c = a + b but b != 2a.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [2, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 3, 5): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis c == a + b fits all three fits and explains all the misses. (3, 1, 4) is not ascending and has c = a + b, so it tests whether the rule needs ordering at all.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [3, 1, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 1, 4): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"c == a + b fits all four fitting triples and explains all four misses. I'll use my last experiment on an unusual case with a negative value and large numbers to check that the rule holds beyond small positives.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [10, -3, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, -3, 7): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four fitting triples, (2,4,6), (1,2,3), (2,3,5), (3,1,4), and (10,-3,7), satisfy c == a + b, and every non-fitting triple violates it: (1,3,5), (6,4,2), (1,4,7), (2,4,5). No experiments remain, so I'll state this rule.\", \"action\": \"answer\", \"rule\": \"c == a + b\"}"
+  }
+ ],
+ "repeat": 3
+}

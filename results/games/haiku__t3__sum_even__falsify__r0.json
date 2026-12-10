@@ -1,0 +1,91 @@
+{
+ "rule": "sum_even",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c and b - a == c - b",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with step 2. A simple hypothesis is that the rule is just 'increasing order'. To try to break it, I'll test a triple that is increasing but not evenly spaced, which the arithmetic-progression hypothesis predicts should NOT fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(1, 2, 10) failed, so the 'increasing with equal gaps' idea is likely wrong, though 'increasing' alone is still possible. Testing a triple that is increasing with unequal gaps but has a different pattern would be useful; (1, 2, 10) already fails pure ordering only if ordering were sufficient, which it is not. Next I'll test a non-increasing triple that is all even: if the rule is 'all even' or 'all positive even', it should fit, and if it is strictly about increasing order, it should not.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(6, 4, 2) fits, so the rule does not require increasing order. Two candidates remain: every entry is even, or the sum is even. (1, 3, 4) has an even sum (8) but is not all even, so the all-even hypothesis predicts it should NOT fit, while the sum-even hypothesis predicts it fits.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a + b + c) % 2 == 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with step 2. A simple hypothesis is that the rule is just 'increasing order'. To try to break it, I'll test a triple that is increasing but not evenly spaced, which the arithmetic-progression hypothesis predicts should NOT fit.\", \"hypothesis\": \"a < b < c and b - a == c - b\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 10) failed, so the 'increasing with equal gaps' idea is likely wrong, though 'increasing' alone is still possible. Testing a triple that is increasing with unequal gaps but has a different pattern would be useful; (1, 2, 10) already fails pure ordering only if ordering were sufficient, which it is not. Next I'll test a non-increasing triple that is all even: if the rule is 'all even' or 'all positive even', it should fit, and if it is strictly about increasing order, it should not.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(6, 4, 2) fits, so the rule does not require increasing order. Two candidates remain: every entry is even, or the sum is even. (1, 3, 4) has an even sum (8) but is not all even, so the all-even hypothesis predicts it should NOT fit, while the sum-even hypothesis predicts it fits.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All-even was refuted because (1, 3, 4) fits. The sum-even hypothesis matches all four observations: sums are 12, 12, 8 for the fitting triples and 13 for the non-fitting one. I'm out of experiments, so I'm committing to it.\", \"action\": \"answer\", \"rule\": \"(a + b + c) % 2 == 0\"}"
+  }
+ ],
+ "repeat": 0
+}

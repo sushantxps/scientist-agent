@@ -1,0 +1,196 @@
+{
+ "rule": "second_is_double",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the known fit (2, 4, 6), I'll test a triple that is increasing but not evenly spaced to see whether the rule is just ordering or requires arithmetic progression.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, so plain increasing order isn't ruled out yet, but it could also be arithmetic progression or something else. I'll test an increasing triple that is not evenly spaced and includes a large gap to separate 'ordering' from 'constant step'.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    1,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "All tested triples so far are strictly increasing, so I need to check whether order matters at all. I'll test a non-monotonic triple, (3, 1, 2), which keeps all values positive and small.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "All fitting triples so far are strictly increasing and the one non-increasing triple failed, so 'a < b < c' is the leading guess. Testing (1, 1, 1) checks whether strictness matters or whether non-strict ordering also fits.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "All fitting triples are strictly increasing and both failures are non-strict or non-increasing. (1, 3, 2) keeps a < b but breaks b < c, so it separates 'a < b < c' from weaker conditions like 'a < b' or 'a < c'.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "All fitting triples are strictly increasing and every non-increasing triple has failed, so a < b < c is still the leading guess. I'll test the strictly decreasing triple (6, 4, 2) to check whether the rule is really about ascending order or just about some other feature of the fits.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -3,
+    -1,
+    5
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Every fit so far is strictly increasing, and every failure breaks strict increase. I'll test a strictly increasing triple with negative and mixed-sign values to check that the rule doesn't depend on positivity.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    10,
+    -3
+   ],
+   "hypothesis": "b == 2 * a",
+   "reasoning": "The strictly increasing guess failed on (-3, -1, 5), so it is wrong. Every fit so far has b = 2a (2,4,6; 1,2,3; 1,2,10), and every failure breaks that. (5, 10, -3) keeps b = 2a but breaks ordering and c > b, so it tests whether b = 2a alone is the rule.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b == 2 * a",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the known fit (2, 4, 6), I'll test a triple that is increasing but not evenly spaced to see whether the rule is just ordering or requires arithmetic progression.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so plain increasing order isn't ruled out yet, but it could also be arithmetic progression or something else. I'll test an increasing triple that is not evenly spaced and includes a large gap to separate 'ordering' from 'constant step'.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All tested triples so far are strictly increasing, so I need to check whether order matters at all. I'll test a non-monotonic triple, (3, 1, 2), which keeps all values positive and small.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 1, 2): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All fitting triples so far are strictly increasing and the one non-increasing triple failed, so 'a < b < c' is the leading guess. Testing (1, 1, 1) checks whether strictness matters or whether non-strict ordering also fits.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 1, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 1): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All fitting triples are strictly increasing and both failures are non-strict or non-increasing. (1, 3, 2) keeps a < b but breaks b < c, so it separates 'a < b < c' from weaker conditions like 'a < b' or 'a < c'.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 3, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 2): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All fitting triples are strictly increasing and every non-increasing triple has failed, so a < b < c is still the leading guess. I'll test the strictly decreasing triple (6, 4, 2) to check whether the rule is really about ascending order or just about some other feature of the fits.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fit so far is strictly increasing, and every failure breaks strict increase. I'll test a strictly increasing triple with negative and mixed-sign values to check that the rule doesn't depend on positivity.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [-3, -1, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(-3, -1, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The strictly increasing guess failed on (-3, -1, 5), so it is wrong. Every fit so far has b = 2a (2,4,6; 1,2,3; 1,2,10), and every failure breaks that. (5, 10, -3) keeps b = 2a but breaks ordering and c > b, so it tests whether b = 2a alone is the rule.\", \"hypothesis\": \"b == 2 * a\", \"action\": \"test\", \"triple\": [5, 10, -3]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 10, -3): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule b == 2*a fits all four accepted triples, (2,4,6), (1,2,3), (1,2,10) and (5,10,-3), and rejects all five failing triples. I have no experiments left, so I'm stating it now.\", \"action\": \"answer\", \"rule\": \"b == 2 * a\"}"
+  }
+ ],
+ "repeat": 1
+}

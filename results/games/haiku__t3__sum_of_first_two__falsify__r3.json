@@ -1,0 +1,91 @@
+{
+ "rule": "sum_of_first_two",
+ "rule_kind": "narrow",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with common difference 2. The simplest hypothesis is that the rule is about increasing order, so I'll test a triple that is increasing but not arithmetic, which would break the stronger 'even steps' idea while keeping ordering.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    8
+   ],
+   "hypothesis": "(b - a) == (c - b)",
+   "reasoning": "(1, 2, 10) is increasing, so a < b < c is refuted. (2, 4, 6) is an arithmetic progression, and (1, 2, 10) is not, so 'equal steps' remains plausible. To test it, I'll try (2, 4, 8): it is all even with an even sum, but not an arithmetic progression, so it should fail under the arithmetic-progression hypothesis and fit under the all-even hypothesis.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    2
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "Three hypotheses fit all data so far: a+b==c, arithmetic progression, and sum divisible by 6. The triple (1, 1, 2) separates them: a+b==c predicts it fits, while the progression and sum-mod-6 hypotheses both predict it does not.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b == c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with common difference 2. The simplest hypothesis is that the rule is about increasing order, so I'll test a triple that is increasing but not arithmetic, which would break the stronger 'even steps' idea while keeping ordering.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 10) is increasing, so a < b < c is refuted. (2, 4, 6) is an arithmetic progression, and (1, 2, 10) is not, so 'equal steps' remains plausible. To test it, I'll try (2, 4, 8): it is all even with an even sum, but not an arithmetic progression, so it should fail under the arithmetic-progression hypothesis and fit under the all-even hypothesis.\", \"hypothesis\": \"(b - a) == (c - b)\", \"action\": \"test\", \"triple\": [2, 4, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 8): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Three hypotheses fit all data so far: a+b==c, arithmetic progression, and sum divisible by 6. The triple (1, 1, 2) separates them: a+b==c predicts it fits, while the progression and sum-mod-6 hypotheses both predict it does not.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [1, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 2): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three experiments are spent. The data fit a + b == c: (2, 4, 6) gives 2+4=6, and (1, 1, 2) gives 1+1=2. The two failures, (1, 2, 10) and (2, 4, 8), both violate it. The rule is consistent with all four results, though a few other rules might also fit.\", \"action\": \"answer\", \"rule\": \"a + b == c\"}"
+  }
+ ],
+ "repeat": 3
+}

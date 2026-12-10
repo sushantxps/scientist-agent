@@ -1,0 +1,91 @@
+{
+ "rule": "all_different",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the classic open-ended test: (2, 4, 6) is ascending evenly spaced even numbers. I'll test a triple that is ascending but not evenly spaced, to see whether the rule is just increasing order.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    5,
+    7
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 10) fits, which is consistent with a < b < c but also with many other rules. I'll test a triple that is ascending in a different way and includes an odd number, to check whether the rule is about ordering at all or something like all-positive/even-related properties.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    9,
+    5,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both (1, 2, 10) and (3, 5, 7) fit, so strictly increasing order is consistent with the data. I'll test a strictly decreasing triple. If it fits, ordering is not the rule; if it fails, a < b < c remains the leading hypothesis.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a > 0 and b > 0 and c > 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the classic open-ended test: (2, 4, 6) is ascending evenly spaced even numbers. I'll test a triple that is ascending but not evenly spaced, to see whether the rule is just increasing order.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 10) fits, which is consistent with a < b < c but also with many other rules. I'll test a triple that is ascending in a different way and includes an odd number, to check whether the rule is about ordering at all or something like all-positive/even-related properties.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 5, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 5, 7): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 2, 10) and (3, 5, 7) fit, so strictly increasing order is consistent with the data. I'll test a strictly decreasing triple. If it fits, ordering is not the rule; if it fails, a < b < c remains the leading hypothesis.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [9, 5, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 5, 1): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples fit, including the decreasing (9, 5, 1), so strict ordering is ruled out. Every fitting triple is all-positive, so that is the most consistent remaining guess, though the evidence is limited.\", \"action\": \"answer\", \"rule\": \"a > 0 and b > 0 and c > 0\"}"
+  }
+ ],
+ "repeat": 0
+}

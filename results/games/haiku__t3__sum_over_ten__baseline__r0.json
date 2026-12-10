@@ -1,0 +1,91 @@
+{
+ "rule": "sum_over_ten",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    3,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is an increasing arithmetic sequence with step 2. To check whether the rule is just 'increasing' or something more specific, I'll test a triple that is increasing but not evenly spaced.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    3,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Both (2, 4, 6) and (1, 3, 10) are strictly increasing, so I need to check whether ordering matters at all. A strictly decreasing triple will show whether the rule depends on direction.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    1
+   ],
+   "hypothesis": "a != b or b != c or a != c",
+   "reasoning": "Both (1, 3, 10) and the reversed (10, 3, 1) fit, so strict ordering is ruled out. I'll test a triple with all values equal, which tests whether distinctness is required.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "not (a == b and b == c)",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is an increasing arithmetic sequence with step 2. To check whether the rule is just 'increasing' or something more specific, I'll test a triple that is increasing but not evenly spaced.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 3, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 10): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (2, 4, 6) and (1, 3, 10) are strictly increasing, so I need to check whether ordering matters at all. A strictly decreasing triple will show whether the rule depends on direction.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [10, 3, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 3, 1): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 3, 10) and the reversed (10, 3, 1) fit, so strict ordering is ruled out. I'll test a triple with all values equal, which tests whether distinctness is required.\", \"hypothesis\": \"a != b or b != c or a != c\", \"action\": \"test\", \"triple\": [1, 1, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 1): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fitting triples have distinct values, and (1, 1, 1) fails, so the simplest consistent rule is that the three values are not all equal. Strict ordering and direction don't matter, since both increasing and decreasing triples fit.\", \"action\": \"answer\", \"rule\": \"not (a == b and b == c)\"}"
+  }
+ ],
+ "repeat": 0
+}

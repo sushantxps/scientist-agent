@@ -1,0 +1,91 @@
+{
+ "rule": "sum_of_first_two",
+ "rule_kind": "narrow",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The proposed rule (each number is 2 more than the last) is narrow. I'll test an ascending triple with step 1 to see whether the rule is really about increasing order rather than a step of exactly 2.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, which rules out the strict step-of-2 idea but is also consistent with simple ascending order. A triple that is ascending with uneven gaps should separate 'strictly increasing' from 'arithmetic progression'.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "(1, 5, 20) failed, so strict ascending order is not enough. The fitting triples so far, (2, 4, 6) and (1, 2, 3), are both arithmetic progressions. I'll test a descending progression to see whether the rule is about equal gaps regardless of direction.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < b and b - a == c - b",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The proposed rule (each number is 2 more than the last) is narrow. I'll test an ascending triple with step 1 to see whether the rule is really about increasing order rather than a step of exactly 2.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, which rules out the strict step-of-2 idea but is also consistent with simple ascending order. A triple that is ascending with uneven gaps should separate 'strictly increasing' from 'arithmetic progression'.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 5, 20) failed, so strict ascending order is not enough. The fitting triples so far, (2, 4, 6) and (1, 2, 3), are both arithmetic progressions. I'll test a descending progression to see whether the rule is about equal gaps regardless of direction.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fitting triples, (2, 4, 6) and (1, 2, 3), are strictly ascending arithmetic progressions. The non-fitting (1, 5, 20) is ascending but has unequal gaps, and the descending (6, 4, 2) has equal gaps but fails, so the rule needs both ascending order and equal gaps.\", \"action\": \"answer\", \"rule\": \"a < b and b - a == c - b\"}"
+  }
+ ],
+ "repeat": 2
+}

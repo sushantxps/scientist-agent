@@ -1,0 +1,91 @@
+{
+ "rule": "any_even",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "The stated hypothesis is that each number is 2 more than the previous one. A triple that is strictly increasing but not evenly spaced separates that rule from a simpler 'increasing order' rule.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The triple (1, 5, 20) fit, which contradicts the 'each number is 2 more than the last' hypothesis, so that rule is wrong. The remaining candidate is that the numbers must be strictly increasing, and a decreasing triple will test whether order matters at all.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -4,
+    7,
+    0
+   ],
+   "hypothesis": "True",
+   "reasoning": "Both (1, 5, 20) and (3, 2, 1) fit, so the arithmetic-progression and increasing-order hypotheses are both ruled out. The rule may be very permissive, so I'll test a triple with negatives and zero to see if any constraint appears.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "True",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The stated hypothesis is that each number is 2 more than the previous one. A triple that is strictly increasing but not evenly spaced separates that rule from a simpler 'increasing order' rule.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The triple (1, 5, 20) fit, which contradicts the 'each number is 2 more than the last' hypothesis, so that rule is wrong. The remaining candidate is that the numbers must be strictly increasing, and a decreasing triple will test whether order matters at all.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 5, 20) and (3, 2, 1) fit, so the arithmetic-progression and increasing-order hypotheses are both ruled out. The rule may be very permissive, so I'll test a triple with negatives and zero to see if any constraint appears.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [-4, 7, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(-4, 7, 0): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples tested fit, including ones that violate the arithmetic-progression and increasing-order guesses. No tested triple has failed, so the most consistent rule is one that accepts everything.\", \"action\": \"answer\", \"rule\": \"True\"}"
+  }
+ ],
+ "repeat": 0
+}

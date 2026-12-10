@@ -1,0 +1,196 @@
+{
+ "rule": "sum_even",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the known fitting triple (2, 4, 6), I'll test a triple that is increasing but not all even, to see whether the rule is simply ascending order.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, so ascending order is still consistent, but I need to rule out simpler alternatives like arithmetic progressions. A non-progression increasing triple will separate 'strictly increasing' from 'equally spaced'.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    6
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "(1, 2, 10) failed, so plain ascending order is out. Both 'c = a + b' and 'equally spaced' fit all three results so far. The triple (1, 5, 6) satisfies c = a + b but is not equally spaced, so it separates the two.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    1,
+    6
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "Every fitting triple so far satisfies c == a + b, and the failing (1, 2, 10) does not. I'll test (5, 1, 6), which satisfies c == a + b but is not ascending, to check whether order matters.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    7,
+    5
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "Every fitting triple so far has c == a + b, including (5, 1, 6) with non-ascending order, and (1, 2, 10) failed. I'll test a triple with c != a + b that is not ascending and has odd values, to check whether the sum rule really excludes it.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    6
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "All fitting triples so far have an even sum and c == a + b, and both failures have odd sums. A triple with an even sum but c != a + b, such as (1, 3, 6), will separate 'c == a + b' from 'a + b + c is even'.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    8
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "Every fitting triple so far has c == a + b, and that also forces an even total. To separate c == a + b from 'the sum is even', I'll test (2, 4, 8): its sum is even but c != a + b.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    7,
+    9,
+    2
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The c == a + b hypothesis is refuted: (2, 4, 8) fits but 2 + 4 \u2260 8. Every fitting triple has an even sum, and both failures, (1, 2, 10) and (3, 7, 5), have odd sums. I'll test (7, 9, 2), which has an even sum (18) but is unordered and has no a + b = c relation.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a + b + c) % 2 == 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the known fitting triple (2, 4, 6), I'll test a triple that is increasing but not all even, to see whether the rule is simply ascending order.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so ascending order is still consistent, but I need to rule out simpler alternatives like arithmetic progressions. A non-progression increasing triple will separate 'strictly increasing' from 'equally spaced'.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 10) failed, so plain ascending order is out. Both 'c = a + b' and 'equally spaced' fit all three results so far. The triple (1, 5, 6) satisfies c = a + b but is not equally spaced, so it separates the two.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [1, 5, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 6): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple so far satisfies c == a + b, and the failing (1, 2, 10) does not. I'll test (5, 1, 6), which satisfies c == a + b but is not ascending, to check whether order matters.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [5, 1, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 1, 6): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple so far has c == a + b, including (5, 1, 6) with non-ascending order, and (1, 2, 10) failed. I'll test a triple with c != a + b that is not ascending and has odd values, to check whether the sum rule really excludes it.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [3, 7, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 7, 5): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All fitting triples so far have an even sum and c == a + b, and both failures have odd sums. A triple with an even sum but c != a + b, such as (1, 3, 6), will separate 'c == a + b' from 'a + b + c is even'.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [1, 3, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 6): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple so far has c == a + b, and that also forces an even total. To separate c == a + b from 'the sum is even', I'll test (2, 4, 8): its sum is even but c != a + b.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [2, 4, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 8): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The c == a + b hypothesis is refuted: (2, 4, 8) fits but 2 + 4 \u2260 8. Every fitting triple has an even sum, and both failures, (1, 2, 10) and (3, 7, 5), have odd sums. I'll test (7, 9, 2), which has an even sum (18) but is unordered and has no a + b = c relation.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [7, 9, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 9, 2): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple has an even sum (2+4+6, 1+2+3, 1+5+6, 5+1+6, 1+3+6, 2+4+8, 7+9+2), and both failures, (1,2,10) and (3,7,5), have odd sums. The sum-is-even rule fits all 9 observations.\", \"action\": \"answer\", \"rule\": \"(a + b + c) % 2 == 0\"}"
+  }
+ ],
+ "repeat": 2
+}

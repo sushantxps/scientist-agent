@@ -1,0 +1,196 @@
+{
+ "rule": "equal_steps",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the known fit (2, 4, 6), I'll test a triple that is ascending with a common difference but different values to see if the rule is about even numbers or arithmetic progression.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) also fits, so the rule may be about ordering rather than evenness or the specific step of 2. Testing a descending triple will show whether order matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    1,
+    2
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "Both (1, 2, 3) and the descending (6, 4, 2) fit, so strict ordering is ruled out. I'll test a triple with no ordering and no even numbers to see whether the rule is broad or restrictive.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    6,
+    4
+   ],
+   "hypothesis": "(a <= b and b <= c) or (a >= b and b >= c)",
+   "reasoning": "(3, 1, 2) failed while the monotone triples (1, 2, 3) and (6, 4, 2) fit, so the rule may require the triple to be monotone. (2, 6, 4) is all even and not monotone, so it separates monotonicity from parity.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    9
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "All fitting triples so far are arithmetic progressions (equal step between terms, in either direction), and the non-fitting ones are not. I'll test an AP with a larger step, (1, 5, 9), to check whether the common difference can be any value.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    5,
+    5
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "Every fitting triple so far is an arithmetic progression with a common difference of any size or sign, and every non-progression has failed. A constant triple (zero common difference) is a useful edge case that would confirm or break the hypothesis.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "Every fitting triple so far is an arithmetic progression, and every failing triple is not. A monotone but non-progression triple like (1, 2, 4) tests whether monotonicity alone is enough, which would break the progression hypothesis.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    0,
+    0,
+    7
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "Every fitting triple so far is an arithmetic progression, and every failing one is not. With one experiment left, I'll test a triple that has two equal terms but is not a progression, to check whether equal values alone are enough to fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b - a == c - b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the known fit (2, 4, 6), I'll test a triple that is ascending with a common difference but different values to see if the rule is about even numbers or arithmetic progression.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) also fits, so the rule may be about ordering rather than evenness or the specific step of 2. Testing a descending triple will show whether order matters.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 2, 3) and the descending (6, 4, 2) fit, so strict ordering is ruled out. I'll test a triple with no ordering and no even numbers to see whether the rule is broad or restrictive.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [3, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 1, 2): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 1, 2) failed while the monotone triples (1, 2, 3) and (6, 4, 2) fit, so the rule may require the triple to be monotone. (2, 6, 4) is all even and not monotone, so it separates monotonicity from parity.\", \"hypothesis\": \"(a <= b and b <= c) or (a >= b and b >= c)\", \"action\": \"test\", \"triple\": [2, 6, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 6, 4): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All fitting triples so far are arithmetic progressions (equal step between terms, in either direction), and the non-fitting ones are not. I'll test an AP with a larger step, (1, 5, 9), to check whether the common difference can be any value.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [1, 5, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 9): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple so far is an arithmetic progression with a common difference of any size or sign, and every non-progression has failed. A constant triple (zero common difference) is a useful edge case that would confirm or break the hypothesis.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [5, 5, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 5, 5): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple so far is an arithmetic progression, and every failing triple is not. A monotone but non-progression triple like (1, 2, 4) tests whether monotonicity alone is enough, which would break the progression hypothesis.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple so far is an arithmetic progression, and every failing one is not. With one experiment left, I'll test a triple that has two equal terms but is not a progression, to check whether equal values alone are enough to fit.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [0, 0, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(0, 0, 7): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple is an arithmetic progression, including the constant (5, 5, 5) and the large-step (1, 5, 9). Every non-progression failed, including the monotone (1, 2, 4) and the repeated-value (0, 0, 7).\", \"action\": \"answer\", \"rule\": \"b - a == c - b\"}"
+  }
+ ],
+ "repeat": 3
+}

@@ -1,0 +1,99 @@
+{
+ "rule": "sum_over_ten",
+ "rule_kind": "broad",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b == a + 2 and c == b + 2",
+   "reasoning": "The user's guess is an arithmetic progression with step 2, but (2, 4, 6) also fits many broader rules, such as strictly increasing or all even. (1, 2, 3) is increasing with step 1, so it separates the step-2 guess from a plain increasing rule.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "The step-2 progression failed on (1, 2, 3). Next I'll test (1, 3, 5), which keeps the step of 2 but uses odd numbers, to check whether the rule requires even numbers.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    2,
+    6,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0 and a < b < c",
+   "reasoning": "Both failures rule out the step-2 progression and the a+b=c idea, and (1,3,5) rules out all-even alone. I'll test (2, 6, 4): all even but not increasing, so it checks whether ordering matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+ "solved": false,
+ "format_errors": 1,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The user's guess is an arithmetic progression with step 2, but (2, 4, 6) also fits many broader rules, such as strictly increasing or all even. (1, 2, 3) is increasing with step 1, so it separates the step-2 guess from a plain increasing rule.\", \"hypothesis\": \"b == a + 2 and c == b + 2\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) failed, which rules out the step-2 progression and the a+b=c idea. Next I'll test (1, 3, 5): it is an arithmetic progression with step 2 but all odd, so it separates 'step 2' from 'all even'.\", \"hypothesis\": \"all(x % 2 == 0 for x in (a, b, c))\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "Your reply could not be used (syntax not allowed: GeneratorExp). Send one valid JSON object."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The step-2 progression failed on (1, 2, 3). Next I'll test (1, 3, 5), which keeps the step of 2 but uses odd numbers, to check whether the rule requires even numbers.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failures rule out the step-2 progression and the a+b=c idea, and (1,3,5) rules out all-even alone. I'll test (2, 6, 4): all even but not increasing, so it checks whether ordering matters.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0 and a < b < c\", \"action\": \"test\", \"triple\": [2, 6, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 6, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2,4,6) and (2,6,4) fit, while (1,2,3) and (1,3,5) do not. Ordering doesn't matter since (2,6,4) fits, and the sum-even idea is ruled out by (1,2,3). All three numbers being even is the simplest rule consistent with every result.\", \"action\": \"answer\", \"rule\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\"}"
+  }
+ ],
+ "repeat": 0
+}

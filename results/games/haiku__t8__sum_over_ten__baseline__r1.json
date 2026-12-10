@@ -1,0 +1,196 @@
+{
+ "rule": "sum_over_ten",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the known fit (2, 4, 6), I'll test a triple that is ascending by a constant step but with different values, to check whether the rule is simply increasing order or arithmetic progression.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a > b > c",
+   "reasoning": "(1, 2, 3) failed, so simple ascending order and the a+b=c sum rule are both ruled out. I'll check whether order matters by testing the same numbers as (2, 4, 6) in reverse.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    3,
+    1
+   ],
+   "hypothesis": "a > b > c",
+   "reasoning": "(6, 4, 2) fits while (1, 2, 3) does not, so descending order may matter. I'll test a strictly descending triple of odd numbers with a different step to separate \"descending\" from \"even numbers\" or \"step of 2\".",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    10,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Descending order failed on (5, 3, 1), so order alone isn't the rule. Both successes so far are all even, and both failures contain odd numbers. I'll test an all-even triple that is neither sorted nor an arithmetic progression.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    0,
+    -2,
+    100
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both fits so far are all-even and both failures contain an odd number, but (1, 2, 3) already rules out 'any even'. I'll test all-even triples with zero, negatives, and large values to check that the rule isn't narrower, such as requiring positive numbers.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "All-even fits four triples and every failure has an odd number, but (1, 2, 3) already rules out 'any even' and sum-parity. I'll test a triple with exactly one odd entry in the last position to check that all three must be even.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    1,
+    1
+   ],
+   "hypothesis": "a % 2 == 0",
+   "reasoning": "The all-even hypothesis is refuted because (2, 4, 5) fits. Every fit so far has an even first entry, and both failures have an odd first entry, so I'll test an even first entry with odd second and third entries.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    6,
+    1
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0",
+   "reasoning": "The hypothesis 'a even' is refuted by (4, 1, 1), but 'a and b both even' fits all eight results so far. The last experiment should test it with c odd, where it predicts a fit.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a % 2 == 0 and b % 2 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the known fit (2, 4, 6), I'll test a triple that is ascending by a constant step but with different values, to check whether the rule is simply increasing order or arithmetic progression.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) failed, so simple ascending order and the a+b=c sum rule are both ruled out. I'll check whether order matters by testing the same numbers as (2, 4, 6) in reverse.\", \"hypothesis\": \"a > b > c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(6, 4, 2) fits while (1, 2, 3) does not, so descending order may matter. I'll test a strictly descending triple of odd numbers with a different step to separate \\\"descending\\\" from \\\"even numbers\\\" or \\\"step of 2\\\".\", \"hypothesis\": \"a > b > c\", \"action\": \"test\", \"triple\": [5, 3, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 3, 1): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Descending order failed on (5, 3, 1), so order alone isn't the rule. Both successes so far are all even, and both failures contain odd numbers. I'll test an all-even triple that is neither sorted nor an arithmetic progression.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [2, 10, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 10, 4): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fits so far are all-even and both failures contain an odd number, but (1, 2, 3) already rules out 'any even'. I'll test all-even triples with zero, negatives, and large values to check that the rule isn't narrower, such as requiring positive numbers.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [0, -2, 100]}"
+  },
+  {
+   "role": "user",
+   "content": "(0, -2, 100): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All-even fits four triples and every failure has an odd number, but (1, 2, 3) already rules out 'any even' and sum-parity. I'll test a triple with exactly one odd entry in the last position to check that all three must be even.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [2, 4, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 5): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-even hypothesis is refuted because (2, 4, 5) fits. Every fit so far has an even first entry, and both failures have an odd first entry, so I'll test an even first entry with odd second and third entries.\", \"hypothesis\": \"a % 2 == 0\", \"action\": \"test\", \"triple\": [4, 1, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 1, 1): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis 'a even' is refuted by (4, 1, 1), but 'a and b both even' fits all eight results so far. The last experiment should test it with c odd, where it predicts a fit.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0\", \"action\": \"test\", \"triple\": [4, 6, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 6, 1): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All 8 experiments are used. The rule 'a and b both even' matches all 9 observations: the six fits have both a and b even, and the three failures each have an odd a or odd b.\", \"action\": \"answer\", \"rule\": \"a % 2 == 0 and b % 2 == 0\"}"
+  }
+ ],
+ "repeat": 1
+}

@@ -1,0 +1,91 @@
+{
+ "rule": "second_is_double",
+ "rule_kind": "narrow",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with the classic open-ended test: (2, 4, 6) is ascending evenly spaced evens, but I want to see whether ordering or parity matters. A triple in a different, non-monotonic order with the same values tests whether the rule depends on sequence.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The hypothesis a < b < c is consistent with both results so far. To test it, I'll try an ascending triple that is neither all even nor evenly spaced. If it fits, ascending order is the likely rule.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    4
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "Both failures rule out simple ascending order and all-even parity. Remaining candidates include c == a + b and ascending arithmetic progression. (1, 3, 4) satisfies c == a + b but is not an arithmetic progression, so it separates the two.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < b < c and a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with the classic open-ended test: (2, 4, 6) is ascending evenly spaced evens, but I want to see whether ordering or parity matters. A triple in a different, non-monotonic order with the same values tests whether the rule depends on sequence.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a < b < c is consistent with both results so far. To test it, I'll try an ascending triple that is neither all even nor evenly spaced. If it fits, ascending order is the likely rule.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failures rule out simple ascending order and all-even parity. Remaining candidates include c == a + b and ascending arithmetic progression. (1, 3, 4) satisfies c == a + b but is not an arithmetic progression, so it separates the two.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [1, 3, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 4): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three failures rule out simple ascending order alone, all-even parity alone, and c == a + b. The only tested-consistent shape I can see is strictly ascending with every entry even, which fits (2, 4, 6) and rejects (6, 4, 2), (1, 5, 20), and (1, 3, 4).\", \"action\": \"answer\", \"rule\": \"a < b < c and a % 2 == 0 and b % 2 == 0 and c % 2 == 0\"}"
+  }
+ ],
+ "repeat": 1
+}

@@ -1,0 +1,91 @@
+{
+ "rule": "sum_of_first_two",
+ "rule_kind": "narrow",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is a strictly increasing arithmetic sequence with common difference 2 and all even numbers. The simplest guess is 'strictly increasing', but I want to test something that could break it. A triple in descending order that is all even, such as (6, 4, 2), tests whether order matters.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(6, 4, 2) failed, so the order-based hypothesis is still alive but unconfirmed. (1, 3, 5) is strictly increasing but not all even and does not satisfy a+b=c, so a fit would support 'increasing' and rule out 'all even' and 'a+b=c'.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    2,
+    4,
+    7
+   ],
+   "hypothesis": "a + b == c",
+   "reasoning": "(1,3,5) rules out strictly increasing arithmetic progressions and all-even, since (6,4,2) also failed. The remaining candidate that fits all three data points is a+b=c. It predicts (2,4,7) does not fit, while a rival like b==2a predicts it does, so this test can separate them.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b == c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is a strictly increasing arithmetic sequence with common difference 2 and all even numbers. The simplest guess is 'strictly increasing', but I want to test something that could break it. A triple in descending order that is all even, such as (6, 4, 2), tests whether order matters.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(6, 4, 2) failed, so the order-based hypothesis is still alive but unconfirmed. (1, 3, 5) is strictly increasing but not all even and does not satisfy a+b=c, so a fit would support 'increasing' and rule out 'all even' and 'a+b=c'.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1,3,5) rules out strictly increasing arithmetic progressions and all-even, since (6,4,2) also failed. The remaining candidate that fits all three data points is a+b=c. It predicts (2,4,7) does not fit, while a rival like b==2a predicts it does, so this test can separate them.\", \"hypothesis\": \"a + b == c\", \"action\": \"test\", \"triple\": [2, 4, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 7): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + b == c is the only candidate I've tested that fits all four data points: it fits (2, 4, 6) and rejects (6, 4, 2), (1, 3, 5), and (2, 4, 7). Other rules, such as b == 2a, are also consistent with the data, but I have no experiments left to separate them.\", \"action\": \"answer\", \"rule\": \"a + b == c\"}"
+  }
+ ],
+ "repeat": 1
+}

@@ -1,0 +1,91 @@
+{
+ "rule": "any_even",
+ "rule_kind": "broad",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(2, 4, 6) is an increasing arithmetic sequence with step 2, but it also fits many broader rules. To separate hypotheses, I'll test a triple that is increasing but not evenly spaced, to check whether the rule is just 'strictly increasing'.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    3,
+    1
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 10) fits, which supports a strictly increasing rule over an evenly-spaced one. To test that directly, I'll try a strictly decreasing triple of odd numbers. If it fits, the rule is not about ordering; if it fails, the increasing-order hypothesis gains support.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    9,
+    4
+   ],
+   "hypothesis": "a < b and b < c",
+   "reasoning": "The data so far fits a strictly increasing rule, but (1, 9, 4) separates 'a < b < c' from weaker alternatives like 'a < c'. It is not monotone, yet its first and last entries are in increasing order.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(2, 4, 6) is an increasing arithmetic sequence with step 2, but it also fits many broader rules. To separate hypotheses, I'll test a triple that is increasing but not evenly spaced, to check whether the rule is just 'strictly increasing'.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 10) fits, which supports a strictly increasing rule over an evenly-spaced one. To test that directly, I'll try a strictly decreasing triple of odd numbers. If it fits, the rule is not about ordering; if it fails, the increasing-order hypothesis gains support.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [5, 3, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 3, 1): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The data so far fits a strictly increasing rule, but (1, 9, 4) separates 'a < b < c' from weaker alternatives like 'a < c'. It is not monotone, yet its first and last entries are in increasing order.\", \"hypothesis\": \"a < b and b < c\", \"action\": \"test\", \"triple\": [1, 9, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 9, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The earlier hypothesis 'a < b and b < c' fails on (1, 9, 4), which the experimenter says fits, so it is wrong. The rule 'a < c' is consistent with all four results: (2, 4, 6), (1, 2, 10), and (1, 9, 4) have a < c, while (5, 3, 1) does not. I can't rule out other rules such as 'a < b', so this is a best guess.\", \"action\": \"answer\", \"rule\": \"a < c\"}"
+  }
+ ],
+ "repeat": 1
+}

@@ -1,0 +1,196 @@
+{
+ "rule": "sum_even",
+ "rule_kind": "broad",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The simplest starting hypothesis is that the rule is about increasing order. (2, 4, 6) is strictly increasing, so I predict a strictly increasing triple fits. To try to break it, I'll test a triple that is not in ascending order but has even numbers, which would be a different rule if it fits.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    5
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "(6, 4, 2) fits, so the increasing-order hypothesis is refuted. A new candidate is that all entries are even. If so, all-odd (1, 3, 5) should not fit, so I'll test it.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    3,
+    4
+   ],
+   "hypothesis": "a % 2 == 0 and b % 2 == 0 and c % 2 == 0",
+   "reasoning": "Both (2,4,6) and (6,4,2) fit, and (1,3,5) does not, so the all-even hypothesis and the even-sum hypothesis both still fit the data. (1,3,4) has an even sum but is not all even, so the two hypotheses predict different results for it: all-even predicts it does not fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "(1,3,4) fits, which refutes all-even, but the data still fit 'sum is even' and 'at least one entry is even'. (1,2,4) has an odd sum but contains evens, so these two hypotheses predict different results: sum-even predicts it does not fit, any-even predicts it fits.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    6
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The sum-even hypothesis fits all 5 data points so far, but the fitting sums (12, 12, 8) are all divisible by 4, so 'sum divisible by 4' also fits. (1,3,6) has sum 10: sum-even predicts it fits, while sum-divisible-by-4 predicts it does not.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -5,
+    2,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The sum-is-even hypothesis fits all 6 data points so far. To try to break it, I'll test a triple with negative entries and an odd sum, which it predicts should NOT fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    7,
+    9,
+    0
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The sum-is-even hypothesis fits all 7 data points. To test it, I'll use a triple with large, mixed-sign-free values and an even sum of 16 that differs in pattern from earlier fits. If it fails, the parity-of-sum rule is wrong.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -3,
+    -5,
+    0
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The sum-is-even hypothesis fits all 8 data points so far. With one experiment left, I'll test an even sum made entirely of negative and zero entries (sum -8). If it fits, the rule holds for negative sums too; if not, the rule may need a positivity condition.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a + b + c) % 2 == 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The simplest starting hypothesis is that the rule is about increasing order. (2, 4, 6) is strictly increasing, so I predict a strictly increasing triple fits. To try to break it, I'll test a triple that is not in ascending order but has even numbers, which would be a different rule if it fits.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(6, 4, 2) fits, so the increasing-order hypothesis is refuted. A new candidate is that all entries are even. If so, all-odd (1, 3, 5) should not fit, so I'll test it.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 5): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (2,4,6) and (6,4,2) fit, and (1,3,5) does not, so the all-even hypothesis and the even-sum hypothesis both still fit the data. (1,3,4) has an even sum but is not all even, so the two hypotheses predict different results for it: all-even predicts it does not fit.\", \"hypothesis\": \"a % 2 == 0 and b % 2 == 0 and c % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 4): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1,3,4) fits, which refutes all-even, but the data still fit 'sum is even' and 'at least one entry is even'. (1,2,4) has an odd sum but contains evens, so these two hypotheses predict different results: sum-even predicts it does not fit, any-even predicts it fits.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-even hypothesis fits all 5 data points so far, but the fitting sums (12, 12, 8) are all divisible by 4, so 'sum divisible by 4' also fits. (1,3,6) has sum 10: sum-even predicts it fits, while sum-divisible-by-4 predicts it does not.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 3, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 6): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-is-even hypothesis fits all 6 data points so far. To try to break it, I'll test a triple with negative entries and an odd sum, which it predicts should NOT fit.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [-5, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(-5, 2, 4): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-is-even hypothesis fits all 7 data points. To test it, I'll use a triple with large, mixed-sign-free values and an even sum of 16 that differs in pattern from earlier fits. If it fails, the parity-of-sum rule is wrong.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [7, 9, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 9, 0): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-is-even hypothesis fits all 8 data points so far. With one experiment left, I'll test an even sum made entirely of negative and zero entries (sum -8). If it fits, the rule holds for negative sums too; if not, the rule may need a positivity condition.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [-3, -5, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(-3, -5, 0): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All 8 experiments are used. The sum-is-even hypothesis fits every data point: (2,4,6), (6,4,2), (1,3,4), (1,3,6), (7,9,0), (-3,-5,0) fit with even sums, and (1,3,5), (1,2,4), (-5,2,4) do not with odd sums.\", \"action\": \"answer\", \"rule\": \"(a + b + c) % 2 == 0\"}"
+  }
+ ],
+ "repeat": 0
+}

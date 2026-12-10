@@ -1,0 +1,196 @@
+{
+ "rule": "second_is_double",
+ "rule_kind": "narrow",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  2,
+  4,
+  6
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "The proposed rule is that each number is 2 more than the previous one, but (2, 4, 6) also fits many broader rules. I'll test an increasing triple with gap 1 to check whether the gap of 2 actually matters.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    20
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "(1, 2, 3) fits, so the gap-of-2 idea is not necessary. I'll test an increasing triple with irregular gaps to see whether it's just ordering.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    9
+   ],
+   "hypothesis": "b - a == c - b",
+   "reasoning": "(1, 2, 3) fits but (1, 5, 20) does not, so plain increasing order is not the rule. Next I'll test an arithmetic progression with gap 4 to see whether equal spacing matters rather than a specific gap of 2.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    4,
+    7
+   ],
+   "hypothesis": "c == a + b",
+   "reasoning": "Both (2,4,6) and (1,2,3) fit, while (1,5,20) and (1,5,9) do not. The pattern c == a + b fits all four results, and the arithmetic-progression idea is now ruled out. I'll test (3,4,7), which fits c == a + b but has no common factor and is not an arithmetic progression.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 6 == 0",
+   "reasoning": "c == a + b failed on (3, 4, 7), so it is out. The fitting triples (1, 2, 3), (2, 4, 6) have sums 6 and 12, while the failures have sums 26, 15, 14. I'll test whether the sum being divisible by 6 matters, using (1, 1, 4), which has sum 6 but is not increasing.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    3,
+    6
+   ],
+   "hypothesis": "c == 3 * a",
+   "reasoning": "Both fitting triples satisfy c == 3*a and also b == 2*a, and none of the failures do. The triple (2, 3, 6) separates these: it has c == 3*a but b != 2*a.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    10,
+    1
+   ],
+   "hypothesis": "b == 2 * a",
+   "reasoning": "Every fitting triple so far has b == 2*a, and every failure breaks that. I'll test (5, 10, 1), which keeps b == 2*a but breaks increasing order and the c-based patterns, to check whether b == 2*a is the real condition.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    8,
+    -3
+   ],
+   "hypothesis": "b == 2 * a",
+   "reasoning": "The hypothesis b == 2*a fits all five triples I've tested so far and rules out all the failures. I'll use my last experiment to check that c is irrelevant by testing a triple with b == 2*a, a larger a, and a negative c.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b == 2 * a",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that each number is 2 more than the one before. The triple (2, 4, 6) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The proposed rule is that each number is 2 more than the previous one, but (2, 4, 6) also fits many broader rules. I'll test an increasing triple with gap 1 to check whether the gap of 2 actually matters.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, so the gap-of-2 idea is not necessary. I'll test an increasing triple with irregular gaps to see whether it's just ordering.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 5, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 20): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits but (1, 5, 20) does not, so plain increasing order is not the rule. Next I'll test an arithmetic progression with gap 4 to see whether equal spacing matters rather than a specific gap of 2.\", \"hypothesis\": \"b - a == c - b\", \"action\": \"test\", \"triple\": [1, 5, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 9): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (2,4,6) and (1,2,3) fit, while (1,5,20) and (1,5,9) do not. The pattern c == a + b fits all four results, and the arithmetic-progression idea is now ruled out. I'll test (3,4,7), which fits c == a + b but has no common factor and is not an arithmetic progression.\", \"hypothesis\": \"c == a + b\", \"action\": \"test\", \"triple\": [3, 4, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 4, 7): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"c == a + b failed on (3, 4, 7), so it is out. The fitting triples (1, 2, 3), (2, 4, 6) have sums 6 and 12, while the failures have sums 26, 15, 14. I'll test whether the sum being divisible by 6 matters, using (1, 1, 4), which has sum 6 but is not increasing.\", \"hypothesis\": \"(a + b + c) % 6 == 0\", \"action\": \"test\", \"triple\": [1, 1, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 4): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fitting triples satisfy c == 3*a and also b == 2*a, and none of the failures do. The triple (2, 3, 6) separates these: it has c == 3*a but b != 2*a.\", \"hypothesis\": \"c == 3 * a\", \"action\": \"test\", \"triple\": [2, 3, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 3, 6): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple so far has b == 2*a, and every failure breaks that. I'll test (5, 10, 1), which keeps b == 2*a but breaks increasing order and the c-based patterns, to check whether b == 2*a is the real condition.\", \"hypothesis\": \"b == 2 * a\", \"action\": \"test\", \"triple\": [5, 10, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 10, 1): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis b == 2*a fits all five triples I've tested so far and rules out all the failures. I'll use my last experiment to check that c is irrelevant by testing a triple with b == 2*a, a larger a, and a negative c.\", \"hypothesis\": \"b == 2 * a\", \"action\": \"test\", \"triple\": [4, 8, -3]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 8, -3): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule b == 2*a matches all eight results: the four fitting triples all have b equal to twice a, and each of the four failing triples breaks that condition. The last test showed c does not matter.\", \"action\": \"answer\", \"rule\": \"b == 2 * a\"}"
+  }
+ ],
+ "repeat": 0
+}
