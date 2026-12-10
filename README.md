@@ -89,6 +89,8 @@ All numbers are means with 95% bootstrap intervals over 48 games per cell. Full 
 
 * **One model, 4 repeats per cell.** Enough to see large effects (the budget), not small ones.
   Most differences between conditions are inside the intervals.
+* **The intervals are somewhat too narrow.** They resample single games, but games on the same rule are
+  correlated (a hard rule is hard every time). Resampling whole rules would be more honest.
 * **The model was called through the `claude` command line tool**, which adds a short prefix of its own
   (about 600 tokens) before the system prompt used here. Temperature could not be set.
   Rerun with `--backend api` for a clean setup.
