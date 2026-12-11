@@ -26,8 +26,8 @@ Bits
 ----
 We measure a test in bits. A perfect half and half split is worth 1 bit.
 A split where every rule agrees is worth 0 bits. To single out one rule from
-N rules you need about log2(N) bits, for example 5.3 bits for 40 rules, so no
-tester of any kind can be sure of the rule in fewer than 6 tests.
+N rules you need about log2(N) bits, for example 5.3 bits for 40 rules, so in
+the worst case no tester of any kind can be sure of the rule in fewer than 6 tests.
 
 What this is and is not
 -----------------------

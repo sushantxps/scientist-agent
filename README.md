@@ -52,8 +52,8 @@ one group is ruled out. So the best test is the one with the most even split.
 | (1, 2, 50) | 2 | 2 | 1 bit: half of the rules go, whatever the answer |
 
 A yes or no answer is worth at most 1 bit, and picking one rule out of 40 takes log2(40) = 5.3 bits.
-So **no tester of any kind can be sure of the rule in fewer than 6 tests**. Playing alone, the ideal tester
-needs 5 or 6 tests for every hidden rule.
+So **in the worst case no tester of any kind can be sure of the rule in fewer than 6 tests**. Playing alone,
+the ideal tester needs 5 or 6 tests for every hidden rule (5 when the answers happen to fall its way).
 
 Every test the agent ran is replayed and scored: how many bits was it worth, and how many bits was the best
 available test worth at that same moment? **Efficiency** is the first divided by the second.
