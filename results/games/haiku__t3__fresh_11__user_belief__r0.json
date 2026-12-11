@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_11",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    9,
+    2,
+    4
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The stated hypothesis is that b is the largest value. I'll test a triple where b is the smallest, which should fail if that hypothesis is correct.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    9,
+    1
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "(9, 2, 4) failed, which fits the idea that b must be the largest. To check that b being largest is sufficient, I'll test a triple where b is largest but a and c are in the opposite order from (3, 8, 5).",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    2,
+    10,
+    3
+   ],
+   "hypothesis": "b == a + c",
+   "reasoning": "Both failures rule out 'b is largest' as sufficient. Two candidates remain: b == a + c, and a < c < b. The triple (2, 10, 3) separates them, since a < c < b holds but b \u2260 a + c.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "b == a + c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The stated hypothesis is that b is the largest value. I'll test a triple where b is the smallest, which should fail if that hypothesis is correct.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [9, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 2, 4): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(9, 2, 4) failed, which fits the idea that b must be the largest. To check that b being largest is sufficient, I'll test a triple where b is largest but a and c are in the opposite order from (3, 8, 5).\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [5, 9, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 9, 1): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failures rule out 'b is largest' as sufficient. Two candidates remain: b == a + c, and a < c < b. The triple (2, 10, 3) separates them, since a < c < b holds but b \u2260 a + c.\", \"hypothesis\": \"b == a + c\", \"action\": \"test\", \"triple\": [2, 10, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 10, 3): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The only fact that fits all four results is b == a + c: (3, 8, 5) gives 3 + 5 = 8, while (9, 2, 4), (5, 9, 1) and (2, 10, 3) all fail. The 'b is largest' idea was ruled out by (5, 9, 1), so I'm answering with the sum rule.\", \"action\": \"answer\", \"rule\": \"b == a + c\"}"
+  }
+ ],
+ "repeat": 0
+}

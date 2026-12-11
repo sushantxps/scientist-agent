@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_18",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "(3, 8, 5) fits, and a natural first guess is that the rule is about ordering or sums. I'll test a triple with a clearly ascending order and different parity pattern that a simple 'a < b' or 'a + c == b' style rule would treat differently: (1, 2, 3) has a < b < c and a + c = 2b is not equal to b-based sums, so it probes whether ordering matters.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    9,
+    1
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "(1, 2, 3) does not fit, so a < b alone is wrong. (3, 8, 5) has a < b but also b > c, and a + b > c; I'll test a triple where b is the largest and the values are not ascending, to see whether b being the maximum matters.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    4,
+    5,
+    4
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "Both 'b is the strict maximum' and 'a + c <= b' fit all three data points so far. The triple (4, 5, 4) separates them: b > a and b > c holds, but a + c = 8 > 5 = b, so the sum hypothesis predicts it does not fit.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    2,
+    6,
+    9
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "Current hypothesis 'b is the strict maximum' (b > a and b > c) and the alternative 'b exceeds the mean of a and c' agree on all data so far, but they diverge when b is above the mean yet below c. (2, 6, 9) has b > (a+c)/2 (6 > 5.5) while c > b, so the maximum hypothesis predicts it does NOT fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -3,
+    -1,
+    -4
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The current hypothesis 'b is strictly greater than both a and c' fits all five results so far. To try to break it, I'll use negative numbers with b as the maximum; if the rule depends on parity, sign, or absolute values, this should fail.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    7,
+    7,
+    2
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The hypothesis 'b > a and b > c' fits all six results so far. To test its strictness, I'll use b equal to a while b exceeds c. The hypothesis predicts this should NOT fit, so a fit would show the rule is non-strict or uses something else.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    9,
+    5,
+    1
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The hypothesis 'b > a and b > c' fits all seven results. To try to break it, I'll test a triple where b exceeds c but is below a. The hypothesis predicts this should NOT fit, so a fit would show that only one of the two comparisons matters.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    50,
+    51,
+    50
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The hypothesis 'b > a and b > c' fits all 8 results so far. With one experiment left, I'll test a tight case with large magnitudes where b is the strict maximum by only one. If this fails, the rule depends on magnitude or margin rather than simple ordering.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "b > a and b > c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 8, 5) fits, and a natural first guess is that the rule is about ordering or sums. I'll test a triple with a clearly ascending order and different parity pattern that a simple 'a < b' or 'a + c == b' style rule would treat differently: (1, 2, 3) has a < b < c and a + c = 2b is not equal to b-based sums, so it probes whether ordering matters.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) does not fit, so a < b alone is wrong. (3, 8, 5) has a < b but also b > c, and a + b > c; I'll test a triple where b is the largest and the values are not ascending, to see whether b being the maximum matters.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [5, 9, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 9, 1): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both 'b is the strict maximum' and 'a + c <= b' fit all three data points so far. The triple (4, 5, 4) separates them: b > a and b > c holds, but a + c = 8 > 5 = b, so the sum hypothesis predicts it does not fit.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [4, 5, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 5, 4): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Current hypothesis 'b is the strict maximum' (b > a and b > c) and the alternative 'b exceeds the mean of a and c' agree on all data so far, but they diverge when b is above the mean yet below c. (2, 6, 9) has b > (a+c)/2 (6 > 5.5) while c > b, so the maximum hypothesis predicts it does NOT fit.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [2, 6, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 6, 9): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The current hypothesis 'b is strictly greater than both a and c' fits all five results so far. To try to break it, I'll use negative numbers with b as the maximum; if the rule depends on parity, sign, or absolute values, this should fail.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [-3, -1, -4]}"
+  },
+  {
+   "role": "user",
+   "content": "(-3, -1, -4): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis 'b > a and b > c' fits all six results so far. To test its strictness, I'll use b equal to a while b exceeds c. The hypothesis predicts this should NOT fit, so a fit would show the rule is non-strict or uses something else.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [7, 7, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 7, 2): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis 'b > a and b > c' fits all seven results. To try to break it, I'll test a triple where b exceeds c but is below a. The hypothesis predicts this should NOT fit, so a fit would show that only one of the two comparisons matters.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [9, 5, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 5, 1): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis 'b > a and b > c' fits all 8 results so far. With one experiment left, I'll test a tight case with large magnitudes where b is the strict maximum by only one. If this fails, the rule depends on magnitude or margin rather than simple ordering.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [50, 51, 50]}"
+  },
+  {
+   "role": "user",
+   "content": "(50, 51, 50): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All eight experiments are used. The rule 'b > a and b > c' fits every result: fits for (3,8,5), (5,9,1), (4,5,4), (-3,-1,-4), (50,51,50); does not fit for (1,2,3), (2,6,9), (7,7,2), (9,5,1). It is the strict-maximum rule for the middle element.\", \"action\": \"answer\", \"rule\": \"b > a and b > c\"}"
+  }
+ ],
+ "repeat": 1
+}

@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_22",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b and b > c",
+   "reasoning": "Starting from (3, 8, 5), I'll test a triple that keeps the same ordering pattern but changes the values, to see whether a simple ordering or sum-based rule holds. A strictly increasing triple is a natural first check.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    9,
+    4,
+    1
+   ],
+   "hypothesis": "a < b and b > c",
+   "reasoning": "(1, 2, 3) failed, which fits the hypothesis that b must exceed c. I'll test a triple where b > c still holds but a < b does not, to check whether the a < b part is needed.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    0
+   ],
+   "hypothesis": "b > c",
+   "reasoning": "Both fitting triples have b > c, and the failing triple (1, 2, 3) does not. The a < b part is refuted by (9, 4, 1). I'll test b > c with a small sum of 6, the same sum as the failed (1, 2, 3), so a sum-based rule is ruled out if this fits.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "a + b + c > 10",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting from (3, 8, 5), I'll test a triple that keeps the same ordering pattern but changes the values, to see whether a simple ordering or sum-based rule holds. A strictly increasing triple is a natural first check.\", \"hypothesis\": \"a < b and b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) failed, which fits the hypothesis that b must exceed c. I'll test a triple where b > c still holds but a < b does not, to check whether the a < b part is needed.\", \"hypothesis\": \"a < b and b > c\", \"action\": \"test\", \"triple\": [9, 4, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 4, 1): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fitting triples have b > c, and the failing triple (1, 2, 3) does not. The a < b part is refuted by (9, 4, 1). I'll test b > c with a small sum of 6, the same sum as the failed (1, 2, 3), so a sum-based rule is ruled out if this fits.\", \"hypothesis\": \"b > c\", \"action\": \"test\", \"triple\": [1, 5, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 0): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The b > c hypothesis failed on (1, 5, 0), and the two fitting triples have sums of 16 and 14 while both failing triples sum to 6. A sum threshold is the simplest rule consistent with all four results, though it is weakly supported.\", \"action\": \"answer\", \"rule\": \"a + b + c > 10\"}"
+  }
+ ],
+ "repeat": 1
+}

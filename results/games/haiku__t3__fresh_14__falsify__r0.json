@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_14",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "(3, 8, 5) fits. A simple hypothesis is that the rule is about ordering or sums; I'll guess a + c == b. (3+5=8) holds, so I should test a case that breaks it. A triple where a+c != b but other common features hold, e.g. all ordinary numbers, should fail if this is the rule.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    2
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "a + c == b is consistent with both results so far, but it's only one candidate. Alternatives like 'b is the largest' also fit (3,8,5) and reject (1,2,3). The triple (1,5,2) separates them: a + c == b predicts no fit (1+2=3\u22605), while 'b is the largest' predicts fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    10,
+    20,
+    5
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "Both failed triples had small sums (6 and 8), while (3,8,5) sums to 16, so a 'large sum' rule is still possible. a + c == b predicts (10,20,5) does NOT fit (10+5=15\u226020), while 'sum > 10' predicts it fits, so this test separates them.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "a + c == b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 8, 5) fits. A simple hypothesis is that the rule is about ordering or sums; I'll guess a + c == b. (3+5=8) holds, so I should test a case that breaks it. A triple where a+c != b but other common features hold, e.g. all ordinary numbers, should fail if this is the rule.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + c == b is consistent with both results so far, but it's only one candidate. Alternatives like 'b is the largest' also fit (3,8,5) and reject (1,2,3). The triple (1,5,2) separates them: a + c == b predicts no fit (1+2=3\u22605), while 'b is the largest' predicts fit.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [1, 5, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 2): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failed triples had small sums (6 and 8), while (3,8,5) sums to 16, so a 'large sum' rule is still possible. a + c == b predicts (10,20,5) does NOT fit (10+5=15\u226020), while 'sum > 10' predicts it fits, so this test separates them.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [10, 20, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 20, 5): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four observations are consistent with a + c == b: (3, 8, 5) fits since 3 + 5 = 8, and the three rejected triples all have a + c != b. No experiments remain, and this is the simplest rule that fits every result.\", \"action\": \"answer\", \"rule\": \"a + c == b\"}"
+  }
+ ],
+ "repeat": 0
+}

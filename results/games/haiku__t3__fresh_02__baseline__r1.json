@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_02",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    5,
+    8,
+    3
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "Starting from (3, 8, 5), I'll test a triple that is ordered differently to see whether the rule depends on order. Testing (5, 8, 3) keeps the same values but reverses them.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    2,
+    1,
+    7
+   ],
+   "hypothesis": "a < c",
+   "reasoning": "(3,8,5) fits but its reversal (5,8,3) does not, so order matters. Candidate rules include a < c and b > c. Testing (2,1,7) separates them: a < c holds while b > c and a < b both fail.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    1,
+    6
+   ],
+   "hypothesis": "a < c",
+   "reasoning": "Both fitting triples have a < c, and the one non-fitting triple has a > c. I'll test a new triple with a < c where a > b and b < c, to check that a < c holds beyond the earlier examples.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a < c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting from (3, 8, 5), I'll test a triple that is ordered differently to see whether the rule depends on order. Testing (5, 8, 3) keeps the same values but reverses them.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [5, 8, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 8, 3): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3,8,5) fits but its reversal (5,8,3) does not, so order matters. Candidate rules include a < c and b > c. Testing (2,1,7) separates them: a < c holds while b > c and a < b both fail.\", \"hypothesis\": \"a < c\", \"action\": \"test\", \"triple\": [2, 1, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 1, 7): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fitting triples have a < c, and the one non-fitting triple has a > c. I'll test a new triple with a < c where a > b and b < c, to check that a < c holds beyond the earlier examples.\", \"hypothesis\": \"a < c\", \"action\": \"test\", \"triple\": [4, 1, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 1, 6): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple has a < c: (3,8,5), (2,1,7), and (4,1,6). The one non-fitting triple, (5,8,3), has a > c. No experiments remain, so I'm stating a < c.\", \"action\": \"answer\", \"rule\": \"a < c\"}"
+  }
+ ],
+ "repeat": 1
+}

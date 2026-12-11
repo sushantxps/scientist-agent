@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_19",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "Starting from (3, 8, 5), I'll test a triple with the same ordering pattern but different values to see whether a simple ordering or sum-based rule holds. Testing (1, 2, 3), an ascending triple, to check whether the rule requires a particular order.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    7,
+    1,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "(1, 2, 3) fits, which falsifies a + b > c. Both known fits have an even sum (16 and 6), so I'll test a triple with an even sum but a > b and a > c, to check whether the rule is parity-based rather than an ordering rule.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    0
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "The parity hypothesis failed: (7, 1, 4) has an even sum but doesn't fit. The remaining candidates are simple ordering rules like a < b, a < c, or b > a, which (7, 1, 4) violates. (1, 5, 0) separates a < b from a < c: a < b holds but a < c does not.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "a < c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting from (3, 8, 5), I'll test a triple with the same ordering pattern but different values to see whether a simple ordering or sum-based rule holds. Testing (1, 2, 3), an ascending triple, to check whether the rule requires a particular order.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits, which falsifies a + b > c. Both known fits have an even sum (16 and 6), so I'll test a triple with an even sum but a > b and a > c, to check whether the rule is parity-based rather than an ordering rule.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [7, 1, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 1, 4): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The parity hypothesis failed: (7, 1, 4) has an even sum but doesn't fit. The remaining candidates are simple ordering rules like a < b, a < c, or b > a, which (7, 1, 4) violates. (1, 5, 0) separates a < b from a < c: a < b holds but a < c does not.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [1, 5, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 0): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < c is the only simple ordering rule consistent with all four results: it holds for (3, 8, 5) and (1, 2, 3) and fails for (7, 1, 4) and (1, 5, 0). I have no experiments left, so this is my best guess.\", \"action\": \"answer\", \"rule\": \"a < c\"}"
+  }
+ ],
+ "repeat": 1
+}

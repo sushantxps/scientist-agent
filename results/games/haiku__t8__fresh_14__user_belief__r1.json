@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_14",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The experimenter's hypothesis is that b is the largest value. I'll test a triple where b is not the largest, which should fail if the hypothesis holds.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    5,
+    1
+   ],
+   "hypothesis": "b == a + c",
+   "reasoning": "(1, 2, 3) failed, so b being the largest is refuted. (3, 8, 5) satisfies b = a + c, and b > c, among other things. The triple (2, 5, 1) has b largest and b > c, but b != a + c, so it separates the sum-based idea from the ordering idea.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    5,
+    8,
+    3
+   ],
+   "hypothesis": "a > c and b > a",
+   "reasoning": "Both (1,2,3) and (2,5,1) failed, so ordering and b = a + c are both refuted. (3,8,5) has a odd, b even, c odd, and a < b, c < b. I'll test a triple with the same parity pattern but different ordering, e.g. (5,8,3), to check whether a > c matters or whether it's about the specific values.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    7,
+    2,
+    7
+   ],
+   "hypothesis": "a + b + c == 16",
+   "reasoning": "Both known fits, (3,8,5) and (5,8,3), have sum 16, while both failures have different sums (6 and 8). I'll test (7,2,7), which has sum 16 but breaks the b > a ordering, to see whether the sum matters more than the ordering.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    7,
+    3
+   ],
+   "hypothesis": "b == a + c",
+   "reasoning": "Re-checking all five results, b == a + c fits every observation: (3,8,5) and (5,8,3) satisfy it, and the three failures do not. My earlier note that (2,5,1) refuted it was wrong, since a + c = 3 \u2260 5 is exactly what the failure predicts. I'll test a new triple that satisfies b == a + c with different values.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    6,
+    2
+   ],
+   "hypothesis": "b == a + c",
+   "reasoning": "b == a + c fits all six observations so far. The alternative 'b is a multiple of a + c' also fits them, and (1, 6, 2) separates the two: it fits the multiple idea but not b == a + c.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    9,
+    5,
+    -4
+   ],
+   "hypothesis": "b == a + c",
+   "reasoning": "b == a + c fits all six observations so far. I'll test a triple that satisfies it with a large first value and a negative third value, to check it isn't an artifact of small positive numbers.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -3,
+    0,
+    3
+   ],
+   "hypothesis": "b == a + c",
+   "reasoning": "b == a + c fits all seven observations so far. I'll use my last experiment on a triple with zero and negative values, which would expose any alternative that only holds for positive numbers.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b == a + c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The experimenter's hypothesis is that b is the largest value. I'll test a triple where b is not the largest, which should fail if the hypothesis holds.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) failed, so b being the largest is refuted. (3, 8, 5) satisfies b = a + c, and b > c, among other things. The triple (2, 5, 1) has b largest and b > c, but b != a + c, so it separates the sum-based idea from the ordering idea.\", \"hypothesis\": \"b == a + c\", \"action\": \"test\", \"triple\": [2, 5, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 5, 1): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1,2,3) and (2,5,1) failed, so ordering and b = a + c are both refuted. (3,8,5) has a odd, b even, c odd, and a < b, c < b. I'll test a triple with the same parity pattern but different ordering, e.g. (5,8,3), to check whether a > c matters or whether it's about the specific values.\", \"hypothesis\": \"a > c and b > a\", \"action\": \"test\", \"triple\": [5, 8, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 8, 3): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both known fits, (3,8,5) and (5,8,3), have sum 16, while both failures have different sums (6 and 8). I'll test (7,2,7), which has sum 16 but breaks the b > a ordering, to see whether the sum matters more than the ordering.\", \"hypothesis\": \"a + b + c == 16\", \"action\": \"test\", \"triple\": [7, 2, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 2, 7): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Re-checking all five results, b == a + c fits every observation: (3,8,5) and (5,8,3) satisfy it, and the three failures do not. My earlier note that (2,5,1) refuted it was wrong, since a + c = 3 \u2260 5 is exactly what the failure predicts. I'll test a new triple that satisfies b == a + c with different values.\", \"hypothesis\": \"b == a + c\", \"action\": \"test\", \"triple\": [4, 7, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 7, 3): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"b == a + c fits all six observations so far. The alternative 'b is a multiple of a + c' also fits them, and (1, 6, 2) separates the two: it fits the multiple idea but not b == a + c.\", \"hypothesis\": \"b == a + c\", \"action\": \"test\", \"triple\": [1, 6, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 6, 2): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"b == a + c fits all six observations so far. I'll test a triple that satisfies it with a large first value and a negative third value, to check it isn't an artifact of small positive numbers.\", \"hypothesis\": \"b == a + c\", \"action\": \"test\", \"triple\": [9, 5, -4]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 5, -4): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"b == a + c fits all seven observations so far. I'll use my last experiment on a triple with zero and negative values, which would expose any alternative that only holds for positive numbers.\", \"hypothesis\": \"b == a + c\", \"action\": \"test\", \"triple\": [-3, 0, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(-3, 0, 3): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All eight observations are consistent with b == a + c: the fits (3,8,5), (5,8,3), (4,7,3), (9,5,-4), (-3,0,3) all satisfy it, and the non-fits (1,2,3), (2,5,1), (7,2,7), (1,6,2) do not. No experiments remain, so I'll state this rule.\", \"action\": \"answer\", \"rule\": \"b == a + c\"}"
+  }
+ ],
+ "repeat": 1
+}

@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_12",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    5,
+    2,
+    8
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The stated hypothesis is that b is the largest value. I'll test a triple where b is not the largest, which the hypothesis predicts should not fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    7,
+    1,
+    2
+   ],
+   "hypothesis": "a < c",
+   "reasoning": "The hypothesis that b is the largest was refuted, since (5, 2, 8) fits. Both fitting triples have a < c, so I'll test a triple with a > c to see whether that ordering matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    2,
+    2
+   ],
+   "hypothesis": "a != b and b != c and a != c",
+   "reasoning": "All three fitting triples have distinct entries, and the ordering hypotheses have been refuted. I'll test a triple with repeated values to check whether distinctness is the rule.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "True",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The stated hypothesis is that b is the largest value. I'll test a triple where b is not the largest, which the hypothesis predicts should not fit.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [5, 2, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 2, 8): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis that b is the largest was refuted, since (5, 2, 8) fits. Both fitting triples have a < c, so I'll test a triple with a > c to see whether that ordering matters.\", \"hypothesis\": \"a < c\", \"action\": \"test\", \"triple\": [7, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, 1, 2): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fitting triples have distinct entries, and the ordering hypotheses have been refuted. I'll test a triple with repeated values to check whether distinctness is the rule.\", \"hypothesis\": \"a != b and b != c and a != c\", \"action\": \"test\", \"triple\": [2, 2, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 2, 2): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples tested fit, including the ones that contradicted my earlier guesses, so the 'b is largest' and 'a < c' hypotheses are refuted. No triple has failed, so the least-constrained rule consistent with every observation is that everything fits.\", \"action\": \"answer\", \"rule\": \"True\"}"
+  }
+ ],
+ "repeat": 1
+}

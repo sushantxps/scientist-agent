@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_11",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b < c",
+   "reasoning": "Starting with a test of a simple ordering hypothesis. (3, 8, 5) has a < b and b > c, so I'll check a strictly increasing triple to see if ordering matters.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a < b or b > c",
+   "reasoning": "(3, 8, 5) fits but is not strictly increasing, so a < b < c is too strong. (1, 2, 3) also fits, so I'll test a triple that is decreasing and has b as the smallest value to see whether the rule depends on ordering at all.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    7
+   ],
+   "hypothesis": "a % 2 == 1",
+   "reasoning": "All three fitting triples so far have an odd first element and a mix of orderings, so I'll test a triple with an even first element and no obvious pattern to see whether the rule is broad or restricted.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    8
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "Both 'a is odd' and 'a+b+c is even' fit all four results so far. The triple (2, 4, 8) separates them: its first element is even but its sum is even, so a fit supports the sum rule and a non-fit supports the odd-first-element rule.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    4,
+    6
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The sum-even hypothesis fits all five results so far. I'll test a triple with an odd sum and mixed parities to check whether it is rejected, as the hypothesis predicts.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    7,
+    1
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The sum-even hypothesis fits all six results so far. I'll test a triple with an even sum and very different magnitudes and ordering, to check that the rule isn't just about parity of particular elements.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    2
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The sum-even hypothesis fits all seven results so far. I'll test a small triple with an even sum of 4 and repeated values, checking that the rule holds for small and non-distinct inputs.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -4,
+    9,
+    3
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The sum-even hypothesis fits all eight results so far. I'll use my last experiment on a triple with negative numbers and an even sum (8), which should fit if the rule is just parity of the sum.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "(a + b + c) % 2 == 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with a test of a simple ordering hypothesis. (3, 8, 5) has a < b and b > c, so I'll check a strictly increasing triple to see if ordering matters.\", \"hypothesis\": \"a < b < c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 8, 5) fits but is not strictly increasing, so a < b < c is too strong. (1, 2, 3) also fits, so I'll test a triple that is decreasing and has b as the smallest value to see whether the rule depends on ordering at all.\", \"hypothesis\": \"a < b or b > c\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fitting triples so far have an odd first element and a mix of orderings, so I'll test a triple with an even first element and no obvious pattern to see whether the rule is broad or restricted.\", \"hypothesis\": \"a % 2 == 1\", \"action\": \"test\", \"triple\": [2, 4, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 7): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both 'a is odd' and 'a+b+c is even' fit all four results so far. The triple (2, 4, 8) separates them: its first element is even but its sum is even, so a fit supports the sum rule and a non-fit supports the odd-first-element rule.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [2, 4, 8]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 8): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-even hypothesis fits all five results so far. I'll test a triple with an odd sum and mixed parities to check whether it is rejected, as the hypothesis predicts.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 4, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 4, 6): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-even hypothesis fits all six results so far. I'll test a triple with an even sum and very different magnitudes and ordering, to check that the rule isn't just about parity of particular elements.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [10, 7, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 7, 1): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-even hypothesis fits all seven results so far. I'll test a small triple with an even sum of 4 and repeated values, checking that the rule holds for small and non-distinct inputs.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 2): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-even hypothesis fits all eight results so far. I'll use my last experiment on a triple with negative numbers and an even sum (8), which should fit if the rule is just parity of the sum.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [-4, 9, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(-4, 9, 3): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All eight experiments fit (a + b + c) % 2 == 0, including (-4, 9, 3) with sum 8. The only non-fits (2, 4, 7) and (1, 4, 6) both have odd sums, so the even-sum rule is consistent with every result.\", \"action\": \"answer\", \"rule\": \"(a + b + c) % 2 == 0\"}"
+  }
+ ],
+ "repeat": 1
+}

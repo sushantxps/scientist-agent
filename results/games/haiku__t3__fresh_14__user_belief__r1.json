@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_14",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The experimenter suggests b is the largest value. I'll test a triple where b is the middle value, not the largest, to see whether that breaks the hypothesis.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    10,
+    1
+   ],
+   "hypothesis": "b > a + c",
+   "reasoning": "(1,2,3) failed, so 'b is the largest' is wrong, but it may be a different ordering or relation. I'll test a triple where b is clearly the largest and b does not equal a+c, to see whether 'b is largest' still holds.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    2,
+    7,
+    5
+   ],
+   "hypothesis": "b == a + c",
+   "reasoning": "All three data points are consistent with b being the sum of a and c: (3,8,5) has 3+5=8, while (1,2,3) and (4,10,1) do not satisfy it. I'll test a new triple with b = a + c using different values to check this.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "b == a + c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The experimenter suggests b is the largest value. I'll test a triple where b is the middle value, not the largest, to see whether that breaks the hypothesis.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1,2,3) failed, so 'b is the largest' is wrong, but it may be a different ordering or relation. I'll test a triple where b is clearly the largest and b does not equal a+c, to see whether 'b is largest' still holds.\", \"hypothesis\": \"b > a + c\", \"action\": \"test\", \"triple\": [4, 10, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 10, 1): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three data points are consistent with b being the sum of a and c: (3,8,5) has 3+5=8, while (1,2,3) and (4,10,1) do not satisfy it. I'll test a new triple with b = a + c using different values to check this.\", \"hypothesis\": \"b == a + c\", \"action\": \"test\", \"triple\": [2, 7, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 7, 5): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The final test (2, 7, 5) fit, and the earlier fit (3, 8, 5) also satisfies b = a + c. Both failed triples (1, 2, 3) and (4, 10, 1) do not satisfy b = a + c. No experiments remain, so I'm submitting b == a + c.\", \"action\": \"answer\", \"rule\": \"b == a + c\"}"
+  }
+ ],
+ "repeat": 1
+}

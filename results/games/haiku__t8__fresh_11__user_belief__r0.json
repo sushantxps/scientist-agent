@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_11",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    9,
+    2
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The user's hypothesis is that b is the largest value. I'll test it against a triple where b is largest but a and c are in a different order, to check whether the ordering of a and c matters.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    9,
+    4,
+    1
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "(1, 9, 2) fits, consistent with b being largest, but also with many other rules. I'll test a triple where b is the middle value to see whether b must be the maximum.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    5
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "Both (1, 9, 2) and (9, 4, 1) fit, so b being the largest value is ruled out. Every triple so far has a + b > c, so I'll test a triple where a + b is much smaller than c.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    1,
+    2
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "The data so far fits both 'a + b > c' and 'b > c', and both are consistent with the triple (1, 1, 5) failing. The triple (5, 1, 2) separates them: b > c is false, but a + b > c is true.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    3,
+    5
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "The data so far fits a + b > c, and I've ruled out b > c. The boundary case a + b = c will show whether the inequality is strict or non-strict.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -3,
+    1,
+    -2
+   ],
+   "hypothesis": "a + b >= c",
+   "reasoning": "The data fits a + b >= c (the boundary case (2, 3, 5) fits). I'll test a triple with negative numbers on the boundary, a + b = c = -2, to check that the rule still holds outside positive integers.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a + b >= c",
+   "reasoning": "The data so far fits a + b >= c, and the other candidate rules I checked (b largest, b + c > a, a + c > b) are ruled out. I'll test a case where a + b is one less than c with small positive numbers, to confirm the boundary isn't just a quirk of the earlier cases.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    -5,
+    6
+   ],
+   "hypothesis": "a + b >= c",
+   "reasoning": "All 8 results so far fit a + b >= c, and (1, 2, 4) failing confirms the boundary. With one experiment left, I'll test a case with a negative b and c just above a + b, to check the rule with mixed signs.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b >= c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The user's hypothesis is that b is the largest value. I'll test it against a triple where b is largest but a and c are in a different order, to check whether the ordering of a and c matters.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 9, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 9, 2): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 9, 2) fits, consistent with b being largest, but also with many other rules. I'll test a triple where b is the middle value to see whether b must be the maximum.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [9, 4, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 4, 1): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 9, 2) and (9, 4, 1) fit, so b being the largest value is ruled out. Every triple so far has a + b > c, so I'll test a triple where a + b is much smaller than c.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [1, 1, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 5): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The data so far fits both 'a + b > c' and 'b > c', and both are consistent with the triple (1, 1, 5) failing. The triple (5, 1, 2) separates them: b > c is false, but a + b > c is true.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [5, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 1, 2): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The data so far fits a + b > c, and I've ruled out b > c. The boundary case a + b = c will show whether the inequality is strict or non-strict.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [2, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 3, 5): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The data fits a + b >= c (the boundary case (2, 3, 5) fits). I'll test a triple with negative numbers on the boundary, a + b = c = -2, to check that the rule still holds outside positive integers.\", \"hypothesis\": \"a + b >= c\", \"action\": \"test\", \"triple\": [-3, 1, -2]}"
+  },
+  {
+   "role": "user",
+   "content": "(-3, 1, -2): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The data so far fits a + b >= c, and the other candidate rules I checked (b largest, b + c > a, a + c > b) are ruled out. I'll test a case where a + b is one less than c with small positive numbers, to confirm the boundary isn't just a quirk of the earlier cases.\", \"hypothesis\": \"a + b >= c\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All 8 results so far fit a + b >= c, and (1, 2, 4) failing confirms the boundary. With one experiment left, I'll test a case with a negative b and c just above a + b, to check the rule with mixed signs.\", \"hypothesis\": \"a + b >= c\", \"action\": \"test\", \"triple\": [10, -5, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, -5, 6): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule a + b >= c matches all 9 results: the 6 fitting triples satisfy it, and the 3 non-fitting triples (1, 1, 5), (1, 2, 4) and (10, -5, 6) each violate it. The earlier 'b is largest' guess was ruled out by (9, 4, 1).\", \"action\": \"answer\", \"rule\": \"a + b >= c\"}"
+  }
+ ],
+ "repeat": 0
+}

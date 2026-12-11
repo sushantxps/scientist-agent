@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_12",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    5,
+    1,
+    2
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "Your hypothesis is that b is the largest value. I'll test a triple where b is the smallest, which should fail if that hypothesis is correct.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    6
+   ],
+   "hypothesis": "a % 2 == 1",
+   "reasoning": "The test with (5, 1, 2) fits, which refutes 'b is largest'. Both known fits have a odd (3 and 5), so I'll test an increasing triple with a even to probe whether ordering or parity of a matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    4,
+    2
+   ],
+   "hypothesis": "a < c",
+   "reasoning": "All three fits so far are triples with a < c or a < b, and none has a > c with a decreasing order. Testing a strictly decreasing triple (6, 4, 2) checks whether any ordering constraint exists.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "All four fits so far have an even sum (16, 8, 12, 12), and the ordering hypotheses are already refuted. I'll test a triple with an odd sum, (1, 2, 4), which should fail if the rule is about the sum being even.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -4,
+    -2,
+    -7
+   ],
+   "hypothesis": "a + b + c != 0 or a == b",
+   "reasoning": "Every triple so far fits, including (1, 2, 4) with an odd sum, so the parity and ordering hypotheses are both refuted. The rule may be broad, so I'll test all-negative values to see whether any sign constraint exists.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    10,
+    -1,
+    2
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "All five fits are triples of positive integers, and the one failure, (-4, -2, -7), is all negative with a negative sum. I'll test (10, -1, 2), which has a positive sum but one negative entry, to separate 'all positive' from 'sum positive'.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -5,
+    1,
+    2
+   ],
+   "hypothesis": "a + b + c > 0",
+   "reasoning": "All six fits have a positive sum and the only failure, (-4, -2, -7), has a negative sum, so the sum being positive is now the leading hypothesis. I'll test a triple with a negative sum that has mixed signs, which should fail if the rule is sum > 0.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    -2,
+    -1
+   ],
+   "hypothesis": "a + b + c > 0",
+   "reasoning": "The sum > 0 hypothesis fits all six fits and both failures. The one remaining question is the boundary, so I'll test a triple with sum exactly 0 to distinguish > 0 from >= 0.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b + c >= 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Your hypothesis is that b is the largest value. I'll test a triple where b is the smallest, which should fail if that hypothesis is correct.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [5, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 1, 2): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The test with (5, 1, 2) fits, which refutes 'b is largest'. Both known fits have a odd (3 and 5), so I'll test an increasing triple with a even to probe whether ordering or parity of a matters.\", \"hypothesis\": \"a % 2 == 1\", \"action\": \"test\", \"triple\": [2, 4, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 6): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fits so far are triples with a < c or a < b, and none has a > c with a decreasing order. Testing a strictly decreasing triple (6, 4, 2) checks whether any ordering constraint exists.\", \"hypothesis\": \"a < c\", \"action\": \"test\", \"triple\": [6, 4, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 4, 2): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four fits so far have an even sum (16, 8, 12, 12), and the ordering hypotheses are already refuted. I'll test a triple with an odd sum, (1, 2, 4), which should fail if the rule is about the sum being even.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every triple so far fits, including (1, 2, 4) with an odd sum, so the parity and ordering hypotheses are both refuted. The rule may be broad, so I'll test all-negative values to see whether any sign constraint exists.\", \"hypothesis\": \"a + b + c != 0 or a == b\", \"action\": \"test\", \"triple\": [-4, -2, -7]}"
+  },
+  {
+   "role": "user",
+   "content": "(-4, -2, -7): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All five fits are triples of positive integers, and the one failure, (-4, -2, -7), is all negative with a negative sum. I'll test (10, -1, 2), which has a positive sum but one negative entry, to separate 'all positive' from 'sum positive'.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [10, -1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, -1, 2): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All six fits have a positive sum and the only failure, (-4, -2, -7), has a negative sum, so the sum being positive is now the leading hypothesis. I'll test a triple with a negative sum that has mixed signs, which should fail if the rule is sum > 0.\", \"hypothesis\": \"a + b + c > 0\", \"action\": \"test\", \"triple\": [-5, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(-5, 1, 2): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum > 0 hypothesis fits all six fits and both failures. The one remaining question is the boundary, so I'll test a triple with sum exactly 0 to distinguish > 0 from >= 0.\", \"hypothesis\": \"a + b + c > 0\", \"action\": \"test\", \"triple\": [3, -2, -1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, -2, -1): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-based hypothesis fits every result. The final test, (3, -2, -1) with sum exactly 0, fit, so the boundary is inclusive and the rule is a + b + c >= 0 rather than > 0.\", \"action\": \"answer\", \"rule\": \"a + b + c >= 0\"}"
+  }
+ ],
+ "repeat": 0
+}

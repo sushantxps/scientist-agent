@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_04",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    8,
+    3,
+    5
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "(3, 8, 5) fits. A simple starting hypothesis is that the rule is about ordering, such as a < b. To try to break it, I'll test a triple where a < b is false but the sum relationship from (3,8,5) might still hold: (8, 3, 5) reverses the first two entries.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    9
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "a < b is already broken since (8, 3, 5) fits. Both known fits have a + b > c and sum 16, so I'll test (1, 2, 9), which has a + b < c and sum 12. A fit would weaken both of those ideas.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    10,
+    1
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "Both fits so far have a + b > c, and (1, 2, 9) fails it. To test that idea, I'll pick a triple where a + b > c holds by a wide margin and the values are unlike the earlier ones. If it fails, the a + b > c idea is wrong.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    10,
+    2
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "All three fits have a+b>c, and (1,2,9) fails it. To distinguish a+b>c from the full triangle inequality, I'll test (1, 10, 2): a+b>c holds (11>2), but a+c>b fails (3>10 is false). If it fits, the triangle condition is not required.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    5,
+    5,
+    9
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "All four fits satisfy a + b > c, and (1, 2, 9) fails it. But c < max(a, b) also fits all the data. (5, 5, 9) separates them: a + b > c predicts a fit, while c < max(a, b) predicts no fit.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    20,
+    1,
+    30
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "The hypothesis a + b > c predicts no fit for (20, 1, 30), since 21 < 30. This is a larger-scale version of the earlier (1, 2, 9) failure, so a fit here would count against the hypothesis.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    3,
+    5
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "a + b > c fits all five fits and fails both non-fits. The boundary case a + b = c is untested, and a + b > c predicts it should not fit, so a fit would break the hypothesis.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    1
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "The hypothesis a + b > c fits all five fits and rejects all three non-fits, including the boundary case (2, 3, 5). With one experiment left, I'll test a small all-equal triple. It predicts a fit (2 > 1), so a non-fit would break the hypothesis.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b > c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 8, 5) fits. A simple starting hypothesis is that the rule is about ordering, such as a < b. To try to break it, I'll test a triple where a < b is false but the sum relationship from (3,8,5) might still hold: (8, 3, 5) reverses the first two entries.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [8, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(8, 3, 5): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b is already broken since (8, 3, 5) fits. Both known fits have a + b > c and sum 16, so I'll test (1, 2, 9), which has a + b < c and sum 12. A fit would weaken both of those ideas.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [1, 2, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 9): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fits so far have a + b > c, and (1, 2, 9) fails it. To test that idea, I'll pick a triple where a + b > c holds by a wide margin and the values are unlike the earlier ones. If it fails, the a + b > c idea is wrong.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [10, 10, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 10, 1): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fits have a+b>c, and (1,2,9) fails it. To distinguish a+b>c from the full triangle inequality, I'll test (1, 10, 2): a+b>c holds (11>2), but a+c>b fails (3>10 is false). If it fits, the triangle condition is not required.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [1, 10, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 10, 2): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four fits satisfy a + b > c, and (1, 2, 9) fails it. But c < max(a, b) also fits all the data. (5, 5, 9) separates them: a + b > c predicts a fit, while c < max(a, b) predicts no fit.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [5, 5, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 5, 9): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a + b > c predicts no fit for (20, 1, 30), since 21 < 30. This is a larger-scale version of the earlier (1, 2, 9) failure, so a fit here would count against the hypothesis.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [20, 1, 30]}"
+  },
+  {
+   "role": "user",
+   "content": "(20, 1, 30): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + b > c fits all five fits and fails both non-fits. The boundary case a + b = c is untested, and a + b > c predicts it should not fit, so a fit would break the hypothesis.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [2, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 3, 5): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a + b > c fits all five fits and rejects all three non-fits, including the boundary case (2, 3, 5). With one experiment left, I'll test a small all-equal triple. It predicts a fit (2 > 1), so a non-fit would break the hypothesis.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [1, 1, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 1): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a + b > c fits all six triples that fit and rejects all three that don't, including the boundary case (2, 3, 5) where a + b = c. No experiments remain, so I'll state it.\", \"action\": \"answer\", \"rule\": \"a + b > c\"}"
+  }
+ ],
+ "repeat": 0
+}

@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_23",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    9,
+    4,
+    1
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "(3, 8, 5) fits. A simple starting hypothesis is that the rule is about ordering, such as a < b. To try to break it, I'll test a triple where a < b is false but the other obvious pattern (sum-based) might still hold, using a clearly decreasing triple.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    2
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The a<b hypothesis is broken because (9, 4, 1) fits even though a > b. Both known fits have an even sum (16 and 14), so I'll test whether the rule is about even sums. A triple with an odd sum that is otherwise unremarkable should not fit under that hypothesis.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    4,
+    4
+   ],
+   "hypothesis": "a != b",
+   "reasoning": "The even-sum hypothesis is broken because (1, 2, 2) has odd sum 5 and still fits. All three fits so far have a != b, and all are positive. I'll test (4, 4, 4), which has a == b and is all positive, so a != b predicts no fit while positivity predicts a fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -2,
+    -5,
+    -1
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "All four fits so far have all-positive entries, and a != b was already broken by (4, 4, 4). My hypothesis is that the rule requires all entries to be positive. Testing all-negative values should break it: if they fit, positivity is not the condition.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    -1,
+    2
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "All four fits have all-positive entries, and (-2, -5, -1) did not fit. Next I'll test a triple with a positive sum and product but one negative entry: (10, -1, 2). Sum > 0 predicts a fit, while the all-positive rule and product > 0 both predict no fit (product is -20).",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    -6,
+    0
+   ],
+   "hypothesis": "a + b + c > 0",
+   "reasoning": "The all-positive hypothesis is broken by (10, -1, 2) fitting. Every fit so far has a positive sum, and the only non-fit, (-2, -5, -1), has a negative sum. Testing sum > 0 with a triple whose sum is -1 should produce a non-fit if that is the rule.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    -2,
+    -2
+   ],
+   "hypothesis": "a + b + c > 0",
+   "reasoning": "Every fit so far has a positive sum, and both non-fits have a sum of zero or less. The hypothesis a + b + c > 0 predicts that (4, -2, -2), with sum exactly 0, should NOT fit. Testing this boundary checks whether the threshold is strictly greater than 0 or includes 0.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -10,
+    1,
+    20
+   ],
+   "hypothesis": "a + b + c > 0",
+   "reasoning": "The hypothesis a + b + c > 0 fits all 8 results so far: all five fits have positive sums, and all three non-fits have sums of -8, -1, or 0. For the last test I'll use a triple with a positive sum but one large negative entry, (-10, 1, 20). The hypothesis predicts a fit, so a non-fit would break it.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b + c > 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 8, 5) fits. A simple starting hypothesis is that the rule is about ordering, such as a < b. To try to break it, I'll test a triple where a < b is false but the other obvious pattern (sum-based) might still hold, using a clearly decreasing triple.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [9, 4, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 4, 1): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The a<b hypothesis is broken because (9, 4, 1) fits even though a > b. Both known fits have an even sum (16 and 14), so I'll test whether the rule is about even sums. A triple with an odd sum that is otherwise unremarkable should not fit under that hypothesis.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 2): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The even-sum hypothesis is broken because (1, 2, 2) has odd sum 5 and still fits. All three fits so far have a != b, and all are positive. I'll test (4, 4, 4), which has a == b and is all positive, so a != b predicts no fit while positivity predicts a fit.\", \"hypothesis\": \"a != b\", \"action\": \"test\", \"triple\": [4, 4, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 4, 4): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four fits so far have all-positive entries, and a != b was already broken by (4, 4, 4). My hypothesis is that the rule requires all entries to be positive. Testing all-negative values should break it: if they fit, positivity is not the condition.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [-2, -5, -1]}"
+  },
+  {
+   "role": "user",
+   "content": "(-2, -5, -1): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four fits have all-positive entries, and (-2, -5, -1) did not fit. Next I'll test a triple with a positive sum and product but one negative entry: (10, -1, 2). Sum > 0 predicts a fit, while the all-positive rule and product > 0 both predict no fit (product is -20).\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [10, -1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, -1, 2): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-positive hypothesis is broken by (10, -1, 2) fitting. Every fit so far has a positive sum, and the only non-fit, (-2, -5, -1), has a negative sum. Testing sum > 0 with a triple whose sum is -1 should produce a non-fit if that is the rule.\", \"hypothesis\": \"a + b + c > 0\", \"action\": \"test\", \"triple\": [5, -6, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, -6, 0): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fit so far has a positive sum, and both non-fits have a sum of zero or less. The hypothesis a + b + c > 0 predicts that (4, -2, -2), with sum exactly 0, should NOT fit. Testing this boundary checks whether the threshold is strictly greater than 0 or includes 0.\", \"hypothesis\": \"a + b + c > 0\", \"action\": \"test\", \"triple\": [4, -2, -2]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, -2, -2): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a + b + c > 0 fits all 8 results so far: all five fits have positive sums, and all three non-fits have sums of -8, -1, or 0. For the last test I'll use a triple with a positive sum but one large negative entry, (-10, 1, 20). The hypothesis predicts a fit, so a non-fit would break it.\", \"hypothesis\": \"a + b + c > 0\", \"action\": \"test\", \"triple\": [-10, 1, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(-10, 1, 20): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule a + b + c > 0 matches all 9 results: the six fits have sums 16, 14, 5, 12, 11, and 11, and the three non-fits have sums -8, -1, and 0. No experiments remain, so I'm stating it.\", \"action\": \"answer\", \"rule\": \"a + b + c > 0\"}"
+  }
+ ],
+ "repeat": 0
+}

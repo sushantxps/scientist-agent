@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_03",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The hypothesis says b is the largest. A triple where b is not the largest tests whether that holds, so I'll try (1, 2, 3), where b is in the middle.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    3,
+    2
+   ],
+   "hypothesis": "b == a + c",
+   "reasoning": "The rule fails for (1, 2, 3) but holds for (3, 8, 5), and in (3, 8, 5) the middle number equals the sum of the other two (3 + 5 = 8). I'll test (1, 3, 2), where b = a + c with b odd, to separate that sum idea from the parity of b.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    2,
+    10,
+    4
+   ],
+   "hypothesis": "a + b + c > 10",
+   "reasoning": "Both failed tests rule out 'b is largest' ((1, 3, 2) has b largest but does not fit) and 'b = a + c' (it holds for (1, 3, 2) but the triple still fails). The remaining candidates are sum-based or parity-based. (2, 10, 4) keeps the sum of 16 and the even middle value of (3, 8, 5), while changing the other features.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "a + b + c > 10",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis says b is the largest. A triple where b is not the largest tests whether that holds, so I'll try (1, 2, 3), where b is in the middle.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule fails for (1, 2, 3) but holds for (3, 8, 5), and in (3, 8, 5) the middle number equals the sum of the other two (3 + 5 = 8). I'll test (1, 3, 2), where b = a + c with b odd, to separate that sum idea from the parity of b.\", \"hypothesis\": \"b == a + c\", \"action\": \"test\", \"triple\": [1, 3, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 3, 2): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failed tests rule out 'b is largest' ((1, 3, 2) has b largest but does not fit) and 'b = a + c' (it holds for (1, 3, 2) but the triple still fails). The remaining candidates are sum-based or parity-based. (2, 10, 4) keeps the sum of 16 and the even middle value of (3, 8, 5), while changing the other features.\", \"hypothesis\": \"a + b + c > 10\", \"action\": \"test\", \"triple\": [2, 10, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 10, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fitting triples, (3, 8, 5) and (2, 10, 4), have sums of 16, while both failing triples, (1, 2, 3) and (1, 3, 2), have sums of 6. Even-sum and even-b hypotheses are ruled out because (1, 2, 3) has an even sum and an even b but does not fit. The simplest rule consistent with all four results is a sum threshold.\", \"action\": \"answer\", \"rule\": \"a + b + c > 10\"}"
+  }
+ ],
+ "repeat": 1
+}

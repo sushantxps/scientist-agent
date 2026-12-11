@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_16",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The stated hypothesis is that b is the largest value. I'll test a triple where b is not the largest, and where the values are increasing, to see whether the rule is really about ordering.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    9,
+    4,
+    1
+   ],
+   "hypothesis": "a + b + c % 2 == 0",
+   "reasoning": "The triple (1, 2, 3) fit, but b is not the largest there, so the hypothesis 'b > a and b > c' is refuted. I'll test a strictly decreasing triple with an even sum to check whether ordering matters at all.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    5,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "Ordering is ruled out, since (1, 2, 3) and (9, 4, 1) both fit. All three fitting triples have an even sum (16, 6, 14), so I'll test a triple with an odd sum to check whether sum parity is the rule.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "True",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The stated hypothesis is that b is the largest value. I'll test a triple where b is not the largest, and where the values are increasing, to see whether the rule is really about ordering.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The triple (1, 2, 3) fit, but b is not the largest there, so the hypothesis 'b > a and b > c' is refuted. I'll test a strictly decreasing triple with an even sum to check whether ordering matters at all.\", \"hypothesis\": \"a + b + c % 2 == 0\", \"action\": \"test\", \"triple\": [9, 4, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 4, 1): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Ordering is ruled out, since (1, 2, 3) and (9, 4, 1) both fit. All three fitting triples have an even sum (16, 6, 14), so I'll test a triple with an odd sum to check whether sum parity is the rule.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [2, 5, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 5, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four tested triples fit: (3,8,5), (1,2,3), (9,4,1), and (2,5,4). That refutes both the 'b is largest' and the even-sum ideas, since (2,5,4) has sum 11. No tested triple has failed, so I can't narrow the rule further and am giving the broadest rule consistent with the data.\", \"action\": \"answer\", \"rule\": \"True\"}"
+  }
+ ],
+ "repeat": 1
+}

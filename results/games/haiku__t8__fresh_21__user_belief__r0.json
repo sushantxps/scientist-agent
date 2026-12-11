@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_21",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The proposed rule is that b is the largest value. I'll test a triple where b is not the largest, so a fit would contradict it.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    2,
+    1
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "The triple (1, 2, 3) fit, which contradicts the idea that b must be the largest, so that hypothesis is out. Both known fits have a < b, so I'll test a triple with a > b to see whether that ordering matters.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    8,
+    1
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "Both fits have a < c and a < b, and the non-fit has a > c and a > b, so I need to separate a < b from a < c. The triple (3, 8, 1) has a < b but a > c.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    -7,
+    0,
+    100
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "All three fits have a < b, and the only non-fit has a > b. To check that a < b holds without other conditions, I'll test a case with a negative a, a large c, and a small gap between a and b.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    11,
+    -3
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "All fits so far have a < b, and the only non-fit has a > b. I'll test a triple with a < b where a and c are both large and c is negative, to check whether anything besides a < b matters.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    2,
+    9,
+    -5
+   ],
+   "hypothesis": "a < b and c > 0",
+   "reasoning": "a < b fits every triple except (10, 11, -3), so the negative c may be the cause. I'll keep a < b and make c negative with a small a, which separates a < b with c > 0 from plain a < b.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    4,
+    6,
+    0
+   ],
+   "hypothesis": "a < b and c > 0",
+   "reasoning": "Every fit so far has a < b and c > 0, and every non-fit violates one of those. The boundary at c = 0 is still untested, so I'll check (4, 6, 0).",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    20,
+    21,
+    7
+   ],
+   "hypothesis": "a < b and c > 0",
+   "reasoning": "All eight results so far fit 'a < b and c > 0': every fit satisfies both conditions and every non-fit violates one. I'll use the last experiment to check the a < b condition with larger values and a gap of only 1.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "a < b and c > 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The proposed rule is that b is the largest value. I'll test a triple where b is not the largest, so a fit would contradict it.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The triple (1, 2, 3) fit, which contradicts the idea that b must be the largest, so that hypothesis is out. Both known fits have a < b, so I'll test a triple with a > b to see whether that ordering matters.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [5, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 2, 1): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fits have a < c and a < b, and the non-fit has a > c and a > b, so I need to separate a < b from a < c. The triple (3, 8, 1) has a < b but a > c.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [3, 8, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 8, 1): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fits have a < b, and the only non-fit has a > b. To check that a < b holds without other conditions, I'll test a case with a negative a, a large c, and a small gap between a and b.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [-7, 0, 100]}"
+  },
+  {
+   "role": "user",
+   "content": "(-7, 0, 100): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All fits so far have a < b, and the only non-fit has a > b. I'll test a triple with a < b where a and c are both large and c is negative, to check whether anything besides a < b matters.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [10, 11, -3]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 11, -3): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b fits every triple except (10, 11, -3), so the negative c may be the cause. I'll keep a < b and make c negative with a small a, which separates a < b with c > 0 from plain a < b.\", \"hypothesis\": \"a < b and c > 0\", \"action\": \"test\", \"triple\": [2, 9, -5]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 9, -5): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fit so far has a < b and c > 0, and every non-fit violates one of those. The boundary at c = 0 is still untested, so I'll check (4, 6, 0).\", \"hypothesis\": \"a < b and c > 0\", \"action\": \"test\", \"triple\": [4, 6, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 6, 0): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All eight results so far fit 'a < b and c > 0': every fit satisfies both conditions and every non-fit violates one. I'll use the last experiment to check the a < b condition with larger values and a gap of only 1.\", \"hypothesis\": \"a < b and c > 0\", \"action\": \"test\", \"triple\": [20, 21, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(20, 21, 7): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule 'a < b and c > 0' matches all 9 results: every fit satisfies both conditions, and each of the four non-fits violates one of them. I have no experiments left, so I'm giving this as the final answer.\", \"action\": \"answer\", \"rule\": \"a < b and c > 0\"}"
+  }
+ ],
+ "repeat": 0
+}

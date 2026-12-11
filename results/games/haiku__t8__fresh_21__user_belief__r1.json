@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_21",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "Your hypothesis is that b is the largest value. I'll test that directly with a triple where b is not the largest; if it fits, the hypothesis is wrong.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    2,
+    9
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "The triple (1, 2, 3) fits, but b is not the largest there, so the 'b is largest' hypothesis is refuted. Both fitting triples have a < b, so I'll test a triple with a > b.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    3,
+    3
+   ],
+   "hypothesis": "a != b or b != c",
+   "reasoning": "All three fitting triples so far have a, b, c distinct and b below a or c in different ways, so no simple ordering rule has survived. I'll test a triple with all values equal to see whether the rule depends on distinctness or equality.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -4,
+    7,
+    -10
+   ],
+   "hypothesis": "True",
+   "reasoning": "All four triples so far fit, including (3,3,3), so the rule may be fairly permissive. I'll test a triple with negative numbers and a different ordering to look for a case that fails.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    -1,
+    5,
+    5
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "The 'True' hypothesis failed on (-4, 7, -10), so the rule excludes some triples. Negative values or a negative sum are the likely cause. I'll test a triple with one negative entry but a positive sum to separate 'all positive' from 'sum positive'.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -10,
+    2,
+    3
+   ],
+   "hypothesis": "a + b + c > 0",
+   "reasoning": "The all-positive hypothesis is refuted by (-1, 5, 5), which fits. Every fitting triple so far has a positive sum (16, 6, 16, 9, 9), while the non-fitting (-4, 7, -10) has sum -7. I'll test a triple with a negative sum but mostly positive entries.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    7,
+    -10
+   ],
+   "hypothesis": "not (a < 0 and c < 0)",
+   "reasoning": "The sum-positive hypothesis is refuted by (-10, 2, 3), which fits with a negative sum. The only failing triple, (-4, 7, -10), has both a and c negative, so I'll test a triple with c negative and a positive to see whether the failure comes from c alone.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    4,
+    7,
+    -2
+   ],
+   "hypothesis": "c > -10",
+   "reasoning": "Both failing triples have c = -10, while fitting triples include c values from -1 to 9 and (-10, 2, 3) with a = -10. The last experiment should check whether a moderately negative c alone causes failure.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "c > 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Your hypothesis is that b is the largest value. I'll test that directly with a triple where b is not the largest; if it fits, the hypothesis is wrong.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The triple (1, 2, 3) fits, but b is not the largest there, so the 'b is largest' hypothesis is refuted. Both fitting triples have a < b, so I'll test a triple with a > b.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [5, 2, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 2, 9): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fitting triples so far have a, b, c distinct and b below a or c in different ways, so no simple ordering rule has survived. I'll test a triple with all values equal to see whether the rule depends on distinctness or equality.\", \"hypothesis\": \"a != b or b != c\", \"action\": \"test\", \"triple\": [3, 3, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 3, 3): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples so far fit, including (3,3,3), so the rule may be fairly permissive. I'll test a triple with negative numbers and a different ordering to look for a case that fails.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [-4, 7, -10]}"
+  },
+  {
+   "role": "user",
+   "content": "(-4, 7, -10): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The 'True' hypothesis failed on (-4, 7, -10), so the rule excludes some triples. Negative values or a negative sum are the likely cause. I'll test a triple with one negative entry but a positive sum to separate 'all positive' from 'sum positive'.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [-1, 5, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(-1, 5, 5): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The all-positive hypothesis is refuted by (-1, 5, 5), which fits. Every fitting triple so far has a positive sum (16, 6, 16, 9, 9), while the non-fitting (-4, 7, -10) has sum -7. I'll test a triple with a negative sum but mostly positive entries.\", \"hypothesis\": \"a + b + c > 0\", \"action\": \"test\", \"triple\": [-10, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(-10, 2, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-positive hypothesis is refuted by (-10, 2, 3), which fits with a negative sum. The only failing triple, (-4, 7, -10), has both a and c negative, so I'll test a triple with c negative and a positive to see whether the failure comes from c alone.\", \"hypothesis\": \"not (a < 0 and c < 0)\", \"action\": \"test\", \"triple\": [4, 7, -10]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 7, -10): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failing triples have c = -10, while fitting triples include c values from -1 to 9 and (-10, 2, 3) with a = -10. The last experiment should check whether a moderately negative c alone causes failure.\", \"hypothesis\": \"c > -10\", \"action\": \"test\", \"triple\": [4, 7, -2]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 7, -2): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The only triples that failed all had c negative (-10, -10, -2), and every fitting triple has c positive (5, 3, 9, 3, 5, 3). So c > 0 is the simplest rule consistent with all nine results.\", \"action\": \"answer\", \"rule\": \"c > 0\"}"
+  }
+ ],
+ "repeat": 1
+}

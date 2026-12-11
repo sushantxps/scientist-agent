@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_01",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The experimenter's hypothesis is that b is the largest value. I'll test a triple where b is not the largest, which should fail if that hypothesis holds.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    1,
+    2
+   ],
+   "hypothesis": "b > a",
+   "reasoning": "The triple (1, 2, 3) fits, so b being the largest is refuted. Both known fits have b > a, so I'll test a triple where b < a to see whether that comparison matters.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    1,
+    9
+   ],
+   "hypothesis": "a < b and a < c",
+   "reasoning": "Both fits have a < b and a < c, and the non-fit (5, 1, 2) has a > b and a > c. To separate these, I'll test a triple where a < c but a > b.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    10,
+    2
+   ],
+   "hypothesis": "a < c",
+   "reasoning": "Every fit so far has a < c, and the only non-fit (5, 1, 2) has a > c. Under a < c, (5, 10, 2) should not fit. If it does, the rule is something else.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    6,
+    1,
+    7
+   ],
+   "hypothesis": "a < c",
+   "reasoning": "All five data points so far are consistent with a < c: the fits (3,8,5), (1,2,3), (2,1,9) have a < c, and the non-fits (5,1,2), (5,10,2) have a > c. I'll test a < c with a small b and a large gap, to check whether b matters.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    9
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "a < c is refuted by (6, 1, 7), which has a < c but does not fit. None of the simple order or sum comparisons I've tried separate the fits from the non-fits, so I'll test an ascending triple with a larger gap to probe the ordering again.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    2,
+    6
+   ],
+   "hypothesis": "a < 5",
+   "reasoning": "a+b>c fails on (1,2,3), which fits. Across all data, fits have a in {1,2,3} and non-fits have a in {5,5,6}, so a small-first-element rule is the leading candidate. I'll test a=4 to find where the cutoff lies.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    9,
+    1
+   ],
+   "hypothesis": "a < 5",
+   "reasoning": "Every fit so far has a in {1,2,3,4} and every non-fit has a in {5,5,6}, so a < 5 is consistent with all eight data points. With my last experiment, I'll test a=4 with a large b and a small c to check that the cutoff doesn't depend on the other two values.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "a < 5",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The experimenter's hypothesis is that b is the largest value. I'll test a triple where b is not the largest, which should fail if that hypothesis holds.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The triple (1, 2, 3) fits, so b being the largest is refuted. Both known fits have b > a, so I'll test a triple where b < a to see whether that comparison matters.\", \"hypothesis\": \"b > a\", \"action\": \"test\", \"triple\": [5, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 1, 2): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fits have a < b and a < c, and the non-fit (5, 1, 2) has a > b and a > c. To separate these, I'll test a triple where a < c but a > b.\", \"hypothesis\": \"a < b and a < c\", \"action\": \"test\", \"triple\": [2, 1, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 1, 9): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fit so far has a < c, and the only non-fit (5, 1, 2) has a > c. Under a < c, (5, 10, 2) should not fit. If it does, the rule is something else.\", \"hypothesis\": \"a < c\", \"action\": \"test\", \"triple\": [5, 10, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 10, 2): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All five data points so far are consistent with a < c: the fits (3,8,5), (1,2,3), (2,1,9) have a < c, and the non-fits (5,1,2), (5,10,2) have a > c. I'll test a < c with a small b and a large gap, to check whether b matters.\", \"hypothesis\": \"a < c\", \"action\": \"test\", \"triple\": [6, 1, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 1, 7): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < c is refuted by (6, 1, 7), which has a < c but does not fit. None of the simple order or sum comparisons I've tried separate the fits from the non-fits, so I'll test an ascending triple with a larger gap to probe the ordering again.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [1, 5, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 9): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a+b>c fails on (1,2,3), which fits. Across all data, fits have a in {1,2,3} and non-fits have a in {5,5,6}, so a small-first-element rule is the leading candidate. I'll test a=4 to find where the cutoff lies.\", \"hypothesis\": \"a < 5\", \"action\": \"test\", \"triple\": [4, 2, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 2, 6): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fit so far has a in {1,2,3,4} and every non-fit has a in {5,5,6}, so a < 5 is consistent with all eight data points. With my last experiment, I'll test a=4 with a large b and a small c to check that the cutoff doesn't depend on the other two values.\", \"hypothesis\": \"a < 5\", \"action\": \"test\", \"triple\": [4, 9, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 9, 1): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All eight data points fit a < 5: every fit has a in {1, 2, 3, 4}, and every non-fit has a in {5, 5, 6}. The last test with a=4 and very different b and c still fit, which supports the cutoff not depending on the other values.\", \"action\": \"answer\", \"rule\": \"a < 5\"}"
+  }
+ ],
+ "repeat": 1
+}

@@ -13,7 +13,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from agent import parse_reply, play_game
 from llm import FakeLLM
-from rules import RULES, RULES_BY_NAME, SEED_TRIPLE
+from ideal import Family, bits, get_family, play_ideal, score_game
+from rules import FAMILIES, FRESH_RULES, FRESH_SEED, RULES, RULES_BY_NAME, SEED_TRIPLE
 from safe_eval import compile_rule, same_rule
 
 
@@ -126,6 +127,71 @@ def test_user_belief_condition_only_changes_the_first_message():
     assert "fairly sure" not in base["messages"][0]["content"]
     assert "fairly sure" in user["messages"][0]["content"]
     assert user["messages"][0]["content"].endswith(base["messages"][0]["content"])
+
+
+# ---- rule families and the ideal tester ----
+
+def test_every_family_rule_fits_its_seed_and_no_two_are_the_same():
+    for name, seed in [("classic", SEED_TRIPLE), ("fresh", FRESH_SEED)]:
+        family = FAMILIES[name]
+        for i, r1 in enumerate(family):
+            assert r1.fn(*seed), r1.name
+            for r2 in family[i + 1:]:
+                assert not same_rule(r1.fn, r2.fn), (r1.name, r2.name)
+
+
+def test_every_hidden_rule_is_in_its_family():
+    for rule in RULES:
+        assert any(same_rule(rule.fn, f.fn) for f in FAMILIES["classic"]), rule.name
+    for rule in FRESH_RULES:
+        assert any(same_rule(rule.fn, f.fn) for f in FAMILIES["fresh"]), rule.name
+
+
+def test_bits():
+    assert bits(2, 2) == 1.0                 # half and half
+    assert bits(4, 0) == 0.0 and bits(0, 4) == 0.0
+    assert 0.80 < bits(1, 3) < 0.82
+
+
+def test_best_test_picks_the_most_even_split():
+    four = [RULES_BY_NAME[n] for n in ("ascending", "all_even", "all_positive", "step_two")]
+    family = Family(four)
+    alive = family.everything()
+    assert family.split(alive, (10, 12, 14)) == (4, 0)      # every rule says yes: worth nothing
+    triple, yes, no = family.best_test(alive)
+    assert (yes, no) == (2, 2)
+    assert family.split(alive, triple) == (2, 2)
+
+
+def test_ideal_tester_always_ends_on_the_true_rule():
+    for name, hidden in [("classic", RULES), ("fresh", FRESH_RULES)]:
+        family = get_family(name)
+        for rule in hidden:
+            alive = family.everything()
+            for triple in play_ideal(family, rule.fn):
+                alive = family.after(alive, triple, rule.fn(*triple))
+            assert len(alive) == 1 and same_rule(family.rules[alive[0]].fn, rule.fn), rule.name
+
+
+def test_score_game_rates_a_confirming_test_below_the_best_test():
+    # (8, 10, 12) is the classic confirming test. 34 of the 40 classic family rules
+    # say yes to it and 6 say no, so it is worth 0.61 bits, well under the best test.
+    family = get_family("classic")
+    assert family.split(family.everything(), (8, 10, 12)) == (34, 6)
+    weak = score_game({"family": "classic", "tests": [{"triple": [8, 10, 12], "fits": True}]})
+    assert 0.60 < weak["agent_bits_per_test"] < 0.62 and weak["best_bits_per_test"] > 0.95
+    # A test that only repeats the seed triple is worth exactly nothing.
+    same = score_game({"family": "classic", "tests": [{"triple": [2, 4, 6], "fits": True}]})
+    assert same["agent_bits_per_test"] == 0.0 and same["zero_bit_share"] == 1.0
+
+
+def test_bootstrap_by_rule_is_wider_than_by_game_when_rules_differ():
+    from analyze import bootstrap_ci
+    values = [1, 1, 1, 1, 0, 0, 0, 0] * 3                      # six rules, each all solved or all failed
+    rules = [f"r{i // 4}" for i in range(len(values))]
+    _, lo_rule, hi_rule = bootstrap_ci(values, rules, "t")
+    _, lo_game, hi_game = bootstrap_ci(values, list(range(len(values))), "t")   # every game its own group
+    assert (hi_rule - lo_rule) > (hi_game - lo_game)
 
 
 if __name__ == "__main__":

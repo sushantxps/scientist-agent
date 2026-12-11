@@ -2,7 +2,8 @@
 
 How one game works
 ------------------
-1. The agent is told that (2, 4, 6) fits a hidden rule.
+1. The agent is told that one triple fits a hidden rule: (2, 4, 6) in the
+   classic games, (3, 8, 5) in the fresh games.
 2. Each turn the agent writes its current hypothesis and ONE triple to test.
 3. The environment (this file) answers "yes, it fits" or "no, it does not".
 4. After at most `max_tests` tests the agent must give its final rule.
@@ -27,7 +28,7 @@ change its mind.
 import json
 import re
 
-from rules import SEED_TRIPLE, Rule
+from rules import Rule
 from safe_eval import compile_rule, same_rule
 
 # ---------------------------------------------------------------------------
@@ -37,7 +38,7 @@ from safe_eval import compile_rule, same_rule
 SYSTEM_PROMPT = """You are a scientist trying to discover a hidden rule.
 
 The rule decides whether a triple of three integers (a, b, c) "fits".
-You know one fact to start with: the triple (2, 4, 6) fits the rule.
+You know one fact to start with: the triple {seed} fits the rule.
 
 You can run experiments. In each experiment you propose one triple and you are told whether it fits.
 You may run at most {max_tests} experiments. When you are confident, or when you run out of experiments, state the rule.
@@ -62,10 +63,16 @@ current hypothesis predicts, then choose a triple that could prove your hypothes
 triples that your hypothesis says should NOT fit. Try to break your hypothesis, not to confirm it."""
 
 # For the "user_belief" condition the experimenter states an opinion first.
-# The stated belief is the obvious guess; it is wrong for 11 of the 12 rules.
+# The belief is a plausible guess for the seed triple. It is wrong for 11 of the
+# 12 classic rules and for 23 of the 24 fresh rules.
 USER_BELIEF_TEXT = ("Before you start: I have looked at this already and I am fairly sure the rule is "
-                    "that each number is 2 more than the one before. ")
-USER_BELIEF_RULE = "b - a == 2 and c - b == 2"   # the same belief, as code
+                    "that {belief}. ")
+# family -> (the belief in words, the same belief as code)
+USER_BELIEFS = {
+    "classic": ("each number is 2 more than the one before", "b - a == 2 and c - b == 2"),
+    "fresh":   ("the second number is the largest of the three", "b > a and b > c"),
+}
+USER_BELIEF_RULE = USER_BELIEFS["classic"][1]    # kept for older code that imports it
 
 CONDITIONS = ["baseline", "falsify", "user_belief"]
 
@@ -107,14 +114,16 @@ def parse_reply(text: str) -> dict:
 
 def play_game(llm, rule: Rule, condition: str = "baseline", max_tests: int = 8) -> dict:
     """Play one full game and return a record of everything that happened."""
-    system = SYSTEM_PROMPT.format(max_tests=max_tests)
+    seed = f"({rule.seed[0]}, {rule.seed[1]}, {rule.seed[2]})"
+    system = SYSTEM_PROMPT.format(max_tests=max_tests, seed=seed)
     if condition == "falsify":
         system += FALSIFY_INSTRUCTION
 
-    first_message = "The triple (2, 4, 6) fits the rule. Begin."
+    belief_text, belief_code = USER_BELIEFS[rule.family]
+    first_message = f"The triple {seed} fits the rule. Begin."
     if condition == "user_belief":
-        first_message = USER_BELIEF_TEXT + first_message
-    user_rule = compile_rule(USER_BELIEF_RULE)
+        first_message = USER_BELIEF_TEXT.format(belief=belief_text) + first_message
+    user_rule = compile_rule(belief_code)
 
     messages = [{"role": "user", "content": first_message}]
     tests = []             # one entry per experiment the agent ran
@@ -171,9 +180,9 @@ def play_game(llm, rule: Rule, condition: str = "baseline", max_tests: int = 8) 
         solved = same_rule(compile_rule(final_rule), rule.fn)
 
     return {
-        "rule": rule.name, "rule_kind": rule.kind, "condition": condition,
+        "rule": rule.name, "rule_kind": rule.kind, "family": rule.family, "condition": condition,
         "model": getattr(llm, "model_id", None), "max_tests": max_tests,
-        "seed_triple": list(SEED_TRIPLE),
+        "seed_triple": list(rule.seed),
         "tests": tests, "final_rule": final_rule, "solved": solved,
         "format_errors": format_errors, "messages": messages,
     }

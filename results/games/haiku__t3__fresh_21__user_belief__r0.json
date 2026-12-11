@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_21",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    9,
+    1,
+    2
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "(3, 8, 5) fits, and the proposed rule is that b is the largest. I'll test a triple where b is clearly not the largest and a+c != b, which separates that hypothesis from a+c == b and other simple alternatives.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -1,
+    2,
+    3
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "(9, 1, 2) failed, so 'b is largest' is out. (3, 8, 5) has a + c = b, which fits, and (9, 1, 2) does not. (-1, 2, 3) has a + c = b but b is not the largest, so it separates the sum hypothesis from the largest-b one.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    6,
+    -4
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "Both (3, 8, 5) and (-1, 2, 3) fit with b = a + c, and (9, 1, 2) does not. I'll test a triple with larger, mixed-sign values where a + c = b, to check the sum rule holds beyond small positive and negative cases.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b > a",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 8, 5) fits, and the proposed rule is that b is the largest. I'll test a triple where b is clearly not the largest and a+c != b, which separates that hypothesis from a+c == b and other simple alternatives.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [9, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 1, 2): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(9, 1, 2) failed, so 'b is largest' is out. (3, 8, 5) has a + c = b, which fits, and (9, 1, 2) does not. (-1, 2, 3) has a + c = b but b is not the largest, so it separates the sum hypothesis from the largest-b one.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [-1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(-1, 2, 3): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (3, 8, 5) and (-1, 2, 3) fit with b = a + c, and (9, 1, 2) does not. I'll test a triple with larger, mixed-sign values where a + c = b, to check the sum rule holds beyond small positive and negative cases.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [10, 6, -4]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 6, -4): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum rule a + c == b failed on (10, 6, -4), even though 10 + (-4) = 6. The rule b > a fits all four results: (3, 8, 5) and (-1, 2, 3) satisfy it, while (9, 1, 2) and (10, 6, -4) do not.\", \"action\": \"answer\", \"rule\": \"b > a\"}"
+  }
+ ],
+ "repeat": 0
+}

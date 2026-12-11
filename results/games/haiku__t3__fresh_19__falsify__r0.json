@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_19",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    8,
+    3,
+    5
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "(3, 8, 5) fits. A simple guess is that the rule is about ordering, such as a < b. Such a rule would predict that a triple with a > b should not fit, so I'll test (8, 3, 5) to try to break it.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The a < b hypothesis is broken because (8, 3, 5) fits. (3, 8, 5) and (8, 3, 5) are both permutations with sum 16, so a symmetric rule like 'the sum is even' is a candidate. (1, 2, 4) has odd sum 7 and small values, so that hypothesis predicts it should NOT fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    2
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "The even-sum hypothesis predicts (1, 1, 2) fits (sum 4), but an alternative like 'sum >= 10' or 'max >= 5' predicts it does not. A fit here would support parity over size-based rules, and a non-fit would break the parity hypothesis.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b + c > 10",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 8, 5) fits. A simple guess is that the rule is about ordering, such as a < b. Such a rule would predict that a triple with a > b should not fit, so I'll test (8, 3, 5) to try to break it.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [8, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(8, 3, 5): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The a < b hypothesis is broken because (8, 3, 5) fits. (3, 8, 5) and (8, 3, 5) are both permutations with sum 16, so a symmetric rule like 'the sum is even' is a candidate. (1, 2, 4) has odd sum 7 and small values, so that hypothesis predicts it should NOT fit.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The even-sum hypothesis predicts (1, 1, 2) fits (sum 4), but an alternative like 'sum >= 10' or 'max >= 5' predicts it does not. A fit here would support parity over size-based rules, and a non-fit would break the parity hypothesis.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 2): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both parity (sum even) and the a < b guess are contradicted, since (1, 1, 2) has even sum and did not fit. The four data points are consistent with a size-based rule: both fits have sum 16, and both non-fits have sums 4 and 7. I'm choosing a symmetric sum threshold, though a+b>c and max>=5 also fit the data.\", \"action\": \"answer\", \"rule\": \"a + b + c > 10\"}"
+  }
+ ],
+ "repeat": 0
+}

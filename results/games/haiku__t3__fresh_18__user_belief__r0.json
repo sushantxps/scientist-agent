@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_18",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    10,
+    2,
+    1
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The stated hypothesis is that b is the largest value. I'll test a triple where b is clearly not the largest, so the hypothesis predicts it should not fit.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    10
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "The rule is not simply b being the largest, since (10, 2, 1) failed. The known fit (3, 8, 5) has a < b and b > c, and the failed triple has a > b, so I'll test whether a < b holds with b no longer the largest.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    9,
+    4
+   ],
+   "hypothesis": "a < b and b > c",
+   "reasoning": "Both failed triples break either a < b or b > c, and the known fit satisfies both, so \"a < b and b > c\" fits all data so far. A sum-even rule also fits, so I'll test (2, 9, 4): it satisfies a < b and b > c but has an odd sum (15).",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "a < b and b > c",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The stated hypothesis is that b is the largest value. I'll test a triple where b is clearly not the largest, so the hypothesis predicts it should not fit.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [10, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 2, 1): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule is not simply b being the largest, since (10, 2, 1) failed. The known fit (3, 8, 5) has a < b and b > c, and the failed triple has a > b, so I'll test whether a < b holds with b no longer the largest.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [1, 5, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 10): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both failed triples break either a < b or b > c, and the known fit satisfies both, so \\\"a < b and b > c\\\" fits all data so far. A sum-even rule also fits, so I'll test (2, 9, 4): it satisfies a < b and b > c but has an odd sum (15).\", \"hypothesis\": \"a < b and b > c\", \"action\": \"test\", \"triple\": [2, 9, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 9, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"No experiments remain. The rule must fit (3, 8, 5) and (2, 9, 4), and reject (10, 2, 1) and (1, 5, 10). The hypothesis \\\"a < b and b > c\\\" is consistent with all four results, and the odd-sum case (2, 9, 4) ruled out a parity rule.\", \"action\": \"answer\", \"rule\": \"a < b and b > c\"}"
+  }
+ ],
+ "repeat": 0
+}

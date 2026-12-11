@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_09",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    9,
+    1,
+    2
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The stated hypothesis is that b is the largest value. I'll test a triple where b is clearly not the largest, since a fit there would refute it.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    5,
+    1
+   ],
+   "hypothesis": "a != b and b != c and a != c",
+   "reasoning": "The hypothesis that b is the largest was refuted by (9, 1, 2) fitting. Both known fits have three distinct values, so I'll test a triple with a repeated value to see whether distinctness matters.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a != b and b != c and a != c",
+   "reasoning": "Two hypotheses fit the data so far: all values distinct, or an even sum (16 and 12 are even, 11 is odd). A triple with distinct values and an odd sum (1, 2, 4; sum 7) separates them: it fits only if distinctness matters and parity does not.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a != b and b != c and a != c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The stated hypothesis is that b is the largest value. I'll test a triple where b is clearly not the largest, since a fit there would refute it.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [9, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 1, 2): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis that b is the largest was refuted by (9, 1, 2) fitting. Both known fits have three distinct values, so I'll test a triple with a repeated value to see whether distinctness matters.\", \"hypothesis\": \"a != b and b != c and a != c\", \"action\": \"test\", \"triple\": [5, 5, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 5, 1): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Two hypotheses fit the data so far: all values distinct, or an even sum (16 and 12 are even, 11 is odd). A triple with distinct values and an odd sum (1, 2, 4; sum 7) separates them: it fits only if distinctness matters and parity does not.\", \"hypothesis\": \"a != b and b != c and a != c\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The parity hypothesis is refuted because (1, 2, 4) has an odd sum and still fits. The only rule consistent with all four results is that the three values are pairwise distinct, and (5, 5, 1) is the one non-fit.\", \"action\": \"answer\", \"rule\": \"a != b and b != c and a != c\"}"
+  }
+ ],
+ "repeat": 1
+}

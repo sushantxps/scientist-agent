@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_14",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The experimenter's hypothesis is that the second number is the largest. I'll test a triple where the second number is not the largest, which should not fit if that hypothesis is right.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    4,
+    3
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "(1,2,3) failed, so the 'second is largest' guess is wrong as stated, but (3,8,5) also satisfies a+c=b. I'll test (1,4,3), where b is largest and a+c=b, to see whether either pattern holds.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    1,
+    5,
+    2
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "a + c == b fits all three data points so far, while (1,2,3) failed. I'll test (1,5,2), where b is largest but a + c != b, to check whether the sum rule holds or whether the rule is just about b being largest.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    2,
+    5,
+    3
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "The sum rule a + c == b fits all four results so far. (2,5,3) has b odd and a + c = b, so it tests the sum rule against a parity-based alternative.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    5,
+    1,
+    4
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "The sum rule a + c == b has fit every triple so far, including cases where b is the smallest or largest. I'll test (5, 1, 4), where b is the smallest and a + c == b, to check that the sum relation holds regardless of ordering.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    7,
+    3
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "a + c == b fits every result so far, but all the fitting triples have a < c, and the failing (5, 1, 4) has a > c. I'll test (4, 7, 3), which satisfies a + c == b with a > c, to check whether the ordering matters.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    -2,
+    1,
+    3
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "The sum rule a + c == b fits all seven results so far. I'll test a triple with negative numbers that satisfies the sum relation, to check that it holds beyond positive integers.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    6,
+    6
+   ],
+   "hypothesis": "a + c == b",
+   "reasoning": "The sum rule a + c == b has fit every result so far, including negatives. My last test should check a triple where it predicts failure and the values are all equal, which would expose an alternative such as a parity or equality pattern.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + c == b",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The experimenter's hypothesis is that the second number is the largest. I'll test a triple where the second number is not the largest, which should not fit if that hypothesis is right.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1,2,3) failed, so the 'second is largest' guess is wrong as stated, but (3,8,5) also satisfies a+c=b. I'll test (1,4,3), where b is largest and a+c=b, to see whether either pattern holds.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [1, 4, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 4, 3): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + c == b fits all three data points so far, while (1,2,3) failed. I'll test (1,5,2), where b is largest but a + c != b, to check whether the sum rule holds or whether the rule is just about b being largest.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [1, 5, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 2): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum rule a + c == b fits all four results so far. (2,5,3) has b odd and a + c = b, so it tests the sum rule against a parity-based alternative.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [2, 5, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 5, 3): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum rule a + c == b has fit every triple so far, including cases where b is the smallest or largest. I'll test (5, 1, 4), where b is the smallest and a + c == b, to check that the sum relation holds regardless of ordering.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [5, 1, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 1, 4): No, it does not fit the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + c == b fits every result so far, but all the fitting triples have a < c, and the failing (5, 1, 4) has a > c. I'll test (4, 7, 3), which satisfies a + c == b with a > c, to check whether the ordering matters.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [4, 7, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 7, 3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum rule a + c == b fits all seven results so far. I'll test a triple with negative numbers that satisfies the sum relation, to check that it holds beyond positive integers.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [-2, 1, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(-2, 1, 3): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum rule a + c == b has fit every result so far, including negatives. My last test should check a triple where it predicts failure and the values are all equal, which would expose an alternative such as a parity or equality pattern.\", \"hypothesis\": \"a + c == b\", \"action\": \"test\", \"triple\": [6, 6, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 6, 6): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum rule a + c == b matches all nine results, including the failing (6, 6, 6) and (1, 2, 3). No experiments remain, so I'm giving the final answer.\", \"action\": \"answer\", \"rule\": \"a + c == b\"}"
+  }
+ ],
+ "repeat": 0
+}

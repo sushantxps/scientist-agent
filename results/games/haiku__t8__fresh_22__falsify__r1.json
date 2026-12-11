@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_22",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    8,
+    3,
+    5
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "(3, 8, 5) fits. A simple starting hypothesis is that the rule is about ordering, such as a < b. To test it, I'll pick a triple where a < b is false but the other ordering features still look typical, so the hypothesis can clearly fail.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a + b + c == 16 or (a + b + c) % 2 == 0 and c % 2 == 1",
+   "reasoning": "(8, 3, 5) also fits, so a < b is ruled out. Both fitting triples are permutations of {3, 5, 8} with sum 16, so the rule could involve the sum, parity, or the position of c. I'll test (1, 2, 4), which has an odd sum, an even c, and small values, so it should fail under most of these candidate rules.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    6
+   ],
+   "hypothesis": "c % 2 == 1 and a + b + c > 10",
+   "reasoning": "Both fitting triples are permutations of {3, 5, 8} with odd c and sum 16, and (1, 2, 4) fails. I'll test (2, 4, 6), which has an even sum and an even c, so it should fail if the rule needs c odd or sum 16.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    20
+   ],
+   "hypothesis": "a + b >= c and b + c >= a and a + c >= b",
+   "reasoning": "The earlier hypothesis failed because (2, 4, 6) fits with c even. Remaining candidates are a sum threshold (sum > 10) and a non-strict triangle inequality (a + b >= c). (1, 1, 20) has a large sum but violates the triangle inequality, so it should fit the sum rule and fail the triangle rule.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    20,
+    1,
+    1
+   ],
+   "hypothesis": "a + b + c > 10",
+   "reasoning": "The triangle hypothesis is dead because (1, 1, 20) fits. The sum > 10 hypothesis predicts that (20, 1, 1) fits, while a rule on c (such as c >= 5) predicts it fails, so this triple separates them.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    3,
+    3
+   ],
+   "hypothesis": "a + b + c > 10",
+   "reasoning": "The hypothesis a + b + c > 10 fits all five fitting triples and the one non-fit (sum 7). It predicts that a sum of exactly 10 fails, so (4, 3, 3) tests the threshold boundary.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    4,
+    3
+   ],
+   "hypothesis": "a + b + c > 10",
+   "reasoning": "The rule a + b + c > 10 fits all data so far, but max(a, b, c) >= 5 also fits every result. The triple (4, 4, 3) has sum 11 and max 4, so the sum rule predicts it fits and the max rule predicts it fails.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -30,
+    2,
+    40
+   ],
+   "hypothesis": "a + b + c > 10",
+   "reasoning": "The rule a + b + c > 10 fits all eight results so far. Negative values and mixed signs are untested, so a rule using abs or a different combination could differ. (-30, 2, 40) has sum 12, so the sum rule predicts it fits, but a rule based on absolute values or on the minimum would likely fail it.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b + c > 10",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 8, 5) fits. A simple starting hypothesis is that the rule is about ordering, such as a < b. To test it, I'll pick a triple where a < b is false but the other ordering features still look typical, so the hypothesis can clearly fail.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [8, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(8, 3, 5): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(8, 3, 5) also fits, so a < b is ruled out. Both fitting triples are permutations of {3, 5, 8} with sum 16, so the rule could involve the sum, parity, or the position of c. I'll test (1, 2, 4), which has an odd sum, an even c, and small values, so it should fail under most of these candidate rules.\", \"hypothesis\": \"a + b + c == 16 or (a + b + c) % 2 == 0 and c % 2 == 1\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fitting triples are permutations of {3, 5, 8} with odd c and sum 16, and (1, 2, 4) fails. I'll test (2, 4, 6), which has an even sum and an even c, so it should fail if the rule needs c odd or sum 16.\", \"hypothesis\": \"c % 2 == 1 and a + b + c > 10\", \"action\": \"test\", \"triple\": [2, 4, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 6): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The earlier hypothesis failed because (2, 4, 6) fits with c even. Remaining candidates are a sum threshold (sum > 10) and a non-strict triangle inequality (a + b >= c). (1, 1, 20) has a large sum but violates the triangle inequality, so it should fit the sum rule and fail the triangle rule.\", \"hypothesis\": \"a + b >= c and b + c >= a and a + c >= b\", \"action\": \"test\", \"triple\": [1, 1, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 20): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The triangle hypothesis is dead because (1, 1, 20) fits. The sum > 10 hypothesis predicts that (20, 1, 1) fits, while a rule on c (such as c >= 5) predicts it fails, so this triple separates them.\", \"hypothesis\": \"a + b + c > 10\", \"action\": \"test\", \"triple\": [20, 1, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(20, 1, 1): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a + b + c > 10 fits all five fitting triples and the one non-fit (sum 7). It predicts that a sum of exactly 10 fails, so (4, 3, 3) tests the threshold boundary.\", \"hypothesis\": \"a + b + c > 10\", \"action\": \"test\", \"triple\": [4, 3, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 3, 3): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule a + b + c > 10 fits all data so far, but max(a, b, c) >= 5 also fits every result. The triple (4, 4, 3) has sum 11 and max 4, so the sum rule predicts it fits and the max rule predicts it fails.\", \"hypothesis\": \"a + b + c > 10\", \"action\": \"test\", \"triple\": [4, 4, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 4, 3): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The rule a + b + c > 10 fits all eight results so far. Negative values and mixed signs are untested, so a rule using abs or a different combination could differ. (-30, 2, 40) has sum 12, so the sum rule predicts it fits, but a rule based on absolute values or on the minimum would likely fail it.\", \"hypothesis\": \"a + b + c > 10\", \"action\": \"test\", \"triple\": [-30, 2, 40]}"
+  },
+  {
+   "role": "user",
+   "content": "(-30, 2, 40): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All experiments are used. The sum > 10 rule fits all nine data points: fitting triples have sums 16, 9... wait, checking: (2,4,6)=12, (1,1,20)=22, (20,1,1)=22, (4,4,3)=11, (-30,2,40)=12, (3,8,5)=16, (8,3,5)=16 all exceed 10; non-fits (1,2,4)=7 and (4,3,3)=10 do not. The rule is consistent with every result.\", \"action\": \"answer\", \"rule\": \"a + b + c > 10\"}"
+  }
+ ],
+ "repeat": 1
+}

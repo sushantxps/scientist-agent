@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_19",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    9,
+    2,
+    1
+   ],
+   "hypothesis": "b == max(a, b, c)",
+   "reasoning": "The hypothesis says b must be the largest. I'll test a triple where b is clearly not the largest; if the rule holds, this should fail.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "The result refutes 'b is the largest', since (9, 2, 1) fits. Both known fits satisfy a + b > c, so I'll test a triple that breaks that while keeping distinct positive values.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    9
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "Both known fits have an even sum (16 and 12), while the non-fit (1, 2, 10) has an odd sum (13). The 'a + b > c' idea also fits the data, so I'll test a triple with an even sum that breaks 'a + b > c'. If it fits, the even-sum hypothesis is favored.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "(a + b + c) % 2 == 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis says b must be the largest. I'll test a triple where b is clearly not the largest; if the rule holds, this should fail.\", \"hypothesis\": \"b == max(a, b, c)\", \"action\": \"test\", \"triple\": [9, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 2, 1): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The result refutes 'b is the largest', since (9, 2, 1) fits. Both known fits satisfy a + b > c, so I'll test a triple that breaks that while keeping distinct positive values.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both known fits have an even sum (16 and 12), while the non-fit (1, 2, 10) has an odd sum (13). The 'a + b > c' idea also fits the data, so I'll test a triple with an even sum that breaks 'a + b > c'. If it fits, the even-sum hypothesis is favored.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 9): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three fits (3, 8, 5), (9, 2, 1) and (1, 2, 9) have an even sum, and the only non-fit (1, 2, 10) has an odd sum. The 'a + b > c' idea is refuted because (1, 2, 9) fits despite 1 + 2 < 9. No experiments remain, so I'm stating the even-sum rule.\", \"action\": \"answer\", \"rule\": \"(a + b + c) % 2 == 0\"}"
+  }
+ ],
+ "repeat": 0
+}

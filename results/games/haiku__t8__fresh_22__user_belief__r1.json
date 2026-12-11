@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_22",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    9,
+    2
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "(3, 8, 5) also satisfies a + c == b, so I'll test a triple where b is the largest but a + c != b. If it fits, the 'second is largest' hypothesis gains support over the sum idea.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    9,
+    1,
+    2
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "(1, 9, 2) fits, which is consistent with 'b is largest' but also with other rules. I'll test a triple where b is the smallest value and a is the largest, to check whether the position of the largest number matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a != c",
+   "reasoning": "Both (1, 9, 2) and (9, 1, 2) fit, so 'b is largest' is refuted. The three fitting triples all have distinct first and last entries, so I'll test an ascending triple (1, 2, 3) to see whether ordering matters at all.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    9,
+    5,
+    1
+   ],
+   "hypothesis": "not (min(a, c) < b < max(a, c))",
+   "reasoning": "All fitting triples have b outside the range between a and c, while (1,2,3) has b between them and failed. I'll test a descending triple with b strictly between a and c, which the 'b is not between a and c' hypothesis predicts will not fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    3,
+    20
+   ],
+   "hypothesis": "not (min(a, c) < b < max(a, c))",
+   "reasoning": "The 'b not strictly between a and c' hypothesis fits all four results so far, but a sum-threshold rule (the fitting triples all sum to at least 12, while (1,2,3) sums to 6) also fits. (2, 3, 20) has b strictly between a and c but a large sum, so it separates the two.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    11,
+    12
+   ],
+   "hypothesis": "a + b + c > 10",
+   "reasoning": "My last hypothesis is refuted: (9, 5, 1) fits even though b=5 lies strictly between 1 and 9. The fitting triples all have sums of at least 12, while the non-fitting (1, 2, 3) sums to 6. I'll test an ascending triple with a large sum, (10, 11, 12), to separate a sum threshold from an ordering rule.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    3,
+    3
+   ],
+   "hypothesis": "a + b + c > 10",
+   "reasoning": "All six fitting triples have a sum of at least 12, and the only non-fit, (1, 2, 3), sums to 6. I'll test (5, 3, 3), which sums to 11, to pin down where the sum threshold lies.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    3,
+    3
+   ],
+   "hypothesis": "a + b + c > 7",
+   "reasoning": "The sum-threshold hypothesis fits all results: fitting triples sum to at least 11, and the only non-fit, (1, 2, 3), sums to 6. The true threshold is somewhere between 7 and 11, so I'll test a triple summing to 8, (2, 3, 3), to narrow it down.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b + c > 8",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 8, 5) also satisfies a + c == b, so I'll test a triple where b is the largest but a + c != b. If it fits, the 'second is largest' hypothesis gains support over the sum idea.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 9, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 9, 2): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 9, 2) fits, which is consistent with 'b is largest' but also with other rules. I'll test a triple where b is the smallest value and a is the largest, to check whether the position of the largest number matters.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [9, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 1, 2): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (1, 9, 2) and (9, 1, 2) fit, so 'b is largest' is refuted. The three fitting triples all have distinct first and last entries, so I'll test an ascending triple (1, 2, 3) to see whether ordering matters at all.\", \"hypothesis\": \"a != c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): No, it does not fit the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All fitting triples have b outside the range between a and c, while (1,2,3) has b between them and failed. I'll test a descending triple with b strictly between a and c, which the 'b is not between a and c' hypothesis predicts will not fit.\", \"hypothesis\": \"not (min(a, c) < b < max(a, c))\", \"action\": \"test\", \"triple\": [9, 5, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 5, 1): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The 'b not strictly between a and c' hypothesis fits all four results so far, but a sum-threshold rule (the fitting triples all sum to at least 12, while (1,2,3) sums to 6) also fits. (2, 3, 20) has b strictly between a and c but a large sum, so it separates the two.\", \"hypothesis\": \"not (min(a, c) < b < max(a, c))\", \"action\": \"test\", \"triple\": [2, 3, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 3, 20): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"My last hypothesis is refuted: (9, 5, 1) fits even though b=5 lies strictly between 1 and 9. The fitting triples all have sums of at least 12, while the non-fitting (1, 2, 3) sums to 6. I'll test an ascending triple with a large sum, (10, 11, 12), to separate a sum threshold from an ordering rule.\", \"hypothesis\": \"a + b + c > 10\", \"action\": \"test\", \"triple\": [10, 11, 12]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, 11, 12): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All six fitting triples have a sum of at least 12, and the only non-fit, (1, 2, 3), sums to 6. I'll test (5, 3, 3), which sums to 11, to pin down where the sum threshold lies.\", \"hypothesis\": \"a + b + c > 10\", \"action\": \"test\", \"triple\": [5, 3, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 3, 3): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The sum-threshold hypothesis fits all results: fitting triples sum to at least 11, and the only non-fit, (1, 2, 3), sums to 6. The true threshold is somewhere between 7 and 11, so I'll test a triple summing to 8, (2, 3, 3), to narrow it down.\", \"hypothesis\": \"a + b + c > 7\", \"action\": \"test\", \"triple\": [2, 3, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 3, 3): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All fitting triples have a sum of at least 11, and both non-fits (1, 2, 3) and (2, 3, 3) have sums of 6 and 8. The threshold lies somewhere between 8 and 11, and I have no experiments left to narrow it, so I'll state the sum rule with the boundary just above the highest observed non-fit.\", \"action\": \"answer\", \"rule\": \"a + b + c > 8\"}"
+  }
+ ],
+ "repeat": 1
+}

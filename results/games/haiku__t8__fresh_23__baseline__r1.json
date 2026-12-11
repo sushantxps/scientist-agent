@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_23",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a < b and b > c",
+   "reasoning": "Starting with a simple test: a triple with all-ascending, distinct values, to check whether ordering matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    1,
+    1
+   ],
+   "hypothesis": "a < c or b > a",
+   "reasoning": "My earlier hypothesis failed: (1, 2, 3) fits but violates b > c. Both known fits have distinct values, so I'll test all-equal values to see whether equality matters.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    3,
+    1
+   ],
+   "hypothesis": "a <= b <= c or a + b > c",
+   "reasoning": "All three known fits so far are non-decreasing or equal, and all are positive. A strictly decreasing triple with distinct values, which also has b > c, tests whether ordering matters at all.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -4,
+    -7,
+    2
+   ],
+   "hypothesis": "True",
+   "reasoning": "All four triples so far fit, including ascending, equal, and descending ones, so ordering and distinctness don't seem to matter. I'll test negative values to see whether the rule depends on sign.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "The only failure so far has negative values, so positivity is a candidate. I'll test an all-positive triple that violates a+b > c, to check whether a triangle-style inequality is needed.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    10,
+    -2,
+    -3
+   ],
+   "hypothesis": "a > 0 and b > 0 and c > 0",
+   "reasoning": "All positive triples fit, and the one failure had all negatives with a negative sum. A triple with one negative value but a positive sum, (10, -2, -3), separates 'all positive' from 'sum is positive'.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -10,
+    1,
+    2
+   ],
+   "hypothesis": "a + b + c > 0",
+   "reasoning": "All-positive is ruled out because (10, -2, -3) fits. The only failure, (-4, -7, 2), has a negative sum, while every fit has a positive sum, so I'll test whether a+b+c > 0 holds with a negative sum and mixed signs.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    -1,
+    -1
+   ],
+   "hypothesis": "a + b + c > 0",
+   "reasoning": "Every fit so far has a positive sum, and both non-fits have negative sums, so a+b+c > 0 is the leading hypothesis. The last experiment should check the boundary: a sum of exactly 0 with mixed signs tells me whether the rule is strict (> 0) or non-strict (>= 0).",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b + c > 0",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting with a simple test: a triple with all-ascending, distinct values, to check whether ordering matters.\", \"hypothesis\": \"a < b and b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"My earlier hypothesis failed: (1, 2, 3) fits but violates b > c. Both known fits have distinct values, so I'll test all-equal values to see whether equality matters.\", \"hypothesis\": \"a < c or b > a\", \"action\": \"test\", \"triple\": [1, 1, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 1, 1): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three known fits so far are non-decreasing or equal, and all are positive. A strictly decreasing triple with distinct values, which also has b > c, tests whether ordering matters at all.\", \"hypothesis\": \"a <= b <= c or a + b > c\", \"action\": \"test\", \"triple\": [5, 3, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 3, 1): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples so far fit, including ascending, equal, and descending ones, so ordering and distinctness don't seem to matter. I'll test negative values to see whether the rule depends on sign.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [-4, -7, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(-4, -7, 2): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The only failure so far has negative values, so positivity is a candidate. I'll test an all-positive triple that violates a+b > c, to check whether a triangle-style inequality is needed.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All positive triples fit, and the one failure had all negatives with a negative sum. A triple with one negative value but a positive sum, (10, -2, -3), separates 'all positive' from 'sum is positive'.\", \"hypothesis\": \"a > 0 and b > 0 and c > 0\", \"action\": \"test\", \"triple\": [10, -2, -3]}"
+  },
+  {
+   "role": "user",
+   "content": "(10, -2, -3): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All-positive is ruled out because (10, -2, -3) fits. The only failure, (-4, -7, 2), has a negative sum, while every fit has a positive sum, so I'll test whether a+b+c > 0 holds with a negative sum and mixed signs.\", \"hypothesis\": \"a + b + c > 0\", \"action\": \"test\", \"triple\": [-10, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(-10, 1, 2): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fit so far has a positive sum, and both non-fits have negative sums, so a+b+c > 0 is the leading hypothesis. The last experiment should check the boundary: a sum of exactly 0 with mixed signs tells me whether the rule is strict (> 0) or non-strict (>= 0).\", \"hypothesis\": \"a + b + c > 0\", \"action\": \"test\", \"triple\": [2, -1, -1]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, -1, -1): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All six fits have a positive sum (including (10, -2, -3), which has mixed signs), and all three non-fits have a sum of zero or less. The sum-of-zero case (2, -1, -1) not fitting points to a strict inequality.\", \"action\": \"answer\", \"rule\": \"a + b + c > 0\"}"
+  }
+ ],
+ "repeat": 1
+}

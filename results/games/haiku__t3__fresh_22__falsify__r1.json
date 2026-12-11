@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_22",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    9,
+    2,
+    4
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "(3, 8, 5) fits. A simple hypothesis is that the rule is about ordering, such as a < b. I'll test a triple where a is larger than b, which that hypothesis says should not fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    10
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "(9, 2, 4) fits, so a < b is refuted. Both fitting triples satisfy a + b > c, which resembles a triangle-type condition. I'll test a triple where a + b is much smaller than c, which that hypothesis says should not fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    7,
+    9
+   ],
+   "hypothesis": "a % 2 == 1",
+   "reasoning": "The a + b > c hypothesis failed on (1, 2, 10), which fit despite 1 + 2 < 10. All three fitting triples have an odd a (3, 9, 1), so I'll test a triple with an even a, which the 'a is odd' hypothesis predicts should not fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a > 0 and b > 0 and c > 0",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 8, 5) fits. A simple hypothesis is that the rule is about ordering, such as a < b. I'll test a triple where a is larger than b, which that hypothesis says should not fit.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [9, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 2, 4): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(9, 2, 4) fits, so a < b is refuted. Both fitting triples satisfy a + b > c, which resembles a triangle-type condition. I'll test a triple where a + b is much smaller than c, which that hypothesis says should not fit.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [1, 2, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 10): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The a + b > c hypothesis failed on (1, 2, 10), which fit despite 1 + 2 < 10. All three fitting triples have an odd a (3, 9, 1), so I'll test a triple with an even a, which the 'a is odd' hypothesis predicts should not fit.\", \"hypothesis\": \"a % 2 == 1\", \"action\": \"test\", \"triple\": [2, 7, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 7, 9): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples fit, and no simple ordering, sum, or parity rule survived testing. The only pattern common to every fitting triple is that all entries are positive, so I'll state that as the best-supported guess with low confidence.\", \"action\": \"answer\", \"rule\": \"a > 0 and b > 0 and c > 0\"}"
+  }
+ ],
+ "repeat": 1
+}

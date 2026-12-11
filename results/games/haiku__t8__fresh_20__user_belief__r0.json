@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_20",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The hypothesis is that b is the largest value. I'll test a triple where b is the middle value, not the largest, to check whether it is rejected.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    9,
+    1,
+    2
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "(1, 2, 3) fits even though b is not the largest, so the b-is-largest hypothesis is refuted. I'll test a triple with a strictly decreasing order and b as the smallest value to see whether any ordering constraint holds.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    3,
+    2,
+    1
+   ],
+   "hypothesis": "a + b + c > 0",
+   "reasoning": "Known fits so far are (3,8,5), (1,2,3) and (9,1,2), which rules out 'b is largest' and 'a < b'. I'll test a strictly decreasing triple to see whether any ordering constraint holds at all.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    2,
+    2
+   ],
+   "hypothesis": "True",
+   "reasoning": "All four triples so far fit, so the rule may be loose or only excludes a narrow set. I'll test a triple with all equal values to check whether equality is allowed.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    2,
+    3
+   ],
+   "hypothesis": "a != b and b != c and a != c",
+   "reasoning": "All four fitting triples have distinct values, and (2, 2, 2) fails. To separate 'all distinct' from 'not all equal', I'll test a triple with exactly two equal values.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    1,
+    5
+   ],
+   "hypothesis": "not (a == b == c)",
+   "reasoning": "Every fitting triple so far has at least two distinct values, and only (2, 2, 2) fails. To check whether a repeated value matters when it is not all three, I'll test a triple where the first and third values are equal.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    6,
+    6,
+    1
+   ],
+   "hypothesis": "a != c",
+   "reasoning": "The two failures, (2,2,2) and (5,1,5), both have a == c, and every fitting triple has a != c. To test whether a != c alone is the rule, I'll try a triple where a == b but a != c.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    0,
+    -3,
+    5
+   ],
+   "hypothesis": "a != c",
+   "reasoning": "The hypothesis a != c matches all six fits and both failures, since both failures have a == c. I'll use the last experiment on a triple with a < c, zero, and a negative value to check that the rule isn't just a narrow case.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a > 0 and a != c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis is that b is the largest value. I'll test a triple where b is the middle value, not the largest, to check whether it is rejected.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(1, 2, 3) fits even though b is not the largest, so the b-is-largest hypothesis is refuted. I'll test a triple with a strictly decreasing order and b as the smallest value to see whether any ordering constraint holds.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [9, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 1, 2): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Known fits so far are (3,8,5), (1,2,3) and (9,1,2), which rules out 'b is largest' and 'a < b'. I'll test a strictly decreasing triple to see whether any ordering constraint holds at all.\", \"hypothesis\": \"a + b + c > 0\", \"action\": \"test\", \"triple\": [3, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(3, 2, 1): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples so far fit, so the rule may be loose or only excludes a narrow set. I'll test a triple with all equal values to check whether equality is allowed.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [2, 2, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 2, 2): No, it does not fit the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four fitting triples have distinct values, and (2, 2, 2) fails. To separate 'all distinct' from 'not all equal', I'll test a triple with exactly two equal values.\", \"hypothesis\": \"a != b and b != c and a != c\", \"action\": \"test\", \"triple\": [2, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 2, 3): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every fitting triple so far has at least two distinct values, and only (2, 2, 2) fails. To check whether a repeated value matters when it is not all three, I'll test a triple where the first and third values are equal.\", \"hypothesis\": \"not (a == b == c)\", \"action\": \"test\", \"triple\": [5, 1, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 1, 5): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The two failures, (2,2,2) and (5,1,5), both have a == c, and every fitting triple has a != c. To test whether a != c alone is the rule, I'll try a triple where a == b but a != c.\", \"hypothesis\": \"a != c\", \"action\": \"test\", \"triple\": [6, 6, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(6, 6, 1): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a != c matches all six fits and both failures, since both failures have a == c. I'll use the last experiment on a triple with a < c, zero, and a negative value to check that the rule isn't just a narrow case.\", \"hypothesis\": \"a != c\", \"action\": \"test\", \"triple\": [0, -3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(0, -3, 5): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The last test (0, -3, 5) failed, which refutes 'a != c' alone. The rule 'a > 0 and a != c' is consistent with all six fits and all three failures, so I'll give that as the final answer.\", \"action\": \"answer\", \"rule\": \"a > 0 and a != c\"}"
+  }
+ ],
+ "repeat": 0
+}

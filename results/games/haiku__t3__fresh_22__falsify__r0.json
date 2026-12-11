@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_22",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "falsify",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    8,
+    3,
+    5
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "(3, 8, 5) fits. A simple guess is that the rule is about ordering, e.g. a < b. I'll test a triple where a > b and all values are distinct, which that hypothesis says should NOT fit.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a + b + c == 16",
+   "reasoning": "a < b was refuted since (8, 3, 5) fits. Both (3,8,5) and (8,3,5) fit, so the rule may be symmetric in a and b, or depend on the set of values. A sum-based or parity-based hypothesis is plausible. a+b+c = 16 for both, so I'll test a triple with a different sum and mixed parity that a sum-is-even rule would reject.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    5,
+    5,
+    5
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "Both (3,8,5) and (8,3,5) fit, and (1,2,4) does not. The sum-equals-16 idea and a triangle-style rule (a+b>c) both still fit this data. (5,5,5) has sum 15, so sum==16 and sum-even both predict no, while a triangle-style rule predicts yes.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "a + b > c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(3, 8, 5) fits. A simple guess is that the rule is about ordering, e.g. a < b. I'll test a triple where a > b and all values are distinct, which that hypothesis says should NOT fit.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [8, 3, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(8, 3, 5): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a < b was refuted since (8, 3, 5) fits. Both (3,8,5) and (8,3,5) fit, so the rule may be symmetric in a and b, or depend on the set of values. A sum-based or parity-based hypothesis is plausible. a+b+c = 16 for both, so I'll test a triple with a different sum and mixed parity that a sum-is-even rule would reject.\", \"hypothesis\": \"a + b + c == 16\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both (3,8,5) and (8,3,5) fit, and (1,2,4) does not. The sum-equals-16 idea and a triangle-style rule (a+b>c) both still fit this data. (5,5,5) has sum 15, so sum==16 and sum-even both predict no, while a triangle-style rule predicts yes.\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [5, 5, 5]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 5, 5): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"a + b > c is the only hypothesis consistent with all four results: (3,8,5), (8,3,5) and (5,5,5) fit, and (1,2,4) does not. A full triangle inequality is ruled out because (3,8,5) fails 3+5 > 8.\", \"action\": \"answer\", \"rule\": \"a + b > c\"}"
+  }
+ ],
+ "repeat": 0
+}

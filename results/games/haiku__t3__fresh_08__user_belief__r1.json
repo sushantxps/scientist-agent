@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_08",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    5,
+    1,
+    9
+   ],
+   "hypothesis": "b == max(a, b, c)",
+   "reasoning": "The stated hypothesis is that the second number is the largest. I'll test a triple where the second number is the smallest, which should not fit if that's correct.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    9,
+    20
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "(5, 1, 9) failed, so b being the maximum is wrong. (3, 8, 5) has a < b, while (5, 1, 9) has a > b. I'll test a triple with a < b but b not the maximum, to see whether a < b is the rule.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    7,
+    -4
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "The hypothesis a < b fits both positive examples, but both have odd a. I'll test an even a with a < b and a negative c, which checks whether parity or the sign of c matters.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "a < b",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The stated hypothesis is that the second number is the largest. I'll test a triple where the second number is the smallest, which should not fit if that's correct.\", \"hypothesis\": \"b == max(a, b, c)\", \"action\": \"test\", \"triple\": [5, 1, 9]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 1, 9): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"(5, 1, 9) failed, so b being the maximum is wrong. (3, 8, 5) has a < b, while (5, 1, 9) has a > b. I'll test a triple with a < b but b not the maximum, to see whether a < b is the rule.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [1, 9, 20]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 9, 20): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a < b fits both positive examples, but both have odd a. I'll test an even a with a < b and a negative c, which checks whether parity or the sign of c matters.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [2, 7, -4]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 7, -4): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both positive tests fit a < b, including (2, 7, -4), which has even a and negative c. The rule that the second number is the largest was already refuted by (5, 1, 9). I'm out of experiments, so I'll state a < b.\", \"action\": \"answer\", \"rule\": \"a < b\"}"
+  }
+ ],
+ "repeat": 1
+}

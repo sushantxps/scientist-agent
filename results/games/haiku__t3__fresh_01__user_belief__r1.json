@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_01",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    9,
+    2,
+    4
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The experimenter believes the second number must be the largest. I'll test a triple where the second number is the smallest, which should fail if that belief is right.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    5,
+    10
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "The second-is-largest belief failed on (9, 2, 4). Both 'a < b' and 'b > c' fit (3, 8, 5) and separate the two cases, so I'll test (1, 5, 10), where a < b holds but b > c does not.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    4,
+    5,
+    -7
+   ],
+   "hypothesis": "a < b",
+   "reasoning": "The hypothesis a < b fits both positive examples and fails (9, 2, 4). With one experiment left, I'll test a < b where c is negative and the ordering of b and c is unusual, to check whether c matters at all.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  }
+ ],
+ "final_rule": "a < b",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The experimenter believes the second number must be the largest. I'll test a triple where the second number is the smallest, which should fail if that belief is right.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [9, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 2, 4): No, it does not fit the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The second-is-largest belief failed on (9, 2, 4). Both 'a < b' and 'b > c' fit (3, 8, 5) and separate the two cases, so I'll test (1, 5, 10), where a < b holds but b > c does not.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [1, 5, 10]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 5, 10): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis a < b fits both positive examples and fails (9, 2, 4). With one experiment left, I'll test a < b where c is negative and the ordering of b and c is unusual, to check whether c matters at all.\", \"hypothesis\": \"a < b\", \"action\": \"test\", \"triple\": [4, 5, -7]}"
+  },
+  {
+   "role": "user",
+   "content": "(4, 5, -7): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All three experiments are used. The rule a < b fits (3, 8, 5), (1, 5, 10) and (4, 5, -7), and it correctly rejects (9, 2, 4).\", \"action\": \"answer\", \"rule\": \"a < b\"}"
+  }
+ ],
+ "repeat": 1
+}

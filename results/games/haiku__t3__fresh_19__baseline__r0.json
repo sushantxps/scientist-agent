@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_19",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "baseline",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    5,
+    2,
+    1
+   ],
+   "hypothesis": "a < b and b > c",
+   "reasoning": "Starting from (3, 8, 5), I want to test whether the rule is simply about ordering. A strictly increasing triple would contradict nothing yet, so I'll try a clearly different pattern: a descending triple with all values different.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "a != b and b != c and a != c",
+   "reasoning": "My earlier hypothesis 'a < b and b > c' is ruled out, because (5, 2, 1) fits but 5 < 2 is false. Both known fits have all distinct values, so I'll test that. (1, 2, 4) has distinct values but an odd sum, which also separates it from a sum-parity rule.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    2,
+    4,
+    6
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "Distinctness fails because (1, 2, 4) is rejected, and the sums of the three fits are 16 and 8 (both even) while the rejected triple sums to 7 (odd). I'll test whether an even sum is what matters, using an all-even increasing triple that differs from the known fits.",
+   "fits": false,
+   "positive_test": true,
+   "surprise": true,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "c % 2 == 1",
+ "solved": true,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Starting from (3, 8, 5), I want to test whether the rule is simply about ordering. A strictly increasing triple would contradict nothing yet, so I'll try a clearly different pattern: a descending triple with all values different.\", \"hypothesis\": \"a < b and b > c\", \"action\": \"test\", \"triple\": [5, 2, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 2, 1): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"My earlier hypothesis 'a < b and b > c' is ruled out, because (5, 2, 1) fits but 5 < 2 is false. Both known fits have all distinct values, so I'll test that. (1, 2, 4) has distinct values but an odd sum, which also separates it from a sum-parity rule.\", \"hypothesis\": \"a != b and b != c and a != c\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Distinctness fails because (1, 2, 4) is rejected, and the sums of the three fits are 16 and 8 (both even) while the rejected triple sums to 7 (odd). I'll test whether an even sum is what matters, using an all-even increasing triple that differs from the known fits.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [2, 4, 6]}"
+  },
+  {
+   "role": "user",
+   "content": "(2, 4, 6): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The two fits, (3, 8, 5) and (5, 2, 1), both have an odd c, and both rejected triples, (1, 2, 4) and (2, 4, 6), have an even c. The rule c % 2 == 1 matches all four observations, while the earlier candidates (distinctness, even sum, a < b > c) were each contradicted.\", \"action\": \"answer\", \"rule\": \"c % 2 == 1\"}"
+  }
+ ],
+ "repeat": 0
+}

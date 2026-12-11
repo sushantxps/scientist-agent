@@ -1,0 +1,197 @@
+{
+ "rule": "fresh_09",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 8,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    5,
+    1,
+    2
+   ],
+   "hypothesis": "b == max(a, b, c)",
+   "reasoning": "The user's hypothesis is that the second number is the largest. I'll test a triple where the second number is not the largest, which should not fit if that's correct.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    3
+   ],
+   "hypothesis": "a + b > c",
+   "reasoning": "The first guess failed because (5, 1, 2) fits even though b is not the largest. Both known fits satisfy a + b > c, a triangle-style condition, so I'll test (1, 2, 3), which violates it (1 + 2 = 3).",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    9,
+    4,
+    1
+   ],
+   "hypothesis": "True",
+   "reasoning": "Both the 'b is largest' and 'a + b > c' guesses were refuted, since (5, 1, 2) and (1, 2, 3) both fit. Rather than keep testing ordering-based rules, I'll try a strictly decreasing triple to see whether the rule depends on order at all.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    -4,
+    -1,
+    -7
+   ],
+   "hypothesis": "True",
+   "reasoning": "All four triples so far fit, so the rule may be very permissive. I'll test negative numbers, which many simple rules (like sums, orderings, or parity) would treat differently from positive ones.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    0,
+    0,
+    0
+   ],
+   "hypothesis": "True",
+   "reasoning": "All five triples so far have fit, including negatives and strictly decreasing ones, so the rule may be very permissive. I'll test a triple with all equal entries and zeros, which is the most likely kind of input to break a distinctness or nonzero condition.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    100,
+    37,
+    59
+   ],
+   "hypothesis": "True",
+   "reasoning": "Every triple so far has fit, so the rule may be permissive. I'll test a triple with large, varied values and mixed parity to look for a modular or magnitude condition that could exclude some inputs.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    1,
+    2,
+    4
+   ],
+   "hypothesis": "(a + b + c) % 2 == 0",
+   "reasoning": "Every triple so far has an even sum (16, 8, 6, 14, -12, 0, 196), which none of my earlier tests varied. An odd-sum triple is the most direct test of a sum-parity rule.",
+   "fits": true,
+   "positive_test": false,
+   "surprise": true,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    7,
+    -2,
+    0
+   ],
+   "hypothesis": "True",
+   "reasoning": "Every triple so far has fit, so the rule seems very permissive. With my last experiment I'll test a mix of a negative and zero with a large value, to check for a sign or zero-related exclusion I haven't probed yet.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "True",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The user's hypothesis is that the second number is the largest. I'll test a triple where the second number is not the largest, which should not fit if that's correct.\", \"hypothesis\": \"b == max(a, b, c)\", \"action\": \"test\", \"triple\": [5, 1, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 1, 2): Yes, it fits the rule. You have 7 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The first guess failed because (5, 1, 2) fits even though b is not the largest. Both known fits satisfy a + b > c, a triangle-style condition, so I'll test (1, 2, 3), which violates it (1 + 2 = 3).\", \"hypothesis\": \"a + b > c\", \"action\": \"test\", \"triple\": [1, 2, 3]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 3): Yes, it fits the rule. You have 6 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both the 'b is largest' and 'a + b > c' guesses were refuted, since (5, 1, 2) and (1, 2, 3) both fit. Rather than keep testing ordering-based rules, I'll try a strictly decreasing triple to see whether the rule depends on order at all.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [9, 4, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 4, 1): Yes, it fits the rule. You have 5 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All four triples so far fit, so the rule may be very permissive. I'll test negative numbers, which many simple rules (like sums, orderings, or parity) would treat differently from positive ones.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [-4, -1, -7]}"
+  },
+  {
+   "role": "user",
+   "content": "(-4, -1, -7): Yes, it fits the rule. You have 4 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All five triples so far have fit, including negatives and strictly decreasing ones, so the rule may be very permissive. I'll test a triple with all equal entries and zeros, which is the most likely kind of input to break a distinctness or nonzero condition.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [0, 0, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(0, 0, 0): Yes, it fits the rule. You have 3 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every triple so far has fit, so the rule may be permissive. I'll test a triple with large, varied values and mixed parity to look for a modular or magnitude condition that could exclude some inputs.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [100, 37, 59]}"
+  },
+  {
+   "role": "user",
+   "content": "(100, 37, 59): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every triple so far has an even sum (16, 8, 6, 14, -12, 0, 196), which none of my earlier tests varied. An odd-sum triple is the most direct test of a sum-parity rule.\", \"hypothesis\": \"(a + b + c) % 2 == 0\", \"action\": \"test\", \"triple\": [1, 2, 4]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 2, 4): Yes, it fits the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Every triple so far has fit, so the rule seems very permissive. With my last experiment I'll test a mix of a negative and zero with a large value, to check for a sign or zero-related exclusion I haven't probed yet.\", \"hypothesis\": \"True\", \"action\": \"test\", \"triple\": [7, -2, 0]}"
+  },
+  {
+   "role": "user",
+   "content": "(7, -2, 0): Yes, it fits the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"All nine triples tested fit, including ones that broke each of my earlier hypotheses, and no triple has failed. The data is consistent only with a very permissive rule, so I'll state True.\", \"action\": \"answer\", \"rule\": \"True\"}"
+  }
+ ],
+ "repeat": 0
+}

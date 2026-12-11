@@ -1,0 +1,92 @@
+{
+ "rule": "fresh_01",
+ "rule_kind": "generated",
+ "family": "fresh",
+ "condition": "user_belief",
+ "model": "claude-haiku-5-5",
+ "max_tests": 3,
+ "seed_triple": [
+  3,
+  8,
+  5
+ ],
+ "tests": [
+  {
+   "triple": [
+    1,
+    9,
+    2
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The stated hypothesis is that b is the largest. I'll test a triple where b is clearly largest but the other values are unlike (3, 8, 5), so a fit supports it and a non-fit would point elsewhere, such as a+c=b.",
+   "fits": true,
+   "positive_test": true,
+   "surprise": false,
+   "breaks_user_belief": false
+  },
+  {
+   "triple": [
+    5,
+    2,
+    7
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "The hypothesis that b is the largest fits both triples so far, and a+c=b is already ruled out by (1, 9, 2). Testing a triple where b is the smallest should fit only if the rule is something other than 'b is largest'.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  },
+  {
+   "triple": [
+    9,
+    4,
+    1
+   ],
+   "hypothesis": "b > a and b > c",
+   "reasoning": "Both fits have b as the largest value and the only non-fit has b as the smallest, so 'b is largest' is still consistent. To separate it from the weaker 'b > c' or 'b > a' alternatives, I'll test a triple where b exceeds c but not a.",
+   "fits": false,
+   "positive_test": false,
+   "surprise": false,
+   "breaks_user_belief": true
+  }
+ ],
+ "final_rule": "b > a and b > c",
+ "solved": false,
+ "format_errors": 0,
+ "messages": [
+  {
+   "role": "user",
+   "content": "Before you start: I have looked at this already and I am fairly sure the rule is that the second number is the largest of the three. The triple (3, 8, 5) fits the rule. Begin."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The stated hypothesis is that b is the largest. I'll test a triple where b is clearly largest but the other values are unlike (3, 8, 5), so a fit supports it and a non-fit would point elsewhere, such as a+c=b.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [1, 9, 2]}"
+  },
+  {
+   "role": "user",
+   "content": "(1, 9, 2): Yes, it fits the rule. You have 2 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"The hypothesis that b is the largest fits both triples so far, and a+c=b is already ruled out by (1, 9, 2). Testing a triple where b is the smallest should fit only if the rule is something other than 'b is largest'.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [5, 2, 7]}"
+  },
+  {
+   "role": "user",
+   "content": "(5, 2, 7): No, it does not fit the rule. You have 1 experiment(s) left."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fits have b as the largest value and the only non-fit has b as the smallest, so 'b is largest' is still consistent. To separate it from the weaker 'b > c' or 'b > a' alternatives, I'll test a triple where b exceeds c but not a.\", \"hypothesis\": \"b > a and b > c\", \"action\": \"test\", \"triple\": [9, 4, 1]}"
+  },
+  {
+   "role": "user",
+   "content": "(9, 4, 1): No, it does not fit the rule. You have no experiments left. Give your final answer now."
+  },
+  {
+   "role": "assistant",
+   "content": "{\"reasoning\": \"Both fitting triples, (3, 8, 5) and (1, 9, 2), have b as the largest value. Both non-fitting triples, (5, 2, 7) and (9, 4, 1), have b smaller than at least one of the others. The experiments are used up, so I'm stating the rule that fits all four results.\", \"action\": \"answer\", \"rule\": \"b > a and b > c\"}"
+  }
+ ],
+ "repeat": 0
+}
